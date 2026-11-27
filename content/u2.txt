@@ -1,0 +1,230 @@
+# U2 | Я и мой мир | Рассказываем, что любим, что умеем и как себя чувствуем
+## D8 | I like it! | Что мне нравится
+w like | нравиться, любить | лайк | 👍
+w love | обожать, любить | лав | ❤️
+w music | музыка | мьюзик | 🎵
+w pizza | пицца | пицца | 🍕
+w cartoons | мультики | картунз | 📺
+w games | игры | гэймз | 🎮
+w books | книги | букс | 📚
+w very much | очень сильно | вэри мач | 💥
+p I like music. | Мне нравится музыка. | Ай лайк мьюзик.
+p I love cartoons! | Я обожаю мультики! | Ай лав картунз!
+p I don't like pizza. | Я не люблю пиццу. | Ай доунт лайк пицца.
+p I like it very much. | Мне это очень нравится. | Ай лайк ит вэри мач.
+p What do you like? | Что тебе нравится? | Уот ду ю лайк?
+s I love my cat. | Я люблю свою кошку. | Ай лав май кэт.
+s I like games and music. | Мне нравятся игры и музыка. | Ай лайк гэймз энд мьюзик.
+s I don't like books. | Я не люблю книги. | Ай доунт лайк букс.
+s My friend likes pizza. | Мой друг любит пиццу. | Май фрэнд лайкс пицца.
+s I love my family. | Я люблю свою семью. | Ай лав май фэмили.
+g I ___ cartoons! | love | name, from | Я обожаю мультики!
+g I ___ like pizza. | don't | no, not | Я не люблю пиццу.
+g What do you ___? | like | old, fine | Что тебе нравится?
+g I like it very ___. | much | big, good | Мне это очень нравится.
+t I like и I don't like | Чтобы сказать, что тебе что-то нравится: I like и слово. Не нравится - I don't like и слово. Если очень нравится - I love. | I like music. = Мне нравится музыка. ; I don't like pizza. = Я не люблю пиццу. ; I love cartoons! = Я обожаю мультики!
+f Слово "cartoon" сначала значило просто рисунок-набросок на плотной бумаге. Мультфильмами его стали называть только в двадцатом веке.
+f Первые слова Микки Мауса в мультфильме прозвучали в 1929 году. Он сказал: "Hot dogs!"
+f Первый полнометражный мультфильм, полностью нарисованный на компьютере, - "История игрушек" 1995 года.
+d P | What do you like, Nastya? | Что тебе нравится, Настя?
+d ? | I like music and cartoons. | Мне нравятся музыка и мультики. || I'm from Russia. || I have a cat.
+d P | Me too! I love cartoons! And pizza? | Я тоже! Обожаю мультики! А пицца?
+d ? | Yes! I love pizza. | Да! Обожаю пиццу. || I'm fourteen. || Nice to meet you!
+d P | I don't like pizza. I like fish! | Я не люблю пиццу. Я люблю рыбу!
+d ? | Really? That's funny! | Правда? Это смешно! || Goodbye! || My name is Nastya.
+x Напиши в тетради: две вещи, которые тебе нравятся, одну, которую обожаешь, и одну, которая не нравится. | I like music. I like games. I love cartoons. I don't like pizza.
+
+## D9 | Do you like...? | Еда и вопросы о вкусах
+w apple | яблоко | эпл | 🍎
+w banana | банан | бэнана | 🍌
+w juice | сок | джус | 🧃
+w water | вода | уотэр | 💧
+w tea | чай | ти | 🍵
+w ice cream | мороженое | айс крим | 🍦
+w chocolate | шоколад | чоклэт | 🍫
+w milk | молоко | милк | 🥛
+p Do you like apples? | Ты любишь яблоки? | Ду ю лайк эплз?
+p Yes, I do. | Да, люблю. | Йес, ай ду.
+p No, I don't. | Нет, не люблю. | Ноу, ай доунт.
+p I'm hungry. | Я хочу есть. | Айм хангри.
+p I want ice cream. | Я хочу мороженое. | Ай уонт айс крим.
+p It's yummy! | Это вкусно! | Итс ями!
+s Do you like tea? | Ты любишь чай? | Ду ю лайк ти?
+s I like apple juice. | Я люблю яблочный сок. | Ай лайк эпл джус.
+s I want water, please. | Я хочу воды, пожалуйста. | Ай уонт уотэр, плиз.
+s I love chocolate! | Я обожаю шоколад! | Ай лав чоклэт!
+s I don't like milk. | Я не люблю молоко. | Ай доунт лайк милк.
+g ___ you like apples? | Do | Are, Is | Ты любишь яблоки?
+g Yes, I ___. | do | am, like | Да, люблю.
+g No, I ___. | don't | not, no | Нет, не люблю.
+g I ___ ice cream. | want | am, hungry | Я хочу мороженое.
+t Вопрос с Do | Чтобы спросить, поставь в начало маленькое слово Do. Оно само не переводится, это просто знак вопроса. Короткий ответ: Yes, I do или No, I don't. | You like tea. = Ты любишь чай. ; Do you like tea? = Ты любишь чай? ; Yes, I do. = Да. ; No, I don't. = Нет.
+f Слово "ketchup", скорее всего, пришло из Китая. Там так называли соус из рыбы, и помидоров в нём не было вообще.
+f Сэндвич назвали в честь английского графа Сэндвича. По легенде, он просил приносить мясо между двумя кусками хлеба, чтобы есть не отрываясь от игры.
+f Гамбургер назван не в честь ветчины (ham), а в честь немецкого города Гамбург.
+d M | Hi, Nastya! Are you hungry? | Привет, Настя! Ты голодная?
+d ? | Yes, I'm hungry. | Да, я хочу есть. || No way! || I'm from Russia.
+d M | Do you like bananas? | Ты любишь бананы?
+d ? | No, I don't. I like apples. | Нет. Я люблю яблоки. || Me too! || Nice to meet you!
+d M | OK! And do you want juice or tea? | Хорошо! А ты хочешь сок или чай?
+d ? | I want juice, please. | Я хочу сок, пожалуйста. || I don't know. || Yes, I do.
+d M | Here you are! | Вот, держи!
+d ? | Thank you! It's yummy! | Спасибо! Вкусно! || Sorry. || Goodbye!
+x Напиши в тетради два вопроса с Do you like...? и ответь на них сама. | Do you like tea? Yes, I do. Do you like milk? No, I don't.
+
+## D10 | My favourite colour | Цвета и "мой любимый"
+w red | красный | рэд | 🔴
+w blue | синий | блу | 🔵
+w green | зелёный | грин | 🟢
+w yellow | жёлтый | йелоу | 🟡
+w black | чёрный | блэк | ⚫
+w white | белый | уайт | ⚪
+w orange | оранжевый | орэндж | 🟠
+w pink | розовый | пинк | 🌸
+w colour | цвет | калэр | 🎨
+w favourite | любимый | фэйворит | ⭐
+p What's your favourite colour? | Какой твой любимый цвет? | Уотс ёр фэйворит калэр?
+p My favourite colour is blue. | Мой любимый цвет - синий. | Май фэйворит калэр из блу.
+p I like pink too. | Мне тоже нравится розовый. | Ай лайк пинк ту.
+p It's so beautiful! | Это так красиво! | Итс соу бьютифул!
+s My cat is black and white. | Моя кошка чёрно-белая. | Май кэт из блэк энд уайт.
+s I like green apples. | Я люблю зелёные яблоки. | Ай лайк грин эплз.
+s My favourite colour is red. | Мой любимый цвет - красный. | Май фэйворит калэр из рэд.
+s I have a yellow banana. | У меня есть жёлтый банан. | Ай хэв э йелоу бэнана.
+s My dog is big and black. | Моя собака большая и чёрная. | Май дог из биг энд блэк.
+g My favourite colour ___ blue. | is | are, am | Мой любимый цвет - синий.
+g What's your ___ colour? | favourite | funny, fourteen | Какой твой любимый цвет?
+g My cat is black ___ white. | and | is, a | Моя кошка чёрно-белая.
+g I like pink ___. | too | two, to | Мне тоже нравится розовый.
+t Цвет стоит перед предметом | Слово-описание в английском ставится перед предметом и не меняется: чёрный кот, чёрная кошка, чёрные коты - везде просто black. | a black cat = чёрный кот ; a green apple = зелёное яблоко ; a big city = большой город
+f Оранжевый цвет в английском назвали в честь апельсина, а не наоборот. До этого про такой цвет говорили "жёлто-красный".
+f Американцы пишут color, а британцы - colour. То же с favorite и favourite. Оба варианта правильные.
+f Последнюю букву алфавита, Z, в Америке называют "зи", а в Англии - "зэд".
+d T | What's your favourite colour, Nastya? | Какой твой любимый цвет, Настя?
+d ? | My favourite colour is blue. And you? | Мой любимый цвет - синий. А твой? || I'm fourteen. || I have a cat.
+d T | I like green. And I love pink! | Мне нравится зелёный. И обожаю розовый!
+d ? | I like pink too. | Мне тоже нравится розовый. || No, thank you. || Where are you from?
+d T | Look! This is my cat. | Смотри! Это моя кошка.
+d ? | Wow! It's so beautiful! | Вау! Какая красивая! || I don't like it. || Good luck!
+d T | Thank you! She is black and white. | Спасибо! Она чёрно-белая.
+x Напиши в тетради: свой любимый цвет и ещё три предмета с цветами (например, чёрный кот). | My favourite colour is blue. A black cat. A red apple. A white dog.
+
+## D11 | Animals | Животные из любимых мультиков
+w lion | лев | лайэн | 🦁
+w zebra | зебра | зибра | 🦓
+w giraffe | жираф | джираф | 🦒
+w hippo | бегемот | хипоу | 🦛
+w penguin | пингвин | пэнгуин | 🐧
+w mammoth | мамонт | мэмэс | 🦣
+w tiger | тигр | тайгэр | 🐯
+w sloth | ленивец | слос | 🦥
+w animal | животное | энимал | 🐾
+p The lion is big. | Лев большой. | Зэ лайэн из биг.
+p Penguins are funny. | Пингвины смешные. | Пэнгуинз ар фани.
+p My favourite animal is a penguin. | Моё любимое животное - пингвин. | Май фэйворит энимал из э пэнгуин.
+p Look at this! | Посмотри на это! | Лук эт зис!
+p It's so cute! | Он такой милый! | Итс соу кьют!
+s The zebra is black and white. | Зебра чёрно-белая. | Зэ зибра из блэк энд уайт.
+s I like tigers. | Мне нравятся тигры. | Ай лайк тайгэрз.
+s The mammoth is very big. | Мамонт очень большой. | Зэ мэмэс из вэри биг.
+s The sloth is funny. | Ленивец смешной. | Зэ слос из фани.
+s What's your favourite animal? | Какое твоё любимое животное? | Уотс ёр фэйворит энимал?
+g The lion ___ big. | is | are, am | Лев большой.
+g Penguins ___ funny. | are | is, am | Пингвины смешные.
+g My favourite ___ is a penguin. | animal | colour, name | Моё любимое животное - пингвин.
+g Look ___ this! | at | is, a | Посмотри на это!
+t Один - is, много - are | Когда предмет один, говорим is. Когда их много, к слову добавляется буква s, а вместо is ставим are. | The lion is big. = Лев большой. ; Lions are big. = Львы большие. ; Penguins are funny. = Пингвины смешные.
+f Мадагаскар - настоящий остров у берегов Африки. Но львы, зебры, жирафы, бегемоты и пингвины там не водятся. Зато только там в дикой природе живут лемуры.
+f Последние мамонты жили на острове Врангеля в России около 4000 лет назад. Египетские пирамиды к тому времени уже стояли.
+f У жирафа в шее столько же позвонков, сколько у человека, - семь. Просто они очень длинные.
+d P | Look at this! | Посмотри на это!
+d ? | Wow! It's so cute! | Вау! Какой милый! || I'm hungry. || I'm from Russia.
+d P | This is my brother. He is a penguin too! | Это мой брат. Он тоже пингвин!
+d ? | Penguins are funny! | Пингвины смешные! || Yes, I do. || My favourite colour is blue.
+d P | Thanks! What's your favourite animal? | Спасибо! Какое твоё любимое животное?
+d ? | My favourite animal is a tiger. | Моё любимое животное - тигр. || I like pink too. || No, I don't.
+d P | No way! Tigers are very big! | Да ладно! Тигры очень большие!
+x Напиши в тетради о трёх животных: какое оно (большое, маленькое, смешное) и какого цвета. | The lion is big. The zebra is black and white. Penguins are funny.
+
+## D12 | I can do it! | Что я умею
+w swim | плавать | суим | 🏊
+w dance | танцевать | дэнс | 💃
+w sing | петь | синг | 🎤
+w draw | рисовать | дро | ✏️
+w run | бегать | ран | 🏃
+w cook | готовить | кук | 🍳
+w play | играть | плэй | 🎲
+w well | хорошо (как?) | уэл | 💪
+p I can swim. | Я умею плавать. | Ай кэн суим.
+p I can't dance. | Я не умею танцевать. | Ай кант дэнс.
+p Can you sing? | Ты умеешь петь? | Кэн ю синг?
+p Yes, I can. | Да, умею. | Йес, ай кэн.
+p No, I can't. | Нет, не умею. | Ноу, ай кант.
+p I can draw very well. | Я очень хорошо рисую. | Ай кэн дро вэри уэл.
+s Can you swim? | Ты умеешь плавать? | Кэн ю суим?
+s I can run and swim. | Я умею бегать и плавать. | Ай кэн ран энд суим.
+s Penguins can swim. | Пингвины умеют плавать. | Пэнгуинз кэн суим.
+s I can't cook. | Я не умею готовить. | Ай кант кук.
+s I like to play games. | Я люблю играть в игры. | Ай лайк ту плэй гэймз.
+s My cat can't swim. | Моя кошка не умеет плавать. | Май кэт кант суим.
+g I ___ swim. | can | am, is | Я умею плавать.
+g ___ you sing? | Can | Are, Is | Ты умеешь петь?
+g No, I ___. | can't | don't, not | Нет, не умею.
+g I can draw very ___. | well | much, big | Я очень хорошо рисую.
+t Can - "могу, умею" | Слово can ставится перед действием и никогда не меняется. Не умею - can't. Чтобы спросить, просто поставь Can в начало. | I can swim. = Я умею плавать. ; I can't dance. = Я не умею танцевать. ; Can you sing? = Ты умеешь петь?
+f Пингвины не умеют летать, зато плавают быстрее многих рыб - некоторые разгоняются до 35 километров в час.
+f Скороговорка для тренировки: "She sells seashells by the seashore". Попробуй сказать три раза подряд!
+f Международный язык пилотов - английский. Лётчик из любой страны говорит с диспетчером по-английски.
+d R | Can you swim, Nastya? | Ты умеешь плавать, Настя?
+d ? | Yes, I can. And you? | Да, умею. А ты? || I'm fine, thanks. || It's yummy!
+d R | No, I can't. But I can fly! | Нет, не умею. Зато я умею летать!
+d ? | Cool! Can you dance? | Круто! А танцевать умеешь? || I don't like it. || My name is Nastya.
+d R | Yes, I can! I like to move it, move it! | Да, умею! Я люблю двигаться, двигаться!
+d ? | That's funny! I can't dance. | Смешно! А я не умею танцевать. || Yes, I do. || I have a dog.
+d R | It's OK! I can help you. | Ничего! Я могу тебе помочь.
+x Напиши в тетради: три вещи, которые ты умеешь, и две, которые не умеешь. | I can swim. I can draw. I can sing. I can't cook. I can't dance.
+
+## D13 | How do you feel? | Настроение и самочувствие
+w happy | счастливый, рад | хэпи | 😊
+w sad | грустный | сэд | 😢
+w tired | уставший | тайэд | 😴
+w angry | злой | энгри | 😠
+w bored | скучающий | борд | 🥱
+w scared | испуганный | скэрд | 😱
+w sick | больной | сик | 🤒
+w today | сегодня | тудэй | 📅
+p I'm so happy! | Я так рада! | Айм соу хэпи!
+p I'm tired today. | Я сегодня устала. | Айм тайэд тудэй.
+p Are you OK? | Ты в порядке? | Ар ю оукэй?
+p What's wrong? | Что случилось? | Уотс ронг?
+p I'm bored. | Мне скучно. | Айм борд.
+p Don't worry! | Не переживай! | Доунт уори!
+s I'm not sad. | Мне не грустно. | Айм нот сэд.
+s My friend is sick today. | Мой друг сегодня болеет. | Май фрэнд из сик тудэй.
+s Are you tired? | Ты устала? | Ар ю тайэд?
+s I'm hungry and tired. | Я голодная и уставшая. | Айм хангри энд тайэд.
+s My cat is angry. | Моя кошка злится. | Май кэт из энгри.
+s I'm not scared. | Мне не страшно. | Айм нот скэрд.
+g I'm ___ happy! | so | much, well | Я так рада!
+g ___ you OK? | Are | Is, Do | Ты в порядке?
+g What's ___? | wrong | name, old | Что случилось?
+g I'm ___ sad. | not | don't, no | Мне не грустно.
+t I'm not - "я не..." | Про чувства и состояния говорим I'm и слово. Чтобы сказать "не", добавь not. А вопрос начинается с Are you. | I'm tired. = Я устала. ; I'm not tired. = Я не устала. ; Are you tired? = Ты устала?
+f "Hakuna matata" из "Короля Льва" - настоящие слова на языке суахили. Они значат "никаких забот".
+f В мультфильме "Холодное сердце" имена героев Ханс, Кристофф, Анна и Свен вместе звучат как имя сказочника Ханса Кристиана Андерсена. Он написал "Снежную королеву".
+f Имя Шрек произошло от слова, которое значит "страх, ужас". Хотя сам Шрек совсем не злой.
+d T | Hi, Nastya! How are you today? | Привет, Настя! Как ты сегодня?
+d ? | I'm tired today. | Я сегодня устала. || I can swim. || My favourite colour is blue.
+d T | Oh no! What's wrong? Are you sick? | О нет! Что случилось? Ты заболела?
+d ? | No, I'm not sick. I'm OK. | Нет, я не болею. Всё в порядке. || Yes, I can. || I love pizza.
+d T | Good! Do you want tea and chocolate? | Хорошо! Хочешь чай с шоколадом?
+d ? | Yes, please! I'm so happy! | Да, пожалуйста! Я так рада! || No way! || I'm bored.
+d T | Don't worry. Be happy! | Не переживай. Будь счастлива!
+x Напиши в тетради, как ты себя чувствуешь сегодня и почему. Три предложения. | I'm happy today. I'm not tired. I like today.
+
+## D14 | Test 2 | Повторение и тест раздела
+test
+f В словаре английского больше 170 тысяч слов, но половина всего, что люди говорят и пишут, - это одна и та же сотня самых частых слов.
+f Мультфильм "Холодное сердце" получил две премии "Оскар": как лучший мультфильм и за песню "Let It Go".
+f Ленивец Сид из "Ледникового периода" - родственник настоящих гигантских ленивцев. Они жили в ледниковый период и вырастали размером со слона.
+x Напиши в тетради рассказ о себе из шести предложений: что ты любишь, какой твой любимый цвет и животное, что ты умеешь. | I like music and cartoons. My favourite colour is blue. My favourite animal is a tiger. I can swim. I can't cook. I'm happy today.

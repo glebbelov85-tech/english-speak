@@ -1,0 +1,245 @@
+# U4 | В городе | Кафе, магазин, дорога и разговор о мультиках
+## D22 | At the cafe | Заказываем в кафе
+w cake | торт, пирожное | кэйк | 🍰
+w coffee | кофе | кофи | ☕
+w sandwich | сэндвич | сэнуич | 🥪
+w burger | бургер | бёргэр | 🍔
+w fries | картошка фри | фрайз | 🍟
+w salad | салат | сэлэд | 🥗
+w menu | меню | мэнью | 📋
+w table | стол, столик | тэйбл | 🪑
+p Can I have a burger, please? | Можно мне бургер, пожалуйста? | Кэн ай хэв э бёргэр, плиз?
+p I'd like a tea, please. | Мне, пожалуйста, чай. | Айд лайк э ти, плиз.
+p Here you are. | Вот, пожалуйста. | Хиэ ю ар.
+p Anything else? | Что-нибудь ещё? | Энисинг элс?
+p That's all, thanks. | Это всё, спасибо. | Зэтс ол, сэнкс.
+p Can I see the menu? | Можно посмотреть меню? | Кэн ай си зэ мэнью?
+s Can I have a salad, please? | Можно мне салат, пожалуйста? | Кэн ай хэв э сэлэд, плиз?
+s I'd like a cake and a juice. | Мне пирожное и сок. | Айд лайк э кэйк энд э джус.
+s A burger and fries, please. | Бургер и картошку фри, пожалуйста. | Э бёргэр энд фрайз, плиз.
+s I don't want coffee. | Я не хочу кофе. | Ай доунт уонт кофи.
+s A table for two, please. | Столик на двоих, пожалуйста. | Э тэйбл фор ту, плиз.
+s The cake is yummy! | Торт вкусный! | Зэ кэйк из ями!
+g Can I ___ a burger, please? | have | am, like | Можно мне бургер, пожалуйста?
+g I'd ___ a tea, please. | like | have, can | Мне, пожалуйста, чай.
+g Here you ___. | are | is, am | Вот, пожалуйста.
+g That's ___, thanks. | all | else, menu | Это всё, спасибо.
+t Вежливая просьба | В кафе и магазине не говорят "I want" - это звучит грубовато. Вежливо так: Can I have... или I'd like... И в конце обязательно please. | Can I have a tea, please? = Можно мне чай? ; I'd like a cake, please. = Мне, пожалуйста, пирожное. ; Can I see the menu? = Можно меню?
+f Картошку фри американцы называют "fries", а британцы - "chips". А то, что в Америке "chips" (чипсы), в Англии называют "crisps".
+f В Америке принято оставлять официанту чаевые - обычно от 15 до 20 процентов от счёта.
+f Печенье в Америке - "cookie", а в Англии - "biscuit".
+d M | Hello! Welcome to Max's Cafe! | Здравствуйте! Добро пожаловать в кафе Макса!
+d ? | Hello! Can I see the menu? | Здравствуйте! Можно посмотреть меню? || Good night! || I'm in the eighth grade.
+d M | Sure! Here you are. | Конечно! Вот, пожалуйста.
+d ? | Can I have a burger and fries, please? | Можно мне бургер и картошку фри, пожалуйста? || I have a burger. || Let's go to the park!
+d M | Of course! Anything else? | Конечно! Что-нибудь ещё?
+d ? | I'd like a juice, please. | Мне, пожалуйста, сок. || I'm sleepy. || What time is it?
+d M | OK! A burger, fries and a juice. Anything else? | Хорошо! Бургер, фри и сок. Что-нибудь ещё?
+d ? | That's all, thanks. | Это всё, спасибо. || Maybe tomorrow. || Not much.
+x Напиши в тетради свой заказ в кафе: поздоровайся, попроси меню, закажи еду и напиток, поблагодари. | Hello! Can I see the menu? Can I have a pizza, please? I'd like a tea, please. That's all, thanks.
+
+## D23 | How much is it? | Цены и большие числа
+w twenty | двадцать | туэнти |
+w thirty | тридцать | сёрти |
+w fifty | пятьдесят | фифти |
+w hundred | сто | хандрэд | 💯
+w money | деньги | мани | 💵
+w dollar | доллар | долар | 💲
+w cheap | дешёвый | чип | 🪙
+w expensive | дорогой | икспэнсив | 💎
+p How much is it? | Сколько это стоит? | Хау мач из ит?
+p It's five dollars. | Пять долларов. | Итс файв доларз.
+p It's too expensive. | Это слишком дорого. | Итс ту икспэнсив.
+p Can I pay by card? | Можно оплатить картой? | Кэн ай пэй бай кард?
+p Here's your change. | Вот ваша сдача. | Хиэз ёр чэйндж.
+p The bill, please. | Счёт, пожалуйста. | Зэ бил, плиз.
+s It's twenty dollars. | Двадцать долларов. | Итс туэнти доларз.
+s How much is the cake? | Сколько стоит торт? | Хау мач из зэ кэйк?
+s It's very cheap. | Это очень дёшево. | Итс вэри чип.
+s I don't have money. | У меня нет денег. | Ай доунт хэв мани.
+s It's one hundred dollars. | Сто долларов. | Итс уан хандрэд доларз.
+s The burger is ten dollars. | Бургер стоит десять долларов. | Зэ бёргэр из тэн доларз.
+g How ___ is it? | much | old, many | Сколько это стоит?
+g It's too ___. | expensive | money, dollar | Это слишком дорого.
+g Can I pay ___ card? | by | at, on | Можно оплатить картой?
+g The ___, please. | bill | money, cheap | Счёт, пожалуйста.
+t Десятки: -ty на конце | Десятки делаются из знакомых чисел с окончанием -ty: twenty, thirty, forty, fifty. Чтобы сказать 25, просто соедини: twenty-five. Не путай: fourteen - 14, а forty - 40. | twenty = 20 ; twenty-five = 25 ; thirty-two = 32 ; fifty = 50
+f Доллар в разговоре американцы называют "buck". "Ten bucks" - это десять долларов.
+f В США температуру измеряют в градусах Фаренгейта. Ноль по Цельсию - это 32 по Фаренгейту, а жаркие +30 - целых 86.
+f На американских ценниках обычно указана цена без налога. На кассе сумма получается чуть больше.
+d ? | Excuse me! The bill, please. | Извините! Счёт, пожалуйста. || Good morning! || I can swim.
+d M | Sure! It's twenty-five dollars. | Конечно! Двадцать пять долларов.
+d ? | How much is the cake? | А сколько стоит торт? || What day is it today? || How old are you?
+d M | The cake is five dollars. | Торт стоит пять долларов.
+d ? | OK. Can I pay by card? | Хорошо. Можно оплатить картой? || It's too late. || Send me a photo!
+d M | Of course! Thank you. Have a nice day! | Конечно! Спасибо. Хорошего дня!
+d ? | Thanks! Goodbye! | Спасибо! До свидания! || Sorry, I can't. || What's wrong?
+x Напиши в тетради числа словами: 20, 30, 50, 100, 25. Потом спроси, сколько стоит пицца, и ответь. | twenty, thirty, fifty, one hundred, twenty-five. How much is the pizza? It's ten dollars.
+
+## D24 | Shopping | В магазине одежды
+w T-shirt | футболка | ти-шёрт | 👕
+w jeans | джинсы | джинз | 👖
+w shoes | обувь, туфли | шуз | 👟
+w dress | платье | дрэс | 👗
+w hoodie | худи | худи | 🧥
+w size | размер | сайз | 📏
+w new | новый | нью | ✨
+w shop | магазин | шоп | 🏬
+p I'm looking for a hoodie. | Я ищу худи. | Айм лукинг фор э худи.
+p Do you have this in blue? | У вас есть такое синее? | Ду ю хэв зис ин блу?
+p What size? | Какой размер? | Уот сайз?
+p Can I try it on? | Можно примерить? | Кэн ай трай ит он?
+p I'll take it. | Я беру это. | Айл тэйк ит.
+p It's too small. | Оно слишком маленькое. | Итс ту смол.
+s I'm looking for jeans. | Я ищу джинсы. | Айм лукинг фор джинз.
+s I like this dress. | Мне нравится это платье. | Ай лайк зис дрэс.
+s I have new shoes. | У меня новые кроссовки. | Ай хэв нью шуз.
+s It's too big. | Оно слишком большое. | Итс ту биг.
+s Do you have a black T-shirt? | У вас есть чёрная футболка? | Ду ю хэв э блэк ти-шёрт?
+s How much is this hoodie? | Сколько стоит это худи? | Хау мач из зис худи?
+g I'm looking ___ a hoodie. | for | at, to | Я ищу худи.
+g Can I try it ___? | on | in, at | Можно примерить?
+g I'll ___ it. | take | like, size | Я беру это.
+g It's ___ small. | too | two, to | Оно слишком маленькое.
+t This и that | This - "это, этот" про то, что рядом, прямо в руках. That - "то, тот" про то, что подальше. | I like this dress. = Мне нравится это платье (оно у меня в руках). ; I like that dress. = Мне нравится то платье (вон там). ; How much is this? = Сколько это стоит?
+f Слово "jeans" произошло от названия итальянского города Генуя. Оттуда когда-то везли прочную ткань для моряков.
+f Футболку назвали T-shirt из-за формы: если её разложить, получится буква T.
+f Кроссовки в Америке называют "sneakers", а в Англии - "trainers". А "штаны" у американцев - pants, у британцев - trousers.
+d T | Hello! Can I help you? | Здравствуйте! Вам помочь?
+d ? | Yes, please. I'm looking for a hoodie. | Да, пожалуйста. Я ищу худи. || I'd like a tea, please. || The bill, please.
+d T | What size? And what colour? | Какой размер? И какой цвет?
+d ? | Small, please. Do you have this in blue? | Маленький, пожалуйста. У вас есть такое синее? || It's five dollars. || I'm watching a cartoon.
+d T | Yes! Here you are. | Да! Вот, пожалуйста.
+d ? | Thank you. Can I try it on? | Спасибо. Можно примерить? || Can I pay by card? || That's all, thanks.
+d T | Of course! ... Oh, it's lovely! | Конечно! ... О, как красиво!
+d ? | I like it! How much is it? | Мне нравится! Сколько оно стоит? || It's too small. || Good idea!
+d T | It's thirty dollars. | Тридцать долларов.
+d ? | Great! I'll take it. | Отлично! Я беру. || It's too expensive. || Sorry, I can't.
+x Напиши в тетради, что ты хочешь купить: три вещи с цветами и размером. | I'm looking for a blue hoodie. I'd like black jeans. I want new white shoes. Size small, please.
+
+## D25 | Where is it? | Спрашиваем дорогу
+w street | улица | стрит | 🛣️
+w left | налево, левый | лэфт | ⬅️
+w right | направо, правый | райт | ➡️
+w straight | прямо | стрэйт | ⬆️
+w bus stop | автобусная остановка | бас стоп | 🚏
+w near | рядом | ниэ | 📌
+w far | далеко | фар | 🔭
+w map | карта | мэп | 🗺️
+p Excuse me, where is the park? | Извините, где парк? | Икскьюз ми, уэр из зэ парк?
+p Go straight. | Идите прямо. | Гоу стрэйт.
+p Turn left. | Поверните налево. | Тёрн лэфт.
+p Turn right. | Поверните направо. | Тёрн райт.
+p Is it far? | Это далеко? | Из ит фар?
+p It's near here. | Это рядом. | Итс ниэ хиэ.
+p I'm lost. | Я заблудилась. | Айм лост.
+s Where is the bus stop? | Где автобусная остановка? | Уэр из зэ бас стоп?
+s Go straight and turn left. | Идите прямо и поверните налево. | Гоу стрэйт энд тёрн лэфт.
+s The shop is on the right. | Магазин справа. | Зэ шоп из он зэ райт.
+s It's not far. | Это недалеко. | Итс нот фар.
+s The cafe is near the park. | Кафе рядом с парком. | Зэ кэфэй из ниэ зэ парк.
+s Do you have a map? | У вас есть карта? | Ду ю хэв э мэп?
+g Excuse me, ___ is the park? | where | what, how | Извините, где парк?
+g ___ left. | Turn | Go, Far | Поверните налево.
+g Is it ___? | far | map, street | Это далеко?
+g The shop is ___ the right. | on | in, at | Магазин справа.
+t Excuse me и Sorry | Оба слова переводятся "извините", но они разные. Excuse me говорят заранее, чтобы обратиться к человеку или пройти. Sorry - когда уже что-то случилось: опоздала, наступила на ногу, не поняла. | Excuse me, where is the park? = Извините, где парк? ; Sorry, I'm late. = Извини, я опоздала. ; Sorry, I don't understand. = Извините, я не понимаю.
+f В Великобритании, Австралии, Индии и Японии машины ездят по левой стороне дороги. Переходя улицу в Лондоне, сначала смотри направо!
+f В США расстояния измеряют в милях. Одна миля - это примерно 1,6 километра.
+f Лондонское метро - самое старое в мире, оно открылось в 1863 году. Англичане называют его "the Tube" - "труба".
+d ? | Excuse me, where is the cinema? | Извините, где кинотеатр? || Sorry, I'm late. || How much is it?
+d R | The cinema? Go straight and turn right. | Кинотеатр? Идите прямо и поверните направо.
+d ? | Sorry, can you say that again? | Извините, можете повторить? || I'll take it. || That's all, thanks.
+d R | Sure! Go straight. Then turn right. | Конечно! Идите прямо. Потом поверните направо.
+d ? | Thank you! Is it far? | Спасибо! Это далеко? || Is it cheap? || What size?
+d R | No, it's near here. It's next to the park. | Нет, это рядом. Возле парка.
+d ? | Great! Thank you very much! | Отлично! Большое спасибо! || I'm lost. || It's too big.
+d R | You're welcome! | Пожалуйста!
+x Напиши в тетради, как пройти от твоего дома до школы или магазина. Три или четыре предложения. | Go straight. Turn left. The shop is on the right. It's near my home.
+
+## D26 | Let's talk about cartoons | Разговор о мультиках
+w character | персонаж, герой | кэрэктэр | 🎭
+w story | история | стори | 📜
+w song | песня | сонг | 🎶
+w snowman | снеговик | сноумэн | ⛄
+w princess | принцесса | принсэс | 👸
+w brave | смелый | брэйв | 🦸
+w kind | добрый | кайнд | 💗
+w scary | страшный | скэри | 👻
+p My favourite cartoon is Frozen. | Мой любимый мультик - "Холодное сердце". | Май фэйворит картун из Фроузэн.
+p Have you seen Madagascar? | Ты смотрела "Мадагаскар"? | Хэв ю син Мэдэгэскар?
+p Who's your favourite character? | Кто твой любимый персонаж? | Хуз ёр фэйворит кэрэктэр?
+p I love Olaf. He is so funny! | Обожаю Олафа. Он такой смешной! | Ай лав Олаф. Хи из соу фани!
+p I've seen it five times. | Я смотрела его пять раз. | Айв син ит файв таймз.
+p The songs are great! | Песни классные! | Зэ сонгз ар грэйт!
+s Elsa is brave and kind. | Эльза смелая и добрая. | Элса из брэйв энд кайнд.
+s Olaf is a funny snowman. | Олаф - смешной снеговик. | Олаф из э фани сноумэн.
+s I like the story. | Мне нравится история. | Ай лайк зэ стори.
+s It's not scary. | Это не страшно. | Итс нот скэри.
+s Anna is a princess. | Анна - принцесса. | Анна из э принсэс.
+s My favourite song is Let It Go. | Моя любимая песня - "Let It Go". | Май фэйворит сонг из Лэт Ит Гоу.
+g Have you ___ Madagascar? | seen | watch, like | Ты смотрела "Мадагаскар"?
+g Who's your favourite ___? | character | brave, scary | Кто твой любимый персонаж?
+g He is ___ funny! | so | much, many | Он такой смешной!
+g I've seen it five ___. | times | time, days | Я смотрела его пять раз.
+t He, she, it - он, она, оно | Про мальчика или мужчину - he. Про девочку или женщину - she. Про предмет, мультик или животное - it. После них всегда is. | He is funny. = Он смешной. ; She is brave. = Она смелая. ; It is great! = Это классно!
+f Белка Скрат из "Ледникового периода" - выдумка художников. Но в 2011 году учёные нашли кости древнего зверька с длинной мордой и клыками, очень похожего на Скрата.
+f Пингвины из "Мадагаскара" так понравились зрителям, что получили собственный мультсериал и отдельный фильм.
+f Первый полнометражный рисованный мультфильм - "Белоснежка и семь гномов" 1937 года. Его рисовали вручную три года.
+d P | Nastya, what's your favourite cartoon? | Настя, какой твой любимый мультик?
+d ? | My favourite cartoon is Frozen. | Мой любимый мультик - "Холодное сердце". || I'm looking for a hoodie. || Turn left.
+d P | Cool! Who's your favourite character? | Круто! Кто твой любимый персонаж?
+d ? | I love Olaf. He is so funny! | Обожаю Олафа. Он такой смешной! || It's near here. || The bill, please.
+d P | Yes! And have you seen Madagascar? | Да! А "Мадагаскар" ты смотрела?
+d ? | Of course! I've seen it five times. | Конечно! Я смотрела его пять раз. || I'll take it. || Is it far?
+d P | The penguins are the best! | Пингвины там лучшие!
+d ? | That's funny! Let's watch it together! | Смешно! Давай посмотрим вместе! || Go straight. || It's too small.
+x Напиши в тетради о любимом мультике: как называется, кто любимый герой и какой он. Четыре предложения. | My favourite cartoon is Frozen. My favourite character is Olaf. He is a funny snowman. I've seen it five times.
+
+## D27 | All about me | Большой рассказ о себе
+w hobby | хобби | хоби | 🎯
+w dream | мечта | дрим | 💭
+w travel | путешествовать | трэвэл | ✈️
+w learn | учить, учиться | лёрн | 🧠
+w speak | говорить | спик | 🗣️
+w English | английский | инглиш | 🇬🇧
+w world | мир | уорлд | 🌍
+w future | будущее | фьючэр | 🔮
+p Let me tell you about myself. | Давай я расскажу о себе. | Лэт ми тэл ю эбаут майсэлф.
+p My hobby is drawing. | Моё хобби - рисование. | Май хоби из дроинг.
+p I'm learning English. | Я учу английский. | Айм лёрнинг инглиш.
+p I want to travel the world. | Я хочу путешествовать по миру. | Ай уонт ту трэвэл зэ уорлд.
+p I can speak English a little. | Я немного говорю по-английски. | Ай кэн спик инглиш э литл.
+p That's all about me. | Вот и всё обо мне. | Зэтс ол эбаут ми.
+s My dream is to travel. | Моя мечта - путешествовать. | Май дрим из ту трэвэл.
+s I learn English every day. | Я учу английский каждый день. | Ай лёрн инглиш эври дэй.
+s I want to speak English well. | Я хочу хорошо говорить по-английски. | Ай уонт ту спик инглиш уэл.
+s What's your hobby? | Какое у тебя хобби? | Уотс ёр хоби?
+s I love the world of cartoons. | Я люблю мир мультиков. | Ай лав зэ уорлд оф картунз.
+s I have a big dream. | У меня есть большая мечта. | Ай хэв э биг дрим.
+g I'm ___ English. | learning | learn, speak | Я учу английский.
+g I want ___ travel the world. | to | at, a | Я хочу путешествовать по миру.
+g I can ___ English a little. | speak | dream, hobby | Я немного говорю по-английски.
+g My hobby ___ drawing. | is | are, am | Моё хобби - рисование.
+t Рассказ о себе - это цепочка готовых фраз | Ты уже знаешь всё, что нужно. Рассказ о себе - это просто фразы одна за другой: имя, возраст, откуда ты, семья, что любишь, что умеешь, о чём мечтаешь. Не переводи с русского - бери готовые фразы. | My name is Nastya. = Меня зовут Настя. ; I'm fourteen. = Мне четырнадцать. ; I like cartoons. = Я люблю мультики. ; I can draw. = Я умею рисовать.
+f В Индии по-английски говорит больше ста миллионов человек - это одна из самых больших англоговорящих стран мира.
+f Примерно половина всех сайтов в интернете написана на английском языке.
+f Писатель Уильям Шекспир первым записал сотни слов, которыми англичане пользуются до сих пор. Например, слово "lonely" - "одинокий".
+d T | Nastya, tell me about yourself! | Настя, расскажи о себе!
+d ? | OK! My name is Nastya. I'm fourteen. | Хорошо! Меня зовут Настя. Мне четырнадцать. || Turn right. || It's five dollars.
+d T | Lovely! Where are you from? | Чудесно! Откуда ты?
+d ? | I'm from Russia. I'm in the eighth grade. | Я из России. Я в восьмом классе. || I'm lost. || Here you are.
+d T | What's your hobby? | Какое у тебя хобби?
+d ? | My hobby is drawing. And I love cartoons! | Моё хобби - рисование. И я обожаю мультики! || How much is it? || What size?
+d T | And what's your dream? | А какая у тебя мечта?
+d ? | I want to travel the world. | Я хочу путешествовать по миру. || I want a burger. || Go straight.
+d T | Wonderful! Your English is very good! | Замечательно! У тебя очень хороший английский!
+d ? | Thank you! I'm learning English every day. | Спасибо! Я учу английский каждый день. || Sorry, I'm late. || Anything else?
+x Напиши в тетради большой рассказ о себе из восьми-десяти предложений. Используй всё, что выучила за курс. | Hello! My name is Nastya. I'm fourteen years old. I'm from Russia. I'm in the eighth grade. I have a cat. I like music and cartoons. My favourite cartoon is Frozen. I can draw and swim. I'm learning English. I want to travel the world.
+
+## D28 | Final test | Большой итоговый тест
+test
+f В слове "queue" ("очередь") пять букв, а читается оно как одна - "кью". Четыре буквы просто стоят в очереди и молчат.
+f Слово "alphabet" составлено из названий двух первых греческих букв: альфа и бета.
+f Ты прошла 28 дней и знаешь уже больше трёхсот английских слов и фраз. С таким запасом люди спокойно объясняются в поездках!
+x Напиши в тетради письмо новому другу из другой страны: расскажи о себе и задай ему три вопроса. | Hi! My name is Nastya. I'm fourteen. I'm from Russia. I like cartoons and music. What's your name? Where are you from? What do you like?

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0F0E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="English Speak">
+<!--PWA-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F0F0E'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F1EEE8' stroke-width='2'/%3E%3Ccircle cx='50' cy='32' r='4' fill='%23E0764A'/%3E%3C/svg%3E">
+<title>English Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="brand">English Speak</div>
+  <button class="cap streak" id="streakPill" data-go="progress"></button>
+  <div class="mwrap"><button class="burger" id="openSet" aria-label="Настройки" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i></span></button>
+  <div class="pop" id="menu" role="dialog" aria-label="Настройки" inert>
+   <div class="cap mi" style="--i:0">Настройки</div>
+   <div class="mi" style="--i:1"><label class="cap" for="nameIn">Как тебя зовут</label><input type="text" id="nameIn" maxlength="20" autocomplete="off"></div>
+   <div class="mi" style="--i:2"><span class="cap">Голос</span><div class="seg"><button data-go="voices">Выбрать голос</button></div></div>
+   <div class="mi" style="--i:3"><span class="cap">Подсказка русскими буквами</span><div class="seg" id="hintSeg"><button data-hint="1">Показывать</button><button data-hint="0">Скрыть</button></div></div>
+   <div class="mi" style="--i:4"><span class="cap">Звуки ответов</span><div class="seg" id="sfxSeg"><button data-sfx="1">Включены</button><button data-sfx="0">Выключены</button></div></div>
+   <div class="mi" style="--i:5"><span class="cap">Тема</span><div class="seg" id="themeSeg"><button data-m="auto">Авто</button><button data-m="dark">Тёмная</button><button data-m="light">Светлая</button></div></div>
+   <div class="mi" style="--i:6"><span class="cap">Все дни курса</span><div class="note-s">Для родителей: открыть все дни сразу, чтобы посмотреть курс.</div><div class="seg" id="openSeg"><button data-openall="0">По порядку</button><button data-openall="1">Открыть все</button></div></div>
+   <div class="mi" style="--i:7"><label class="cap" for="backup">Резервная копия</label><div class="note-s">Прогресс хранится только на этом телефоне. Код можно скопировать и сохранить в заметках.</div><textarea id="backup" spellcheck="false"></textarea><div class="brow"><button class="btn" id="copyB">Скопировать</button><button class="btn" id="loadB">Загрузить</button></div></div>
+   <div class="mi" style="--i:8"><span class="cap">Начать заново</span><div class="brow" id="resetRow"></div></div>
+  </div></div>
+ </header>
+
+ <section class="screen" id="s-today">
+  <div class="cap eb" id="tdCap"></div>
+  <h1 id="tdTitle" style="margin-top:12px"></h1>
+  <p class="lead" id="tdSub"></p>
+  <div class="hello" id="tdHello"></div>
+  <div class="hero">
+   <svg class="orbit" id="orbit" viewBox="0 0 300 300" role="img" aria-label="Прогресс дня"></svg>
+   <div class="big-num" id="minTxt"></div>
+  </div>
+  <button class="go" id="nextBtn"><span id="nextTxt"></span><i class="gl"></i><svg viewBox="0 0 40 24"><path d="M3 12h33M29 5.5L36 12l-7 6.5"/></svg></button>
+  <div class="sec"><h2>План дня</h2><span class="cap" id="planMin"></span></div>
+  <div class="rows" id="tdSteps"></div>
+  <button class="ln" id="tdBack" style="margin-top:16px" hidden></button>
+ </section>
+
+ <section class="screen" id="s-course">
+  <div class="cap eb">28 дней с нуля</div>
+  <h1 style="margin-top:12px">Курс</h1>
+  <p class="lead">Каждый день - шесть коротких шагов по 4-5 минут. Новый день открывается, когда пройден предыдущий. В конце каждого раздела - тест.</p>
+  <div id="courseBox"></div>
+ </section>
+
+ <section class="screen" id="s-practice">
+  <div class="cap eb">Сколько хочешь</div>
+  <h1 style="margin-top:12px">Практика</h1>
+  <div class="sec"><h2>Игры</h2></div>
+  <div class="rows" id="gameList"></div>
+  <div class="sec"><h2>Разговор с героями</h2></div>
+  <p class="lead no-ai" style="margin-top:0">Живой разговор с героями работает в версии приложения внутри Claude. Здесь можно потренировать те же темы в диалогах уроков.</p>
+  <p class="lead ai-only" style="margin-top:0">Герой отвечает тебе сам, как в настоящей переписке. Пиши, говори в микрофон или выбирай подсказку.</p>
+  <div class="rows ai-only" id="sceneList"></div>
+  <div class="sec"><h2>Ещё</h2></div>
+  <div class="rows plist">
+   <button class="row" data-go="note"><span class="t"><span class="ttl">Проверка тетради</span><span class="sub ai-only">Сфотографируй или напечатай - разберём ошибки</span><span class="sub no-ai">Письменное задание дня и пример ответа</span></span><span class="ln">Открыть</span></button>
+   <button class="row" data-go="dict"><span class="t"><span class="ttl">Словарь</span><span class="sub">Все слова и фразы курса с озвучкой</span></span><span class="ln">Открыть</span></button>
+   <button class="row" data-go="voices"><span class="t"><span class="ttl">Голоса</span><span class="sub">Послушай и выбери, кто будет с тобой говорить</span></span><span class="ln">Открыть</span></button>
+  </div>
+ </section>
+
+ <section class="screen" id="s-toons">
+  <div class="cap eb">Смотри и слушай</div>
+  <h1 style="margin-top:12px">Мультики</h1>
+  <p class="lead">Короткие отрывки на английском. Сначала послушай слова под отрывком, потом смотри и лови их на слух. Не страшно, если понятно не всё - так и учатся.</p>
+  <div class="note" id="toonNote" hidden></div>
+  <div id="toonList"></div>
+  <div class="note">Отрывки открываются на YouTube. Включи там английские субтитры (кнопка CC) - так легче.</div>
+ </section>
+
+ <section class="screen" id="s-progress">
+  <div class="cap eb">Твоя орбита</div>
+  <h1 style="margin-top:12px">Прогресс</h1>
+  <div class="stats" id="stats"></div>
+  <div class="sec"><h2>Эта неделя</h2></div>
+  <div class="week" id="week"></div>
+  <div class="sec"><h2>Тесты</h2></div>
+  <div class="rows" id="testRows"></div>
+  <div class="sec"><h2>Награды</h2></div>
+  <div class="badges" id="badges"></div>
+ </section>
+
+ <section class="screen" id="s-lesson">
+  <div class="lx-top"><button class="lx-x" id="lxQuit" aria-label="Закрыть урок"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="sbar"><i id="lxBar"></i></div><span class="cap" id="lxCombo"></span></div>
+  <div class="cap" id="lxTitle" hidden></div>
+  <div class="lx-body" id="lxBody"></div>
+  <div class="lx-foot" id="lxFoot"></div>
+ </section>
+
+ <section class="screen" id="s-game">
+  <div class="lx-top"><button class="lx-x" id="gQuit" aria-label="Закрыть игру"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="cap" id="gTitle" style="flex:1;text-align:left;min-width:0"></span><span class="cap" id="gScore"></span></div>
+  <div class="g-body" id="gBody"></div>
+ </section>
+
+ <section class="screen" id="s-chat">
+  <div class="lx-top"><button class="lx-x" id="chQuit" aria-label="Закрыть разговор"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="cap" id="chTitle" style="flex:1;text-align:left"></span></div>
+  <div class="chat" id="chBox"></div>
+  <div class="ch-foot"><div id="chHints"></div>
+   <form id="chForm"><input type="text" id="chIn" placeholder="Напиши по-английски" autocomplete="off" autocapitalize="sentences" lang="en"><button type="button" class="icb" id="chMic" aria-label="Сказать в микрофон"></button><button class="icb" aria-label="Отправить"><svg viewBox="0 0 40 24"><path d="M3 12h33M29 5.5L36 12l-7 6.5"/></svg></button></form></div>
+ </section>
+
+ <section class="screen" id="s-note">
+  <button class="ln" data-go="practice">Назад</button>
+  <h1 style="margin-top:8px">Проверка тетради</h1>
+  <div id="noteBody"></div>
+ </section>
+
+ <section class="screen" id="s-dict">
+  <button class="ln" data-go="practice">Назад</button>
+  <h1 style="margin-top:8px">Словарь</h1>
+  <div class="tabs" id="dictTabs"></div>
+  <div id="dictList"></div>
+ </section>
+
+ <section class="screen" id="s-voices">
+  <button class="ln" data-go="practice">Назад</button>
+  <h1 style="margin-top:8px">Голоса</h1>
+  <p class="lead">Послушай все голоса и выбери тот, который звучит приятнее и больше похож на живого человека.</p>
+  <div class="sec"><h2>Живые голоса</h2></div>
+  <div class="rows" id="vLive"></div>
+  <div class="sec"><h2>Голоса, вшитые в приложение</h2></div>
+  <p class="lead" style="margin-top:0">Работают без интернета. Если выберешь не первый - курс переозвучим этим голосом.</p>
+  <div class="rows" id="vBuilt"></div>
+ </section>
+</div>
+
+<nav class="nav" id="nav"></nav>
+<div class="veil" id="veil"></div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="course">/*COURSE*/</script>
+<script type="application/json" id="toons">/*TOONS*/</script>
+<script type="application/json" id="vsamples">/*VSAMPLES*/</script>
+/*AUDINLINE*/
+<script>
+{
+/*JS*/
+}
+</script>
+</body>
+</html>

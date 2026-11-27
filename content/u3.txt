@@ -1,0 +1,242 @@
+# U3 | Мой день | Школа, время, дни недели и переписка с друзьями
+## D15 | At school | Школа
+w school | школа | скул | 🏫
+w teacher | учитель | тичэр | 👩‍🏫
+w lesson | урок | лэсэн | 📖
+w homework | домашка | хоумуорк | 📝
+w pen | ручка | пэн | 🖊️
+w bag | сумка, рюкзак | бэг | 🎒
+w easy | лёгкий | изи | 🪶
+w difficult | трудный | дификэлт | 🧗
+p I go to school. | Я хожу в школу. | Ай гоу ту скул.
+p I'm in the eighth grade. | Я в восьмом классе. | Айм ин зэ эйтс грэйд.
+p My favourite subject is art. | Мой любимый предмет - рисование. | Май фэйворит сабджэкт из арт.
+p I have a lot of homework. | У меня много домашки. | Ай хэв э лот оф хоумуорк.
+p English is easy! | Английский - это легко! | Инглиш из изи!
+p Can you help me? | Можешь мне помочь? | Кэн ю хэлп ми?
+s My teacher is good. | Мой учитель хороший. | Май тичэр из гуд.
+s The lesson is difficult. | Урок трудный. | Зэ лэсэн из дификэлт.
+s I have a pen and a book. | У меня есть ручка и книга. | Ай хэв э пэн энд э бук.
+s My bag is black. | Мой рюкзак чёрный. | Май бэг из блэк.
+s I don't like homework. | Я не люблю домашку. | Ай доунт лайк хоумуорк.
+s I like my school. | Мне нравится моя школа. | Ай лайк май скул.
+g I go ___ school. | to | at, is | Я хожу в школу.
+g I have a lot ___ homework. | of | to, a | У меня много домашки.
+g Can you help ___? | me | my, I | Можешь мне помочь?
+g English ___ easy! | is | are, am | Английский - это легко!
+t Как читается sh, ch и th | Две буквы вместе часто дают один звук. Sh читается как "ш". Ch - как "ч". Th - это звук, которого нет в русском: кончик языка между зубами, получается что-то между "с" и "з". | she = ши ; chocolate = чоклэт ; thank you = сэнк ю ; this = зис
+f Слово "school" произошло от греческого слова, которое значило "свободное время, досуг". Древние греки считали учёбу лучшим отдыхом.
+f В США оценки ставят не цифрами, а буквами. A - это отлично, а F - "не сдал".
+f Американские школьники говорят не "восьмой класс", а "восьмая ступень" - eighth grade. А в Англии это называется Year 9.
+d T | Hello, Nastya! Do you like school? | Привет, Настя! Тебе нравится школа?
+d ? | Yes, I do. I'm in the eighth grade. | Да. Я в восьмом классе. || I'm hungry. || Penguins are funny.
+d T | What's your favourite subject? | Какой твой любимый предмет?
+d ? | My favourite subject is art. | Мой любимый предмет - рисование. || My favourite colour is blue. || I can swim.
+d T | Lovely! And English? Is it difficult? | Чудесно! А английский? Он трудный?
+d ? | No! English is easy! | Нет! Английский - это легко! || I'm tired today. || No, I can't.
+d T | Great! Do you have a lot of homework? | Отлично! У тебя много домашки?
+d ? | Yes. Can you help me? | Да. Можешь мне помочь? || Me too! || I'm from Russia.
+d T | Of course! | Конечно!
+x Напиши в тетради о школе: в каком ты классе, какой предмет любимый, что легко и что трудно. | I go to school. I'm in the eighth grade. My favourite subject is art. English is easy. Homework is difficult.
+
+## D16 | Days of the week | Дни недели
+w Monday | понедельник | мандэй |
+w Tuesday | вторник | тьюздэй |
+w Wednesday | среда | уэнздэй |
+w Thursday | четверг | сёрздэй |
+w Friday | пятница | фрайдэй |
+w Saturday | суббота | сэтэдэй |
+w Sunday | воскресенье | сандэй |
+w tomorrow | завтра | тумороу | ⏭️
+w weekend | выходные | уикэнд | 🎉
+w day | день | дэй | ☀️
+p What day is it today? | Какой сегодня день? | Уот дэй из ит тудэй?
+p Today is Monday. | Сегодня понедельник. | Тудэй из мандэй.
+p See you tomorrow! | Увидимся завтра! | Си ю тумороу!
+p I love weekends! | Обожаю выходные! | Ай лав уикэндз!
+p Have a nice day! | Хорошего дня! | Хэв э найс дэй!
+s Tomorrow is Friday. | Завтра пятница. | Тумороу из фрайдэй.
+s See you on Sunday! | Увидимся в воскресенье! | Си ю он сандэй!
+s I go to school on Monday. | Я иду в школу в понедельник. | Ай гоу ту скул он мандэй.
+s I don't like Mondays. | Я не люблю понедельники. | Ай доунт лайк мандэйз.
+s Saturday is my favourite day. | Суббота - мой любимый день. | Сэтэдэй из май фэйворит дэй.
+s Today is Wednesday. | Сегодня среда. | Тудэй из уэнздэй.
+g What day is it ___? | today | Monday, weekend | Какой сегодня день?
+g See you ___! | tomorrow | day, week | Увидимся завтра!
+g See you ___ Sunday! | on | in, at | Увидимся в воскресенье!
+g Have a nice ___! | day | today, good | Хорошего дня!
+t Дни недели - с большой буквы | В английском дни недели всегда пишутся с большой буквы. А перед днём ставится маленькое слово on: "в понедельник" - on Monday. | on Monday = в понедельник ; on Friday = в пятницу ; See you on Sunday! = Увидимся в воскресенье!
+f Английские дни недели названы в честь Солнца, Луны и древних богов. Sunday - день Солнца, Monday - день Луны, а Thursday - день бога грома Тора.
+f В США неделя в календарях начинается с воскресенья, а не с понедельника.
+f Американцы пишут дату наоборот: сначала месяц, потом число. 12/25 - это 25 декабря, Рождество.
+d P | Hi, Nastya! What day is it today? | Привет, Настя! Какой сегодня день?
+d ? | Today is Friday. | Сегодня пятница. || I'm fourteen. || I like green apples.
+d P | Yes! Tomorrow is Saturday. I love weekends! | Да! Завтра суббота. Обожаю выходные!
+d ? | Me too! Saturday is my favourite day. | Я тоже! Суббота - мой любимый день. || I'm sick. || My bag is black.
+d P | Can you play games tomorrow? | Можешь завтра поиграть?
+d ? | Sure! See you tomorrow! | Конечно! Увидимся завтра! || I don't understand. || No, I don't.
+d P | Bye! Have a nice day! | Пока! Хорошего дня!
+x Напиши в тетради все дни недели по порядку. Потом напиши, какой день сегодня и какой завтра. | Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Today is Friday. Tomorrow is Saturday.
+
+## D17 | What time is it? | Время и приветствия по времени дня
+w morning | утро | морнинг | 🌅
+w evening | вечер | ивнинг | 🌆
+w night | ночь | найт | 🌙
+w time | время | тайм | ⏰
+w now | сейчас | нау | 👇
+w late | поздно | лэйт | 🕛
+w early | рано | ёрли | 🐓
+w eleven | одиннадцать | илэвэн |
+w twelve | двенадцать | туэлв |
+p What time is it? | Сколько времени? | Уот тайм из ит?
+p It's seven o'clock. | Семь часов. | Итс сэвэн оклок.
+p Good morning! | Доброе утро! | Гуд морнинг!
+p Good night! | Спокойной ночи! | Гуд найт!
+p It's late. | Уже поздно. | Итс лэйт.
+p I'm sleepy. | Я хочу спать. | Айм слипи.
+s Good evening! | Добрый вечер! | Гуд ивнинг!
+s It's ten o'clock now. | Сейчас десять часов. | Итс тэн оклок нау.
+s It's early. | Ещё рано. | Итс ёрли.
+s It's twelve o'clock. | Двенадцать часов. | Итс туэлв оклок.
+s Sorry, I'm late. | Извини, я опоздала. | Сори, айм лэйт.
+s It's time to go. | Пора идти. | Итс тайм ту гоу.
+g What ___ is it? | time | day, now | Сколько времени?
+g It's seven ___. | o'clock | time, late | Семь часов.
+g Good ___! (утром) | morning | night, evening | Доброе утро!
+g Sorry, I'm ___. | late | early, time | Извини, я опоздала.
+t It's - "это" про время и погоду | Когда говорим о времени, начинаем с It's. Само it здесь не переводится. O'clock значит "ровно столько-то часов". | It's seven o'clock. = Семь часов. ; It's late. = Поздно. ; It's time to go. = Пора идти.
+f В Америке время считают по 12 часов. 7 утра - это 7 a.m., а 7 вечера - 7 p.m. "Девятнадцать часов" там почти никто не говорит.
+f Слово "clock" произошло от старинного слова "колокол". Первые городские часы не показывали время, а отбивали его звоном.
+f Биг-Бен в Лондоне - это название не башни и не часов, а большого колокола внутри. Сама башня называется башней Елизаветы.
+d M | Good morning, Nastya! | Доброе утро, Настя!
+d ? | Good morning, Max! What time is it? | Доброе утро, Макс! Сколько времени? || Good night! || I'm fourteen.
+d M | It's eight o'clock. | Восемь часов.
+d ? | No way! I'm late! | Да ладно! Я опаздываю! || It's early. || I love weekends!
+d M | Don't worry! Today is Saturday. | Не переживай! Сегодня суббота.
+d ? | Really? Great! I'm sleepy. Good night! | Правда? Отлично! Я хочу спать. Спокойной ночи! || See you on Monday. || Can you help me?
+d M | That's funny! | Смешно!
+x Напиши в тетради: три приветствия для разного времени дня и сколько сейчас времени. | Good morning! Good evening! Good night! It's seven o'clock now.
+
+## D18 | My day | Что я делаю каждый день
+w get up | вставать | гет ап | 🛏️
+w eat | есть, кушать | ит | 🍽️
+w breakfast | завтрак | брэкфэст | 🥞
+w go | идти | гоу | 🚶
+w watch | смотреть | уотч | 👀
+w sleep | спать | слип | 😴
+w every day | каждый день | эври дэй | 🔁
+w after | после | афтэр | ➡️
+p I get up at seven. | Я встаю в семь. | Ай гет ап эт сэвэн.
+p I eat breakfast. | Я завтракаю. | Ай ит брэкфэст.
+p I do my homework. | Я делаю домашку. | Ай ду май хоумуорк.
+p I watch cartoons every day. | Я смотрю мультики каждый день. | Ай уотч картунз эври дэй.
+p I go to bed at ten. | Я ложусь спать в десять. | Ай гоу ту бэд эт тэн.
+p After school I go home. | После школы я иду домой. | Афтэр скул ай гоу хоум.
+s I go to school at eight. | Я иду в школу в восемь. | Ай гоу ту скул эт эйт.
+s I sleep a lot. | Я много сплю. | Ай слип э лот.
+s I play games after school. | Я играю в игры после школы. | Ай плэй гэймз афтэр скул.
+s I eat an apple every day. | Я ем яблоко каждый день. | Ай ит эн эпл эври дэй.
+s I watch cartoons in the evening. | Я смотрю мультики вечером. | Ай уотч картунз ин зэ ивнинг.
+s I get up early. | Я встаю рано. | Ай гет ап ёрли.
+g I get up ___ seven. | at | on, in | Я встаю в семь.
+g I ___ my homework. | do | go, am | Я делаю домашку.
+g I go ___ bed at ten. | to | at, on | Я ложусь спать в десять.
+g I watch cartoons ___ day. | every | after, at | Я смотрю мультики каждый день.
+t At, on, in - маленькие слова про время | Точное время - с at. День недели - с on. Часть дня - с in the. | at seven = в семь ; on Monday = в понедельник ; in the morning = утром ; in the evening = вечером
+f Слово "breakfast" состоит из двух: break - "прервать" и fast - "голодание". Завтрак - это конец ночной голодовки.
+f Зная всего тысячу самых частых английских слов, можно понять большую часть обычного разговора.
+f Точка над буквами i и j имеет своё название - tittle.
+d R | What do you do after school, Nastya? | Что ты делаешь после школы, Настя?
+d ? | After school I go home. | После школы я иду домой. || I'm from Russia. || Today is Monday.
+d R | And then? | А потом?
+d ? | I do my homework. | Я делаю домашку. || It's seven o'clock. || I have a cat.
+d R | Good girl! Do you watch cartoons? | Молодец! Ты смотришь мультики?
+d ? | Yes! I watch cartoons every day. | Да! Я смотрю мультики каждый день. || No, I can't. || Good morning!
+d R | Me too! And I go to bed at twelve. | Я тоже! И ложусь спать в двенадцать.
+d ? | No way! It's late! | Да ладно! Это поздно! || It's yummy! || Have a nice day!
+x Напиши в тетради свой день: когда встаёшь, что делаешь после школы, когда ложишься спать. Пять предложений. | I get up at seven. I go to school at eight. After school I go home. I do my homework. I go to bed at ten.
+
+## D19 | Chatting | Переписка с друзьями
+w message | сообщение | мэсидж | 💬
+w phone | телефон | фоун | 📱
+w photo | фото | фоутоу | 📷
+w video | видео | видиоу | 🎬
+w busy | занятый | бизи | ⏳
+w free | свободный | фри | 🕊️
+w later | позже | лэйтэр | 🔜
+w wait | ждать | уэйт | ✋
+p What's up? | Как дела? Что нового? | Уотс ап?
+p Not much. | Ничего особенного. | Нот мач.
+p What are you doing? | Что делаешь? | Уот ар ю дуинг?
+p I'm watching a cartoon. | Я смотрю мультик. | Айм уотчинг э картун.
+p Send me a photo! | Пришли мне фото! | Сэнд ми э фоутоу!
+p Talk to you later! | Поговорим позже! | Ток ту ю лэйтэр!
+p Wait a minute. | Подожди минутку. | Уэйт э минит.
+s I'm busy now. | Я сейчас занята. | Айм бизи нау.
+s Are you free today? | Ты сегодня свободна? | Ар ю фри тудэй?
+s I'm doing my homework. | Я делаю домашку. | Айм дуинг май хоумуорк.
+s Send me a message. | Напиши мне сообщение. | Сэнд ми э мэсидж.
+s I like your photo! | Мне нравится твоё фото! | Ай лайк ёр фоутоу!
+s This video is so funny! | Это видео такое смешное! | Зис видиоу из соу фани!
+g What are you ___? | doing | do, later | Что делаешь?
+g I'm ___ a cartoon. | watching | watch, wait | Я смотрю мультик.
+g Send ___ a photo! | me | my, I | Пришли мне фото!
+g Talk to you ___! | later | late, wait | Поговорим позже!
+t Прямо сейчас: I'm watching | Когда что-то происходит прямо сейчас, говорим I'm и добавляем к действию окончание -ing. Сравни: I watch cartoons every day - вообще, каждый день. I'm watching a cartoon - прямо сейчас. | I'm watching a cartoon. = Я смотрю мультик (сейчас). ; I'm doing my homework. = Я делаю домашку (сейчас). ; What are you doing? = Что ты делаешь (сейчас)?
+f Знак @ по-английски называется просто "at". А в России это "собака", в Италии - "улитка", в Нидерландах - "обезьяний хвост".
+f Слово "emoji" пришло из японского: "э" - картинка, "модзи" - знак. С английским словом emotion оно не связано, это совпадение.
+f Слово "selfie" стало словом года по версии Оксфордского словаря в 2013 году.
+d P | Hey, Nastya! What's up? | Эй, Настя! Как дела?
+d ? | Not much. What are you doing? | Ничего особенного. Что делаешь? || Good night! || I'm in the eighth grade.
+d P | I'm watching a video. It's so funny! | Смотрю видео. Такое смешное!
+d ? | Cool! Send me the video! | Круто! Пришли мне видео! || I get up at seven. || It's seven o'clock.
+d P | OK! Wait a minute. Are you free today? | Ок! Подожди минутку. Ты сегодня свободна?
+d ? | Sorry, I'm busy now. I'm doing my homework. | Извини, я сейчас занята. Делаю домашку. || Yes, I can swim. || My bag is black.
+d P | OK! Talk to you later! | Ок! Поговорим позже!
+d ? | Bye! See you! | Пока! Увидимся! || What's wrong? || I'm hungry.
+x Напиши в тетради короткую переписку с другом из шести сообщений: поздоровайся, спроси, что он делает, расскажи, что делаешь ты, попрощайся. | Hi! What's up? - Not much. What are you doing? - I'm watching a cartoon. And you? - I'm doing my homework. - OK! Talk to you later! - Bye!
+
+## D20 | Let's go! | Планы и приглашения
+w park | парк | парк | 🌳
+w cinema | кино, кинотеатр | синэма | 🎦
+w together | вместе | тугэзэр | 👭
+w idea | идея | айдиа | 💡
+w fun | веселье, весело | фан | 🎈
+w walk | гулять, прогулка | уок | 🚶‍♀️
+w with | с | уиз | 🔗
+p Let's go to the park! | Пойдём в парк! | Лэтс гоу ту зэ парк!
+p Do you want to watch a cartoon? | Хочешь посмотреть мультик? | Ду ю уонт ту уотч э картун?
+p Good idea! | Хорошая идея! | Гуд айдиа!
+p Sorry, I can't. | Извини, не могу. | Сори, ай кант.
+p Maybe tomorrow. | Может, завтра. | Мэйби тумороу.
+p Sounds good! | Звучит отлично! | Саундз гуд!
+p Let's do it together! | Давай сделаем это вместе! | Лэтс ду ит тугэзэр!
+s Let's go to the cinema! | Пойдём в кино! | Лэтс гоу ту зэ синэма!
+s Do you want to play? | Хочешь поиграть? | Ду ю уонт ту плэй?
+s Let's go for a walk. | Пойдём погуляем. | Лэтс гоу фор э уок.
+s It's so much fun! | Это так весело! | Итс соу мач фан!
+s I want to go with you. | Я хочу пойти с тобой. | Ай уонт ту гоу уиз ю.
+s Let's watch it together! | Давай посмотрим вместе! | Лэтс уотч ит тугэзэр!
+g ___ go to the park! | Let's | Do, I'm | Пойдём в парк!
+g Do you want ___ watch a cartoon? | to | at, a | Хочешь посмотреть мультик?
+g Sorry, I ___. | can't | don't, not | Извини, не могу.
+g Sounds ___! | good | well, idea | Звучит отлично!
+t Let's - "давай" | Чтобы предложить что-то сделать вместе, начни с Let's и добавь действие. Согласиться можно так: Good idea! Sounds good! Sure! Отказаться вежливо: Sorry, I can't. Maybe tomorrow. | Let's go! = Пойдём! ; Let's play! = Давай играть! ; Let's watch a cartoon! = Давай посмотрим мультик!
+f Фраза "Do you want to build a snowman?" из "Холодного сердца" построена точно как в этом уроке: Do you want to - и действие.
+f Слово "robot" придумал не англичанин, а чешский писатель Карел Чапек в 1920 году. По-чешски "робота" - тяжёлая работа.
+f Британцы говорят "film" и "cinema", а американцы чаще - "movie" и "movie theater".
+d R | Hi, Nastya! Are you free today? | Привет, Настя! Ты сегодня свободна?
+d ? | Yes, I'm free. What's up? | Да, свободна. А что? || I'm sleepy. || Today is Monday.
+d R | Let's go to the park! | Пойдём в парк!
+d ? | Sorry, I can't. Maybe tomorrow. | Извини, не могу. Может, завтра. || I get up at seven. || It's late.
+d R | OK. Do you want to watch a cartoon? | Ладно. Хочешь посмотреть мультик?
+d ? | Good idea! Let's watch it together! | Хорошая идея! Давай посмотрим вместе! || Wait a minute. || I'm in the eighth grade.
+d R | Sounds good! See you at five! | Отлично! Увидимся в пять!
+x Напиши в тетради три приглашения с Let's и по одному ответу на каждое. | Let's go to the park! - Good idea! Let's watch a cartoon! - Sounds good! Let's play games! - Sorry, I can't. Maybe tomorrow.
+
+## D21 | Test 3 | Повторение и тест раздела
+test
+f У слова "run" в Оксфордском словаре больше 600 значений - это рекорд среди английских слов.
+f Самое длинное слово в больших английских словарях состоит из 45 букв. Это название болезни лёгких, и даже врачи им почти не пользуются.
+f Космонавты и астронавты на Международной космической станции обязаны знать два языка: английский и русский.
+x Напиши в тетради рассказ "Мой день" из шести предложений и пригласи друга куда-нибудь в конце. | I get up at seven. I go to school. My favourite subject is art. After school I do my homework. I watch cartoons in the evening. Let's go to the park on Saturday!
