@@ -5,7 +5,8 @@ function loadDay(n){
  if(INLINE){Object.assign(AUD,INLINE);INLINE=null}
  if(audLoad[n])return audLoad[n];
  if(document.getElementById('aud'))return audLoad[n]=Promise.resolve();
- return audLoad[n]=fetch('audio/d'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(AUD,j)}).catch(()=>{audLoad[n]=null});
+ const get=()=>fetch('audio/d'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+ return audLoad[n]=get().catch(()=>new Promise(r=>setTimeout(r,1500)).then(get)).then(j=>{Object.assign(AUD,j)}).catch(()=>{audLoad[n]=null;toast('Не получилось загрузить звук. Проверь интернет')});
 }
 const loadDays=ns=>Promise.all(uniqBy(ns,x=>x).map(loadDay));
 /* возможности артефакта Claude: спросить ИИ, микрофон, живой голос */
@@ -38,6 +39,14 @@ function webDict(){
 }
 const LIVE={R:'buttery',P:'glassy',M:'rounded',T:'airy',N:'airy'};
 let player=null,speakTok=0;
+/* один общий плеер: iPhone разрешает ему играть и без нажатия, если его "разбудить" первым касанием */
+const AEL=new Audio();AEL.preload='auto';let aelOk=false,failTold=0;
+const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function unlockAudio(){if(aelOk)return;aelOk=true;if(!AEL.paused)return;try{AEL.src=SILENT;AEL.volume=1;const p=AEL.play();if(p)p.then(()=>{},e=>{if(e&&e.name==='NotAllowedError')aelOk=false})}catch(e){aelOk=false}
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+function playFail(e){const now=Date.now();if(now-failTold<8000)return;failTold=now;
+ toast(e&&e.name==='NotAllowedError'?'Нажми на значок динамика, чтобы услышать':'Звук не включился. Проверь громкость телефона')}
 function stopSpeak(){speakTok++;if(player){player.onended=player.onerror=null;player.pause();player=null}
  try{speechSynthesis.cancel()}catch(e){} try{if(CAP.tts&&liveOn)CAP.tts.stop()}catch(e){} liveOn=false;
  document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'))}
@@ -49,10 +58,10 @@ function speak(v,text,o){
  if(btn)btn.classList.add('playing');
  const rec=AUD[v+'|'+text]||AUD['R|'+text];
  const wantLive=(o.force||S.voice)==='live'&&CAP.tts;
- const built=()=>{if(!rec)return false;player=new Audio('data:audio/mpeg;base64,'+(o.slow?rec.s:rec.n));player.onended=player.onerror=fin;player.play().catch(fin);return true};
+ const built=()=>{if(!rec)return false;player=AEL;AEL.onended=fin;AEL.onerror=()=>{playFail();fin()};AEL.src='data:audio/mpeg;base64,'+(o.slow?rec.s:rec.n);const pr=AEL.play();if(pr)pr.catch(e=>{if(e&&e.name==='AbortError')return;playFail(e);fin()});return true};
  const browser=()=>{try{const u=new SpeechSynthesisUtterance(text);u.onend=u.onerror=fin;u.lang='en-US';u.rate=o.slow?.6:.9;
    const vs=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),pick=n=>vs.find(x=>n.test(x.name));
-   const vv=pick(/natural/i)||pick(/google us/i)||pick(/samantha|aria|jenny/i)||vs[0];if(vv)u.voice=vv;speechSynthesis.speak(u)}catch(e){fin()}};
+   const vv=pick(/natural/i)||pick(/google us/i)||pick(/samantha|aria|jenny/i)||vs[0];if(vv)u.voice=vv;else toast('Звук ещё загружается, нажми на динамик через пару секунд');speechSynthesis.speak(u)}catch(e){fin()}};
  if(wantLive||(!rec&&CAP.tts)){liveOn=true;
   CAP.tts.speak(text,{voice:o.liveVoice||LIVE[v]||'buttery',rate:o.slow?.75:1,language:'en'}).then(fin,()=>{if(tok!==speakTok)return;liveOn=false;if(!built())browser()});return}
  if(!built())browser();

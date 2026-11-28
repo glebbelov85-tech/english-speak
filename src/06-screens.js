@@ -110,7 +110,7 @@ function playVoice(key,btn){
  const [kind,id]=key.split(':');
  if(kind==='live'){speak('R',VTEXT,{force:'live',liveVoice:id,btn});return}
  stopSpeak();const v=VSAMPLES.find(x=>x.id===id);if(!v)return;btn.classList.add('playing');
- player=new Audio('data:audio/mpeg;base64,'+v.a);player.onended=player.onerror=()=>btn.classList.remove('playing');player.play().catch(()=>btn.classList.remove('playing'));
+ player=AEL;AEL.onended=AEL.onerror=()=>btn.classList.remove('playing');AEL.src='data:audio/mpeg;base64,'+v.a;AEL.play().catch(e=>{btn.classList.remove('playing');playFail(e)});
 }
 function pickVoice(key){
  const [kind,id]=key.split(':');
