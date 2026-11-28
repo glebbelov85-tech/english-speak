@@ -129,7 +129,7 @@ EX.pick_pic=(ex,b)=>{const it=ex.it,hear=ex.hear;
  head(b,hear?'Что ты слышишь?':'Выбери картинку',hear?'':`"${esc(it.ru)}"`);
  let main;if(hear){main=listenRow(b,it,true);setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},300)}
  options(b,list,x=>x.id===it.id,(ok,x,bt)=>{if(!hear&&ok)sayItem(it);answer(ok,{correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:hear||!ok})},
-  {cls:'grid',html:x=>`<span class="emo">${x.em}</span>${hear?'':`<span class="lbl">${esc(x.en)}</span>`}`});
+  {cls:'grid',html:x=>`<span class="emo">${x.em}</span>${hear?`<span class="lru">${esc(x.ru.split(/[,;(]/)[0].trim())}</span>`:`<span class="lbl">${esc(x.en)}</span>`}`});
 };
 EX.pick_ru=(ex,b)=>{const it=ex.it,hear=ex.hear;
  const list=shuffle([it].concat(distract(it,2)));

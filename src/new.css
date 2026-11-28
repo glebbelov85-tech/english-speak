@@ -150,3 +150,6 @@ a.ln{text-decoration:none}
 .endbox h1{margin-top:4px}
 .btnrow{display:flex;gap:26px;flex-wrap:wrap;margin-top:8px}
 [hidden]{display:none!important}
+
+.lru{display:block;font:400 14px/1.2 var(--sans);color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.mf .lru{font-size:12px;margin-top:2px}

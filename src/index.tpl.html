@@ -24,7 +24,7 @@
   <div class="pop" id="menu" role="dialog" aria-label="Настройки" inert>
    <div class="cap mi" style="--i:0">Настройки</div>
    <div class="mi" style="--i:1"><label class="cap" for="nameIn">Как тебя зовут</label><input type="text" id="nameIn" maxlength="20" autocomplete="off"></div>
-   <div class="mi" style="--i:2"><span class="cap">Голос</span><div class="seg"><button data-go="voices">Выбрать голос</button></div></div>
+   <div class="mi" style="--i:2"><span class="cap">Голос</span><div class="seg"><button data-go="voices">Выбрать голос</button><button data-go="sound">Проверить звук</button></div></div>
    <div class="mi" style="--i:3"><span class="cap">Подсказка русскими буквами</span><div class="seg" id="hintSeg"><button data-hint="1">Показывать</button><button data-hint="0">Скрыть</button></div></div>
    <div class="mi" style="--i:4"><span class="cap">Звуки ответов</span><div class="seg" id="sfxSeg"><button data-sfx="1">Включены</button><button data-sfx="0">Выключены</button></div></div>
    <div class="mi" style="--i:5"><span class="cap">Тема</span><div class="seg" id="themeSeg"><button data-m="auto">Авто</button><button data-m="dark">Тёмная</button><button data-m="light">Светлая</button></div></div>
@@ -69,6 +69,7 @@
   <div class="rows plist">
    <button class="row" data-go="note"><span class="t"><span class="ttl">Проверка тетради</span><span class="sub ai-only">Сфотографируй или напечатай - разберём ошибки</span><span class="sub no-ai">Письменное задание дня и пример ответа</span></span><span class="ln">Открыть</span></button>
    <button class="row" data-go="dict"><span class="t"><span class="ttl">Словарь</span><span class="sub">Все слова и фразы курса с озвучкой</span></span><span class="ln">Открыть</span></button>
+   <button class="row" data-go="sound"><span class="t"><span class="ttl">Проверка звука</span><span class="sub">Если не слышно фраз - зайди сюда</span></span><span class="ln">Открыть</span></button>
    <button class="row" data-go="voices"><span class="t"><span class="ttl">Голоса</span><span class="sub">Послушай и выбери, кто будет с тобой говорить</span></span><span class="ln">Открыть</span></button>
   </div>
  </section>
@@ -124,6 +125,14 @@
   <h1 style="margin-top:8px">Словарь</h1>
   <div class="tabs" id="dictTabs"></div>
   <div id="dictList"></div>
+ </section>
+
+ <section class="screen" id="s-sound">
+  <button class="ln" data-go="practice">Назад</button>
+  <h1 style="margin-top:8px">Проверка звука</h1>
+  <p class="lead">Сначала прибавь громкость телефона кнопкой сбоку. Потом нажимай кнопки по очереди и отметь, где слышно фразу "Hello! I'm Nastya."</p>
+  <div class="rows" id="sndRows"></div>
+  <div class="note" id="sndNote"></div>
  </section>
 
  <section class="screen" id="s-voices">

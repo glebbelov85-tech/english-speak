@@ -1,7 +1,7 @@
 /* ===== 08 запуск и нажатия ===== */
 $('nav').innerHTML=VIEWS.map(v=>`<button data-view="${v.id}"><span>${esc(v.name)}</span></button>`).join('');
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-view],[data-go],[data-step],[data-day],[data-game],[data-scene],[data-toon],[data-tsay],[data-dsay],[data-du],[data-vplay],[data-vpick],[data-m],[data-hint],[data-sfx],[data-openall]');if(!t)return;
+ const t=e.target.closest('[data-view],[data-go],[data-step],[data-day],[data-game],[data-scene],[data-toon],[data-tsay],[data-dsay],[data-du],[data-vplay],[data-vpick],[data-m],[data-hint],[data-sfx],[data-openall],[data-snd],[data-sndok]');if(!t)return;
  const d=t.dataset;
  if(d.view||d.go){close();goto(d.view||d.go);return}
  if(d.step!==undefined&&t.id!=='nextBtn'){startStep(VD,d.step);return}
@@ -11,6 +11,8 @@ document.addEventListener('click',e=>{
  if(d.toon){const was=S.toons[d.toon];if(was)delete S.toons[d.toon];else{S.toons[d.toon]=today();if(S.toonFrom){markStep(S.toonFrom,'toon',15);toast('Задание дня выполнено: +15 звёзд');S.toonFrom=0}}save();renderToons();return}
  if(d.tsay){speak('R',d.tsay,{btn:t});return}
  if(d.dsay){const it=ITEMS[d.dsay];t.classList.add('playing');loadDay(it.day).then(()=>sayItem(it,{btn:t}));return}
+ if(d.snd){testSound(d.snd,t);return}
+ if(d.sndok){setMode(d.sndok);renderSound();toast('Запомнила этот способ');return}
  if(d.du){dictU=+d.du;renderDict();return}
  if(d.vplay){playVoice(d.vplay,t);return}
  if(d.vpick){pickVoice(d.vpick);return}

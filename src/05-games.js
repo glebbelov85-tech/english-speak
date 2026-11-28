@@ -38,7 +38,7 @@ GRUN.pairs=()=>{
  const cards=shuffle(ws.flatMap(it=>[{it,pic:true},{it,pic:false}]));
  const b=$('gBody');b.className='g-body';b.innerHTML='<div class="cask">Открывай по две карточки. Слово и его картинка - пара.</div>';
  const grid=el('div','mem');b.appendChild(grid);let open=[],moves=0,left=ws.length,busy=false;
- cards.forEach(c=>{const bt=el('button','mcard',`<span class="mb"></span><span class="mf">${c.pic?`<span class="emo">${c.it.em}</span>`:`<span class="en">${esc(c.it.en)}</span>`}</span>`);
+ cards.forEach(c=>{const bt=el('button','mcard',`<span class="mb"></span><span class="mf">${c.pic?`<span class="emo">${c.it.em}</span><span class="lru">${esc(c.it.ru.split(/[,;(]/)[0].trim())}</span>`:`<span class="en">${esc(c.it.en)}</span>`}</span>`);
   bt.onclick=()=>{if(busy||bt.classList.contains('open')||!G||G.over)return;bt.classList.add('open');sfx.flip();if(!c.pic)sayItem(c.it);open.push({c,bt});
    if(open.length===2){moves++;$('gScore').textContent=moves+' '+plural(moves,'ход','хода','ходов');const [a,z]=open;open=[];
     if(a.c.it.id===z.c.it.id&&a.c.pic!==z.c.pic){a.bt.classList.add('got');z.bt.classList.add('got');sfx.ok();left--;if(!left)G.timers.push(setTimeout(()=>gameEnd(moves,moves<=9?'Отличная память!':'Все пары найдены.'),700))}
@@ -53,7 +53,7 @@ GRUN.catch=()=>{
   b.innerHTML=`<div class="cask">Раунд ${i} из ${rounds.length}</div><div class="tbar"><i id="gT"></i></div>`;
   const sb=el('button','say xl',SAY);sb.onclick=()=>sayItem(it,{btn:sb});b.appendChild(sb);
   let locked=false;const fin=ok=>{if(locked)return;locked=true;gClear();if(ok){G.score++;sfx.ok()}else sfx.bad();$('gScore').textContent=G.score+' из '+i;G.timers.push(setTimeout(next,ok?500:1100))};
-  options(b,opts,x=>x.id===it.id,ok=>fin(ok),{cls:'grid',html:x=>`<span class="emo">${x.em}</span>`});
+  options(b,opts,x=>x.id===it.id,ok=>fin(ok),{cls:'grid',html:x=>`<span class="emo">${x.em}</span><span class="lru">${esc(x.ru.split(/[,;(]/)[0].trim())}</span>`});
   sayItem(it,{btn:sb});const bar=$('gT');bar.style.transition='none';bar.style.transform='scaleX(1)';void bar.offsetWidth;bar.style.transition='transform 7s linear';bar.style.transform='scaleX(0)';
   G.timers.push(setTimeout(()=>{b.querySelectorAll('.opt').forEach((c,j)=>{if(opts[j].id===it.id)c.classList.add('right')});fin(false)},7000))};
  next();

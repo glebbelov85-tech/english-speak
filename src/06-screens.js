@@ -1,6 +1,6 @@
 /* ===== 06 экраны ===== */
 const VIEWS=[{id:'today',name:'Сегодня'},{id:'course',name:'Курс'},{id:'practice',name:'Практика'},{id:'toons',name:'Мультики'},{id:'progress',name:'Прогресс'}];
-const SUBVIEWS=['lesson','game','chat','note','dict','voices'];
+const SUBVIEWS=['lesson','game','chat','note','dict','voices','sound'];
 let VD=curDay(),lastMain='today';
 const goto=v=>{if(location.hash==='#'+v)show();else location.hash=v};
 const HELLO=[
@@ -110,7 +110,7 @@ function playVoice(key,btn){
  const [kind,id]=key.split(':');
  if(kind==='live'){speak('R',VTEXT,{force:'live',liveVoice:id,btn});return}
  stopSpeak();const v=VSAMPLES.find(x=>x.id===id);if(!v)return;btn.classList.add('playing');
- player=AEL;AEL.onended=AEL.onerror=()=>btn.classList.remove('playing');AEL.src='data:audio/mpeg;base64,'+v.a;AEL.play().catch(e=>{btn.classList.remove('playing');playFail(e)});
+ playClip(v.a,()=>btn.classList.remove('playing'));
 }
 function pickVoice(key){
  const [kind,id]=key.split(':');
@@ -137,11 +137,25 @@ function show(){
  const main=VIEWS.find(x=>x.id===v);if(main)lastMain=v;
  document.body.classList.toggle('full',['lesson','game','chat'].includes(v));
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+v));
- const navOn=main?v:(v==='note'||v==='dict'||v==='voices'?'practice':lastMain);
+ const navOn=main?v:(['note','dict','voices','sound'].includes(v)?'practice':lastMain);
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===navOn));
  renderTop();
  if(v==='today')renderToday();if(v==='course')renderCourse();if(v==='practice')renderPractice();if(v==='toons')renderToons();if(v==='progress')renderProgress();
- if(v==='dict')renderDict();if(v==='voices')renderVoices();
+ if(v==='dict')renderDict();if(v==='sound')renderSound();if(v==='voices')renderVoices();
  if(v==='note'){const d=DAYS[curDay()];$('noteBody').innerHTML='';noteUI($('noteBody'),d.write,d.n,()=>goto('practice'),false)}
  window.scrollTo(0,0);
+}
+
+const SND_T="Hello! I'm Nastya.";
+const SND=[['el','Способ 1','Обычный плеер'],['wa','Способ 2','Запасной способ'],['tts','Способ 3','Голос самого браузера (звучит хуже)']];
+function renderSound(){
+ loadDay(1);
+ $('sndRows').innerHTML=SND.map(([k,t,s])=>`<div class="row"><button class="say" data-snd="${k}" aria-label="Послушать">${SAY}</button><div class="t"><div class="ttl">${t}</div><div class="sub">${s}</div></div>${`<button class="know${audMode===k?' on':''}" data-sndok="${k}">${CHK}${audMode===k?'Выбран':'Слышу'}</button>`}</div>`).join('');
+ $('sndNote').textContent='Сейчас выбран: '+(audMode==='wa'?'способ 2':audMode==='tts'?'способ 3':'способ 1')+'. Если не слышно ни одного способа - проверь, не выключен ли звук у браузера в настройках телефона, или открой ссылку в Chrome.';
+}
+function testSound(k,btn){
+ stopSpeak();btn.classList.add('playing');const off=()=>btn.classList.remove('playing');
+ if(k==='tts'){try{const u=new SpeechSynthesisUtterance(SND_T);u.lang='en-US';u.onend=u.onerror=off;speechSynthesis.speak(u)}catch(e){off();toast('Этот браузер не умеет говорить сам')}return}
+ const go=()=>{const r=AUD['R|'+SND_T]||AUD['N|'+SND_T]||Object.values(AUD)[0];if(!r){off();toast('Звук не загрузился. Проверь интернет');return}playClip(r.n,off,k)};
+ if(Object.keys(AUD).length)go();else loadDay(1).then(go);
 }
