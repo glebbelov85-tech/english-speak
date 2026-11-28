@@ -18,7 +18,7 @@ function startLesson(cfg){
  goto('lesson');
  $('lxBody').innerHTML='<div class="lx-load cap">Загружаю звук...</div>';$('lxFoot').innerHTML='';
  let shown=false;const run=()=>{if(shown)return;shown=true;renderEx()};
- loadDays(ds).then(run);setTimeout(run,6000);
+ loadDays(ds).then(run);setTimeout(()=>{const l=document.querySelector('#lxBody .lx-load');if(l)l.textContent='Загружаю звук... интернет медленный, ещё немного'},5000);setTimeout(run,25000);
 }
 function quitLesson(){stopSpeak();micStop();L=null;history.length>1&&location.hash==='#lesson'?goto(lastMain||'today'):goto('today')}
 function touch(it,ok){if(!it||!L)return;if(ok){if(L.res[it.id]==null)L.res[it.id]=true}else L.res[it.id]=false}

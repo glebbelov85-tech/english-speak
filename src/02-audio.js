@@ -6,8 +6,11 @@ function loadDay(n){
  if(audLoad[n])return audLoad[n];
  if(document.getElementById('aud'))return audLoad[n]=Promise.resolve();
  const get=()=>fetch('audio/d'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
- return audLoad[n]=get().catch(()=>new Promise(r=>setTimeout(r,1500)).then(get)).then(j=>{Object.assign(AUD,j)}).catch(()=>{audLoad[n]=null;toast('Не получилось загрузить звук. Проверь интернет')});
+ audPending++;
+ return audLoad[n]=get().catch(()=>new Promise(r=>setTimeout(r,1500)).then(get)).then(j=>{Object.assign(AUD,j);audPending--}).catch(()=>{audPending--;audLoad[n]=null;toast('Не получилось загрузить звук. Проверь интернет')});
 }
+let audPending=0;
+const audWait=()=>Promise.all(Object.values(audLoad).filter(Boolean)).catch(()=>{});
 const loadDays=ns=>Promise.all(uniqBy(ns,x=>x).map(loadDay));
 /* возможности артефакта Claude: спросить ИИ, микрофон, живой голос */
 const CAP={sample:null,dict:null,tts:null,ready:false};
@@ -57,6 +60,7 @@ function speak(v,text,o){
  const fin=()=>{if(tok!==speakTok)return;btn&&btn.classList.remove('playing');if(o.done){const f=o.done;o.done=null;f()}};
  if(btn)btn.classList.add('playing');
  const rec=AUD[v+'|'+text]||AUD['R|'+text];
+ if(!rec&&audPending>0&&!o._wait){toast('Звук ещё загружается...');audWait().then(()=>{if(tok===speakTok)speak(v,text,Object.assign({},o,{_wait:1}))});return}
  const wantLive=(o.force||S.voice)==='live'&&CAP.tts;
  const built=()=>{if(!rec)return false;player=AEL;AEL.onended=fin;AEL.onerror=()=>{playFail();fin()};AEL.src='data:audio/mpeg;base64,'+(o.slow?rec.s:rec.n);const pr=AEL.play();if(pr)pr.catch(e=>{if(e&&e.name==='AbortError')return;playFail(e);fin()});return true};
  const browser=()=>{try{const u=new SpeechSynthesisUtterance(text);u.onend=u.onerror=fin;u.lang='en-US';u.rate=o.slow?.6:.9;
