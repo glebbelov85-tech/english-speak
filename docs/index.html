@@ -969,29 +969,38 @@ let audMode='el';try{audMode=localStorage.getItem('es.aud')||'el'}catch(e){}
 let waSrc=null,blobUrl=null;const waCache=new Map();
 const b64buf=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
 function getCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
-function playWA(b,done,tok){
+function playWA(b,done,tok,onFail,onOk){
+ const fail=()=>{if(onFail)onFail();else{playFail();done()}};
  try{const c=getCtx(),k=b.length+':'+b.slice(200,260);
-  const go=buf=>{if(tok!==speakTok)return;const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=()=>{if(waSrc===s){waSrc=null;done()}};waSrc=s;s.start(0);setTimeout(()=>{if(waSrc===s&&c.state!=='running'){waSrc=null;try{s.stop()}catch(e){}playFail();done()}},1500)};
+  const go=buf=>{if(tok!==speakTok)return;const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=()=>{if(waSrc===s){waSrc=null;done()}};waSrc=s;s.start(0);
+   setTimeout(()=>{if(waSrc!==s)return;if(c.state!=='running'){waSrc=null;try{s.onended=null;s.stop()}catch(e){}fail()}else if(onOk)onOk()},1200)};
   const hit=waCache.get(k);if(hit){go(hit);return}
-  const ok=buf=>{waCache.set(k,buf);go(buf)},bad=()=>{playFail();done()};
-  const pr=c.decodeAudioData(b64buf(b),ok,bad);if(pr&&pr.catch)pr.catch(()=>{});
- }catch(e){playFail();done()}
+  const ok=buf=>{waCache.set(k,buf);go(buf)};
+  const pr=c.decodeAudioData(b64buf(b),ok,fail);if(pr&&pr.catch)pr.catch(()=>{});
+ }catch(e){fail()}
 }
 function setMode(m){audMode=m;try{localStorage.setItem('es.aud',m)}catch(e){}}
-function playClip(b,done,force){
- const tok=speakTok,d=()=>{if(tok===speakTok)done()};
- const mode=force||audMode;
- if(mode==='wa'){playWA(b,d,tok);return}
+/* обычный плеер; если звук не пошёл - пробуем Web Audio только для этой фразы.
+   Способ запоминаем, только если плеер выдал ошибку, а Web Audio сыграл. Медленный старт способ не меняет. */
+function playEl(b,d,tok,force,fromWA){
  if(blobUrl){try{URL.revokeObjectURL(blobUrl)}catch(e){}}
  try{blobUrl=URL.createObjectURL(new Blob([b64buf(b)],{type:'audio/mpeg'}))}catch(e){blobUrl='data:audio/mpeg;base64,'+b}
  player=AEL;let started=false,switched=false;
- const sw=()=>{if(switched||tok!==speakTok||force)return;switched=true;AEL.onended=AEL.onerror=AEL.onplaying=AEL.ontimeupdate=null;try{AEL.pause()}catch(e){}setMode('wa');playWA(b,d,tok)};
+ const sw=hard=>{if(switched||tok!==speakTok)return;switched=true;AEL.onended=AEL.onerror=AEL.onplaying=AEL.ontimeupdate=null;try{AEL.pause()}catch(e){}
+  if(force||fromWA){playFail();d();return}
+  playWA(b,d,tok,()=>{playFail();d()},hard?()=>setMode('wa'):null)};
  AEL.onplaying=()=>{started=true};AEL.ontimeupdate=()=>{if(AEL.currentTime>0)started=true};
- AEL.onended=()=>{started=true;d()};AEL.onerror=()=>{if(force){playFail();d()}else sw()};
+ AEL.onended=()=>{started=true;d()};AEL.onerror=()=>sw(true);
  AEL.src=blobUrl;
- let pr;try{pr=AEL.play()}catch(e){sw();return}
- if(pr)pr.catch(e=>{if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'&&!force){switched=true;playFail(e);d();return}if(force){playFail(e);d();return}sw()});
- setTimeout(()=>{if(tok===speakTok&&!started&&!switched){if(force){playFail();d()}else sw()}},2000);
+ let pr;try{pr=AEL.play()}catch(e){sw(true);return}
+ if(pr)pr.then(()=>{started=true},e=>{if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'&&!force){switched=true;playFail(e);d();return}sw(true)});
+ setTimeout(()=>{if(tok===speakTok&&!started&&!switched&&AEL.paused)sw(false)},3000);
+}
+function playClip(b,done,force){
+ const tok=speakTok,d=()=>{if(tok===speakTok)done()};
+ const mode=force||audMode;
+ if(mode==='wa'){playWA(b,d,tok,force?null:()=>{if(tok!==speakTok)return;setMode('el');playEl(b,d,tok,false,true)});return}
+ playEl(b,d,tok,force==='el');
 }
 function stopSpeak(){speakTok++;if(waSrc){try{waSrc.onended=null;waSrc.stop()}catch(e){}waSrc=null}if(player){player.onended=player.onerror=null;player.onplaying=player.ontimeupdate=null;player.pause();player=null}
  try{speechSynthesis.cancel()}catch(e){} try{if(CAP.tts&&liveOn)CAP.tts.stop()}catch(e){} liveOn=false;
