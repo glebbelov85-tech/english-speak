@@ -48,4 +48,4 @@ if(S.liveMain)LIVE.R=S.liveMain;
 capWait.then(()=>{if(S.voice==='live'&&!CAP.tts){/* живой голос недоступен - играет вшитый */}if((location.hash||'')==='#voices')renderVoices()});
 loadDay(curDay());
 applyTheme();show();
-window.__es={get L(){return L},get G(){return G},get S(){return S},ITEMS,DAYS,startStep,startGame,goto,save};
+window.__es={get L(){return L},get G(){return G},get S(){return S},ITEMS,DAYS,startStep,startGame,goto,save,advance,answer:(ok,o)=>answer(ok,o)};

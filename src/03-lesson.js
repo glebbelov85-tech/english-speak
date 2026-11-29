@@ -9,9 +9,10 @@ function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let 
 const PRAISE=['Верно!','Отлично!','Точно!','Супер!','Так держать!','Молодец!','Классно!','Да!'];
 const SOFT=['Не совсем','Почти','Чуть-чуть не так','Бывает'];
 let L=null;
+const shortRu=s=>String(s).split(/[,;(]/)[0].trim();
 
 function startLesson(cfg){
- L=Object.assign({i:0,combo:0,best:0,right:0,wrong:0,res:{},t0:Date.now()},cfg);
+ L=Object.assign({i:0,combo:0,best:0,right:0,wrong:0,res:{},grade:{},t0:Date.now()},cfg);
  L.total=L.queue.length;
  const ds=uniqBy(L.queue.map(e=>e.it?e.it.day:(e.day||0)).concat(cfg.days||[]).filter(Boolean),x=>x);
  $('lxTitle').textContent=cfg.title||'';
@@ -20,12 +21,12 @@ function startLesson(cfg){
  let shown=false;const run=()=>{if(shown)return;shown=true;renderEx()};
  loadDays(ds).then(run);setTimeout(()=>{const l=document.querySelector('#lxBody .lx-load');if(l)l.textContent='Загружаю звук... интернет медленный, ещё немного'},5000);setTimeout(run,25000);
 }
-function quitLesson(){stopSpeak();micStop();L=null;history.length>1&&location.hash==='#lesson'?goto(lastMain||'today'):goto('today')}
+function quitLesson(){stopSpeak();micStop();recRelease();L=null;history.length>1&&location.hash==='#lesson'?goto(lastMain||'today'):goto('today')}
 function touch(it,ok){if(!it||!L)return;if(ok){if(L.res[it.id]==null)L.res[it.id]=true}else L.res[it.id]=false}
 function setFoot(html){const f=$('lxFoot');f.className='lx-foot';f.innerHTML=html;return f}
 function nextBtn(label,fn,cls){const f=setFoot(`<button class="go go-s lx-next ${cls||''}"><span>${label}</span><i class="gl"></i>${ARROW}</button>`);f.querySelector('button').onclick=()=>{sfx.tap();fn()};return f.querySelector('button')}
 function checkBtn(fn){const f=setFoot(`<button class="go go-s lx-next" disabled><span>Проверить</span><i class="gl"></i>${ARROW}</button>`);const b=f.querySelector('button');b.onclick=()=>{if(!b.disabled)fn()};return b}
-function advance(){if(!L)return;stopSpeak();micStop();L.i++;renderEx()}
+function advance(){if(!L)return;stopSpeak();micStop();recStop();L.i++;renderEx()}
 function renderEx(){
  if(!L)return;const ex=L.queue[L.i];
  $('lxBar').style.transform=`scaleX(${Math.min(1,L.i/Math.max(1,L.queue.length))})`;
@@ -38,9 +39,12 @@ function renderEx(){
 /* итог одного упражнения */
 function answer(ok,o){
  if(!L)return;o=o||{};const ex=L.queue[L.i];
- touch(ex.it,ok);
+ if(!o.free){touch(ex.it,ok);
+ if(o.grade&&ex.it&&ex.it.id)L.grade[ex.it.id]=Math.min(L.grade[ex.it.id]||4,o.grade);
  if(ok){L.right++;L.combo++;L.best=Math.max(L.best,L.combo)}else{L.wrong++;L.combo=0;
-  if(!L.test&&!ex.retry&&!o.noRetry){const c=Object.assign({},ex,{retry:true});L.queue.push(c)}}
+  /* последовательное переучивание: ошибка возвращается через несколько заданий, пока не получится (до 2 раз) */
+  const tries=ex.retry||0;
+  if(!L.test&&!o.noRetry&&tries<(L.relearn?2:1)){const c=Object.assign({},ex,{retry:tries+1});L.queue.splice(Math.min(L.queue.length,L.i+3+rnd(2)),0,c)}}}
  if(L.test){(ok?sfx.ok:sfx.bad)();$('lxBody').classList.add(ok?'flash-ok':'flash-bad');L.log=L.log||[];L.log.push({ok,ex,o});setTimeout(advance,650);return}
  (ok?sfx.ok:sfx.bad)();
  const f=$('lxFoot');f.className='lx-foot fb '+(ok?'ok':'bad');
@@ -57,7 +61,8 @@ function answer(ok,o){
 function finishLesson(){
  const cfg=L,mins=Math.max(1,Math.round((Date.now()-L.t0)/6e4));
  /* память: что получилось сразу - реже, где ошиблась - чаще */
- Object.keys(L.res).forEach(id=>{if(!ITEMS[id])return;rate(id,L.res[id]?3:(inSRS(id)?1:2))});
+ Object.keys(L.res).forEach(id=>{if(!ITEMS[id])return;const g=L.grade[id];rate(id,L.res[id]?(g&&g<3?g:3):(inSRS(id)?1:2))});
+ recRelease();
  save();
  const r={right:L.right,wrong:L.wrong,best:L.best,mins,total:L.right+L.wrong,log:L.log||[]};
  const b=$('lxBody');b.className='lx-body endbox in';setFoot('');
@@ -120,12 +125,15 @@ EX.intro=(ex,b)=>{const it=ex.it;
  if(S.hint)c.appendChild(el('div','pr',esc(it.pr)));
  c.appendChild(el('div','ru',esc(it.ru)));
  b.appendChild(c);const main=listenRow(b,it);
- setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},350);
+ /* сначала звук, потом текст: так слово запоминается по звучанию, а не по русским буквам */
+ let shown=!L.audioFirst;const reveal=()=>{if(shown)return;shown=true;c.classList.remove('veiled')};
+ if(!shown){c.classList.add('veiled');const hint=el('button','ln reveal','Показать слово');hint.onclick=reveal;c.appendChild(hint);setTimeout(reveal,2600)}
+ setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main,done:()=>setTimeout(reveal,250)})},350);
  touch(it,true);
  nextBtn('Дальше',advance);
 };
 EX.pick_pic=(ex,b)=>{const it=ex.it,hear=ex.hear;
- const ds=distract(it,3,x=>x.em&&x.em!==it.em),list=shuffle([it].concat(ds));
+ const ds=distract(it,3,x=>x.em&&x.em!==it.em&&shortRu(x.ru)!==shortRu(it.ru)),list=shuffle([it].concat(ds));
  head(b,hear?'Что ты слышишь?':'Выбери картинку',hear?'':`"${esc(it.ru)}"`);
  let main;if(hear){main=listenRow(b,it,true);setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},300)}
  options(b,list,x=>x.id===it.id,(ok,x,bt)=>{if(!hear&&ok)sayItem(it);answer(ok,{correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:hear||!ok})},

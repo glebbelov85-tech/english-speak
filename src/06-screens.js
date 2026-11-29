@@ -19,6 +19,10 @@ function drawOrbit(done,total){
  <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="var(--acc)"/>`;
 }
 function stepSub(d,s){
+ if(s==='warm'){const n=dueItems().filter(x=>x.day<d.n).length;return n?n+' '+plural(n,'слово ждёт','слова ждут','слов ждут')+' повторения + угадай новые':(d.n===1?'Угадай новые слова на слух':'Вспоминаем прошлые дни + угадай новые')}
+ if(s==='listen')return (d.story?d.story.length+' '+plural(d.story.length,'реплика','реплики','реплик')+' на слух, 3 вопроса, потом с текстом':STEPS[s].s);
+ if(s==='chunks')return d.words.length+' '+plural(d.words.length,'слово','слова','слов')+' и '+d.phr.length+' '+plural(d.phr.length,'фраза','фразы','фраз')+': сначала звук, потом буквы';
+ if(s==='talk')return d.tell?'Диалог, твоя очередь и рассказ: '+d.tell.task.toLowerCase():STEPS[s].s;
  if(s==='words')return d.words.length+' '+plural(d.words.length,'новое слово','новых слова','новых слов');
  if(s==='phrases')return d.phr.length+' '+plural(d.phr.length,'фраза','фразы','фраз')+' и сборка из слов';
  if(s==='review'){const n=dueItems().filter(x=>x.day<=d.n).length;return n?n+' '+plural(n,'слово ждёт','слова ждут','слов ждут')+' повторения':STEPS[s].s}
@@ -28,27 +32,36 @@ function stepSub(d,s){
 }
 function renderToday(){
  if(!dayOpen(VD))VD=curDay();
- const d=DAYS[VD],u=COURSE[d.unit],steps=daySteps(d),p=prog(VD),done=steps.filter(s=>p.done.includes(s)).length,complete=dayDone(VD);
+ const d=DAYS[VD],u=COURSE[d.unit],steps=daySteps(d),need=needSteps(d),p=prog(VD),done=need.filter(s=>p.done.includes(s)).length,complete=dayDone(VD);
  $('tdCap').textContent='День '+VD+' из '+LAST+' · Раздел '+(d.unit+1)+': '+u.title;
  $('tdTitle').textContent=d.en;$('tdSub').textContent=d.ru;
  const h=HELLO[(new Date().getDate()+VD)%HELLO.length];
  $('tdHello').innerHTML=`<div class="lx-av big">${avatar('R',complete?'happy':'talk')}</div><div class="bub"><span class="en">${esc(complete?'Well done!':h[1])}</span><span class="ru">${esc(complete?'День пройден! Отличная работа, '+(S.name||'друг')+'.':h[0].replace('{n}',S.name||'друг'))}</span></div>`;
- $('orbit').innerHTML=drawOrbit(done,steps.length);
- $('minTxt').innerHTML=`${done} <small>из ${steps.length} шагов</small>`;
- const next=steps.find(s=>!p.done.includes(s));
+ $('orbit').innerHTML=drawOrbit(complete?need.length:done,need.length);
+ $('minTxt').innerHTML=`${complete?need.length:done} <small>из ${need.length} шагов</small>`;
+ const next=complete?null:need.find(s=>!p.done.includes(s));
  $('nextTxt').textContent=next?(done?'Продолжить: ':'Начать: ')+STEPS[next].t:(VD<LAST?'Открыть день '+(VD+1):'Курс пройден!');
+ let ni=0;
  $('nextBtn').dataset.step=next||'';
  $('planMin').textContent='около '+dayMin(d)+' мин';
- $('tdSteps').innerHTML=steps.map((s,i)=>`<button class="row step${p.done.includes(s)?' done':''}${s===next?' cur':''}" data-step="${s}">
-  <span class="num">${i+1}</span><span class="t"><span class="ttl">${esc(STEPS[s].t)}</span><span class="sub"><i>${STEPS[s].m} мин</i> · ${esc(stepSub(d,s))}</span></span><span class="chk">${CHK}</span></button>`).join('');
+ $('tdSteps').innerHTML=steps.map(s=>{const st=STEPS[s],bonus=!!st.bonus;return `<button class="row step${p.done.includes(s)?' done':''}${s===next?' cur':''}${bonus?' bonus':''}" data-step="${s}">
+  <span class="num">${bonus?'+':++ni}</span><span class="t"><span class="ttl">${esc(st.t)}</span><span class="sub"><i>${bonus?'по желанию':st.m+' мин'}</i> · ${esc(stepSub(d,s))}</span>${st.how?`<span class="meth">${esc(st.how)}</span>`:''}</span><span class="chk">${CHK}</span></button>`}).join('');
  const back=$('tdBack');back.hidden=VD===curDay();back.textContent='Вернуться к дню '+curDay();
 }
+const METHODS=[
+ ['Интервальное повторение','Разминка памяти','Слово возвращается ровно тогда, когда начинает забываться. Каждый раз нужно вспомнить самой, а не просто посмотреть. Ошибка возвращается через пару заданий, пока не получится.'],
+ ['Понятный ввод на слух','История дня','Мозг учит язык, когда слушает понятное. Сначала история без текста, потом вопросы, потом с текстом и переводом.'],
+ ['Фразы-блоки','Новые фразы','Учим не отдельные слова, а готовые фразы, которые сразу можно сказать. Правила - только внутри фраз. Сначала звук, потом буквы.'],
+ ['Shadowing','Эхо','Слушаешь героя, повторяешь, записываешь себя и сравниваешь. Потом говоришь одновременно с ним. Так ставится произношение.'],
+ ['Говорение по заданию','Мой рассказ','Настоящая задача: ответить в диалоге и рассказать о себе. Рассказ звучит три раза, каждый раз быстрее - так появляется беглость.']
+];
 function renderCourse(){
  const cur=curDay();
+ $('methodBox').innerHTML=METHODS.map((m,i)=>`<div class="row meth-row"><span class="num">${i+1}</span><span class="t"><span class="ttl">${esc(m[0])}</span><span class="sub"><i>${esc(m[1])}</i> · ${esc(m[2])}</span></span></div>`).join('');
  $('courseBox').innerHTML=COURSE.map((u,ui)=>{const dn=u.days.filter(d=>dayDone(d.n)).length;
   return `<div class="sec"><h2>${esc(u.title)}</h2><span class="cap">${dn} из ${u.days.length}</span></div><p class="lead" style="margin-top:0">${esc(u.sub)}</p>
   <div class="rows">${u.days.map(d=>{const ok=dayDone(d.n),open=dayOpen(d.n),p=S.prog[d.n],part=p&&p.done.length&&!ok;
-   return `<button class="row dayrow${ok?' done':''}${open?'':' lock'}${d.n===cur?' cur':''}" data-day="${d.n}"><span class="num">${d.n}</span><span class="t"><span class="ttl">${esc(d.en)}</span><span class="sub">${esc(d.ru)}${part?' · '+p.done.length+' из '+daySteps(d).length:''}${d.test&&p&&p.test?' · '+Math.round(100*p.test.score/p.test.total)+'%':''}</span></span>
+   return `<button class="row dayrow${ok?' done':''}${open?'':' lock'}${d.n===cur?' cur':''}" data-day="${d.n}"><span class="num">${d.n}</span><span class="t"><span class="ttl">${esc(d.en)}</span><span class="sub">${esc(d.ru)}${part?' · '+needSteps(d).filter(s=>p.done.includes(s)).length+' из '+needSteps(d).length:''}${d.test&&p&&p.test?' · '+Math.round(100*p.test.score/p.test.total)+'%':''}</span></span>
    ${open?`<span class="chk">${CHK}</span>`:'<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>`}).join('')}</div>`}).join('');
 }
 function renderPractice(){
@@ -75,13 +88,16 @@ const BADGES=[
  {name:'Отличница',hint:'Тест на 90% и выше',ok:s=>s.testBest>=90},
  {name:'Игрок',hint:'Сыграть во все 4 игры',ok:s=>s.games>=4},
  {name:'Писатель',hint:'5 проверенных работ в тетради',ok:s=>s.notes>=5},
+ {name:'Эхо',hint:'50 фраз повторить эхом',ok:s=>s.echo>=50},
+ {name:'Рассказчица',hint:'10 рассказов вслух',ok:s=>s.tells>=10},
+ {name:'Слушательница',hint:'10 историй дня',ok:s=>s.stories>=10},
  {name:'200 слов',hint:'200 слов и фраз в памяти',ok:s=>s.learning>=200},
  {name:'Месяц на орбите',hint:'Серия 28 дней',ok:s=>s.best>=28},
  {name:'Выпускница',hint:'Пройти весь курс',ok:s=>s.daysDone>=LAST}
 ];
 function renderProgress(){
  const s=stats();
- $('stats').innerHTML=[[s.streak,'серия, '+plural(s.streak,'день','дня','дней')],[s.daysDone,plural(s.daysDone,'день','дня','дней')+' курса из '+LAST],[s.learning,plural(s.learning,'слово','слова','слов')+' и фраз в памяти'],[s.strong,'выучено надёжно'],[s.minutes,plural(s.minutes,'минута','минуты','минут')+' занятий'],[s.xp,plural(s.xp,'звезда','звезды','звёзд')]]
+ $('stats').innerHTML=[[s.streak,'серия, '+plural(s.streak,'день','дня','дней')],[s.daysDone,plural(s.daysDone,'день','дня','дней')+' курса из '+LAST],[s.learning,plural(s.learning,'слово','слова','слов')+' и фраз в памяти'],[s.strong,'выучено надёжно'],[s.echo,plural(s.echo,'фраза','фразы','фраз')+' повторено эхом'],[s.tells,plural(s.tells,'рассказ','рассказа','рассказов')+' вслух'],[s.minutes,plural(s.minutes,'минута','минуты','минут')+' занятий'],[s.xp,plural(s.xp,'звезда','звезды','звёзд')]]
   .map(x=>`<div class="stat"><b>${esc(x[0])}</b><span class="cap">${esc(x[1])}</span></div>`).join('');
  const names=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];let w='';
  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d),on=S.days[k]&&S.days[k].steps>0;w+=`<div><div class="dot${on?' on':''}${i===0?' today':''}"></div><span class="cap">${names[d.getDay()]}</span></div>`}
