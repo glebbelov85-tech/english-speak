@@ -641,6 +641,16 @@ body.full #s-chat{padding-bottom:170px}
  .today-plan .sec{margin-top:6px}
  .today-main{position:sticky;top:20px}
 }
+@media (max-height:760px){
+ body.full .wrap{padding-top:calc(var(--st) + 2px)}
+ .lx-top{height:48px}.lx-body{padding-top:10px}
+ .intro{padding:14px 14px 16px;margin-top:10px}.intro .emo{font-size:54px;margin-bottom:4px}
+ .en.big{font-size:clamp(24px,7vw,32px)}.intro .pr,.intro .ru{font-size:16px;margin-top:3px}
+ .lx-listen{margin:12px 0 4px}.say.xl{width:84px;height:84px}.say.xl svg{width:40px;height:40px}
+ .grid .opt{min-height:118px}.grid .emo{font-size:48px}.opt{min-height:52px;padding:10px 14px}.opts{gap:8px;margin-top:14px}
+ .lx-foot{padding-top:10px;padding-bottom:calc(10px + var(--sb))}.go.go-s{min-height:50px}
+ .lx-head .lx-q{font-size:clamp(20px,5.6vw,24px)}
+}
 @media (max-width:440px){.brand span:last-child{display:none}}
 @media (max-width:360px){
  .pill.stars{display:none}
@@ -1187,8 +1197,11 @@ function renderEx(){
  if(!ex){finishLesson();return}
  const b=$('lxBody');b.innerHTML='';b.className='lx-body ex-'+ex.t;setFoot('');
  b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
- EX[ex.t](ex,b);window.scrollTo(0,0);
+ EX[ex.t](ex,b);window.scrollTo(0,0);keepVisible();
 }
+/* кнопка звука или микрофона не должна прятаться под нижней панелью (низкое окно) */
+function keepVisible(){requestAnimationFrame(()=>{const f=$('lxFoot'),n=$('lxBody').querySelector('.say,.mic');if(!n||!f.offsetHeight)return;
+ const ft=f.getBoundingClientRect().top,r=n.getBoundingClientRect();if(r.bottom>ft-10)window.scrollBy({top:r.bottom-ft+18,behavior:'smooth'})})}
 /* итог одного упражнения */
 function answer(ok,o){
  if(!L)return;o=o||{};const ex=L.queue[L.i];

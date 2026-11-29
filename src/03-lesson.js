@@ -34,8 +34,11 @@ function renderEx(){
  if(!ex){finishLesson();return}
  const b=$('lxBody');b.innerHTML='';b.className='lx-body ex-'+ex.t;setFoot('');
  b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
- EX[ex.t](ex,b);window.scrollTo(0,0);
+ EX[ex.t](ex,b);window.scrollTo(0,0);keepVisible();
 }
+/* кнопка звука или микрофона не должна прятаться под нижней панелью (низкое окно) */
+function keepVisible(){requestAnimationFrame(()=>{const f=$('lxFoot'),n=$('lxBody').querySelector('.say,.mic');if(!n||!f.offsetHeight)return;
+ const ft=f.getBoundingClientRect().top,r=n.getBoundingClientRect();if(r.bottom>ft-10)window.scrollBy({top:r.bottom-ft+18,behavior:'smooth'})})}
 /* итог одного упражнения */
 function answer(ok,o){
  if(!L)return;o=o||{};const ex=L.queue[L.i];

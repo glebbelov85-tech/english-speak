@@ -627,6 +627,16 @@ body.full #s-chat{padding-bottom:170px}
  .today-plan .sec{margin-top:6px}
  .today-main{position:sticky;top:20px}
 }
+@media (max-height:760px){
+ body.full .wrap{padding-top:calc(var(--st) + 2px)}
+ .lx-top{height:48px}.lx-body{padding-top:10px}
+ .intro{padding:14px 14px 16px;margin-top:10px}.intro .emo{font-size:54px;margin-bottom:4px}
+ .en.big{font-size:clamp(24px,7vw,32px)}.intro .pr,.intro .ru{font-size:16px;margin-top:3px}
+ .lx-listen{margin:12px 0 4px}.say.xl{width:84px;height:84px}.say.xl svg{width:40px;height:40px}
+ .grid .opt{min-height:118px}.grid .emo{font-size:48px}.opt{min-height:52px;padding:10px 14px}.opts{gap:8px;margin-top:14px}
+ .lx-foot{padding-top:10px;padding-bottom:calc(10px + var(--sb))}.go.go-s{min-height:50px}
+ .lx-head .lx-q{font-size:clamp(20px,5.6vw,24px)}
+}
 @media (max-width:440px){.brand span:last-child{display:none}}
 @media (max-width:360px){
  .pill.stars{display:none}
