@@ -30,7 +30,7 @@ function advance(){if(!L)return;stopSpeak();micStop();recStop();L.i++;renderEx()
 function renderEx(){
  if(!L)return;const ex=L.queue[L.i];
  $('lxBar').style.transform=`scaleX(${Math.min(1,L.i/Math.max(1,L.queue.length))})`;
- $('lxCombo').textContent=L.test?(Math.min(L.i+1,L.queue.length)+' / '+L.queue.length):(L.combo>=3?L.combo+' подряд':'');
+ {const c=$('lxCombo'),t=L.test?(Math.min(L.i+1,L.queue.length)+' / '+L.queue.length):(L.combo>=3?'🔥 '+L.combo:'');if(c.textContent!==t){c.textContent=t;c.classList.remove('pop2');void c.offsetWidth;if(t&&!L.test)c.classList.add('pop2')}}
  if(!ex){finishLesson();return}
  const b=$('lxBody');b.innerHTML='';b.className='lx-body ex-'+ex.t;setFoot('');
  b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
@@ -47,13 +47,15 @@ function answer(ok,o){
   if(!L.test&&!o.noRetry&&tries<(L.relearn?2:1)){const c=Object.assign({},ex,{retry:tries+1});L.queue.splice(Math.min(L.queue.length,L.i+3+rnd(2)),0,c)}}}
  if(L.test){(ok?sfx.ok:sfx.bad)();$('lxBody').classList.add(ok?'flash-ok':'flash-bad');L.log=L.log||[];L.log.push({ok,ex,o});setTimeout(advance,650);return}
  (ok?sfx.ok:sfx.bad)();
+ if(ok){const b=$('lxBody');burst(b.querySelector('.opt.right,.t-ans.right,.type-in.right,.pair.gone:last-child')||null);
+  if(!o.free&&(L.combo===3||L.combo===5||L.combo%10===0&&L.combo))comboPop('🔥 '+L.combo+' подряд!')}
  const f=$('lxFoot');f.className='lx-foot fb '+(ok?'ok':'bad');
  const title=o.title||(ok?(L.combo>0&&L.combo%5===0?L.combo+' верных подряд!':PRAISE[rnd(PRAISE.length)]):SOFT[rnd(SOFT.length)]);
- let h=`<div class="fb-t">${esc(title)}</div>`;
+ let h=`<div class="fb-h"><span class="fb-i">${ico(ok?'check':'cross')}</span><div class="fb-t">${esc(title)}</div></div><div class="fb-x">`;
  if(!ok&&o.correct)h+=`<div class="fb-c"><span class="cap">Правильно</span><div class="en">${esc(o.correct)}</div></div>`;
  if(o.note)h+=`<div class="fb-n">${esc(o.note)}</div>`;
  if(o.ru)h+=`<div class="fb-r">${esc(o.ru)}</div>`;
- h+=`<div class="fb-b">${!ok&&o.why?'<button class="ln ai-only" id="whyB">Почему?</button>':'<span></span>'}<button class="go go-s lx-next"><span>Дальше</span><i class="gl"></i>${ARROW}</button></div><div class="fb-why" id="whyBox" hidden></div>`;
+ h+=`</div><div class="fb-b">${!ok&&o.why?'<button class="ln ai-only" id="whyB">Почему?</button>':'<span></span>'}<button class="go go-s lx-next ${ok?'ok-go':'bad-go'}"><span>Дальше</span><i class="gl"></i>${ARROW}</button></div><div class="fb-why" id="whyBox" hidden></div>`;
  f.innerHTML=h;f.querySelector('.lx-next').onclick=advance;
  const wb=f.querySelector('#whyB');if(wb)wb.onclick=()=>askWhy(o.why,$('whyBox'),wb);
  if(o.say&&ex.it)setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(ex.it)},ok?250:500);
@@ -68,12 +70,18 @@ function finishLesson(){
  const b=$('lxBody');b.className='lx-body endbox in';setFoot('');
  $('lxBar').style.transform='scaleX(1)';$('lxCombo').textContent='';
  if(cfg.onEnd){cfg.onEnd(r,b);return}
+ const vd=S.viewDay,was=vd&&dayDone(vd);
  const xp=10+r.right;if(cfg.onDone)cfg.onDone(r,xp);
+ const dayNow=vd&&!was&&dayDone(vd);
  sfx.win();
  const pct=r.total?Math.round(100*r.right/r.total):100;
- b.innerHTML=`${avatar('R','happy','xl')}<h1>${pct>=90?'Блестяще!':pct>=70?'Готово!':'Шаг пройден!'}</h1>
-  <p>Верных ответов: <b>${r.right}</b> из <b>${r.total}</b><br>Лучшая серия: <b>${r.best}</b><br>Звёзд: <b>+${xp}</b></p>
-  <div class="cask">${r.wrong?'Слова с ошибками вернутся в повторении - так они запомнятся лучше.':'Ни одной ошибки. Это уровень!'}</div>`;
+ b.innerHTML=`${avatar('R','happy','xl jump')}${dayNow?`<div class="daydone">🔥 День ${vd} пройден!</div>`:''}<h1>${dayNow?'Ура, день готов!':pct>=90?'Блестяще!':pct>=70?'Готово!':'Шаг пройден!'}</h1>
+  <div class="res"><div style="--c:var(--gold-d);--i:0"><span class="cap">Звёзды</span><b><span class="emo-s">⭐</span><span data-n="${xp}">${xp}</span></b></div>
+  <div style="--c:var(--ok);--i:1"><span class="cap">Точность</span><b><span data-n="${pct}">${pct}</span>%</b></div>
+  <div style="--c:var(--fire);--i:2"><span class="cap">Серия</span><b><span class="emo-s">🔥</span><span data-n="${r.best}">${r.best}</span></b></div></div>
+  <div class="cask">${r.wrong?'Верных ответов: '+r.right+' из '+r.total+'. Слова с ошибками вернутся в повторении - так они запомнятся лучше.':'Ни одной ошибки. Это уровень!'}</div>`;
+ b.querySelectorAll('[data-n]').forEach((x,i)=>setTimeout(()=>countUp(x,+x.dataset.n,800),350+i*120));
+ setTimeout(()=>confetti(dayNow?1.6:1),150);
  nextBtn('Дальше',()=>{L=null;goto(cfg.back||'today')});
 }
 

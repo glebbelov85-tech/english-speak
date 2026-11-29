@@ -8,8 +8,8 @@ def mp3(v,t,tag):
     return ROOT+'/cache/mp3/'+hashlib.sha1(f"{VOICES[v]['voice']}|{tag}|{t}".encode()).hexdigest()[:20]+'.mp3'
 U=parse.parse();A=parse.audio_list(U)
 src=lambda n:open(ROOT+'/src/'+n,encoding='utf-8').read()
-css=src('base.css')+src('new.css')
-js='\n'.join(src(n) for n in ['01-core.js','02-audio.js','chars.js','03-lesson.js','04-steps.js','05-games.js','09-methods.js','07-ai.js','06-screens.js','08-main.js'])
+css=src('app.css')
+js='\n'.join(src(n) for n in ['01-core.js','02-audio.js','fx.js','chars.js','03-lesson.js','04-steps.js','05-games.js','09-methods.js','07-ai.js','06-screens.js','08-main.js'])
 toons=json.load(open(ROOT+'/content/toons.json'))
 for t in toons:t['url']='https://www.youtube.com/results?search_query='+urllib.parse.quote_plus(t.pop('q'))
 vs=json.load(open(ROOT+'/cache/vsamples.json')) if os.path.exists(ROOT+'/cache/vsamples.json') else []

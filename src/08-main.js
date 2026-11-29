@@ -1,5 +1,6 @@
 /* ===== 08 запуск и нажатия ===== */
-$('nav').innerHTML=VIEWS.map(v=>`<button data-view="${v.id}"><span>${esc(v.name)}</span></button>`).join('');
+$('nav').innerHTML=`<div class="nav-brand"><span class="logo">${LOGO}</span>English Speak</div>`+VIEWS.map(v=>`<button data-view="${v.id}" aria-label="${esc(v.name)}"><span class="ni">${ico(v.id)}</span><span>${esc(v.name)}</span></button>`).join('');
+$('logo1').innerHTML=LOGO;
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-view],[data-go],[data-step],[data-day],[data-game],[data-scene],[data-toon],[data-tsay],[data-dsay],[data-du],[data-vplay],[data-vpick],[data-m],[data-hint],[data-sfx],[data-openall],[data-snd],[data-sndok]');if(!t)return;
  const d=t.dataset;
@@ -23,7 +24,7 @@ document.addEventListener('click',e=>{
 });
 $('lxQuit').onclick=()=>{if(!L)return;const f=$('lxFoot');
  if(L.i===0||L.i>=L.queue.length){quitLesson();return}
- f.className='lx-foot fb';f.innerHTML=`<div class="fb-t">Выйти из урока?</div><div class="fb-n">Этот шаг придётся начать заново.</div><div class="fb-b"><button class="ln" id="qY">Выйти</button><button class="go go-s lx-next" id="qN"><span>Остаться</span><i class="gl"></i>${ARROW}</button></div>`;
+ f.className='lx-foot fb';f.innerHTML=`<div class="fb-h"><span class="lx-av sm">${avatar('R','think')}</span><div class="fb-t">Выйти из урока?</div></div><div class="fb-x"><div class="fb-n">Этот шаг придётся начать заново.</div></div><div class="fb-b"><button class="ln" id="qY">Выйти</button><button class="go go-s lx-next" id="qN"><span>Остаться</span><i class="gl"></i>${ARROW}</button></div>`;
  $('qY').onclick=quitLesson;$('qN').onclick=renderEx};
 $('gQuit').onclick=quitGame;
 $('chQuit').onclick=()=>{CHAT=null;goto('practice')};

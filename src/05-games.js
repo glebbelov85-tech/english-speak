@@ -25,7 +25,8 @@ function gameEnd(score,text){
  if(G.o.onDone){G.o.onDone();G.o.onDone=null}else{const c=cal();c.steps++;c.min+=3;S.xp+=5;c.xp+=5}
  save();sfx.win();
  const b=$('gBody');b.className='g-body endbox';
- b.innerHTML=`${avatar('P','happy','xl')}<h1>${better&&prev!=null?'Новый рекорд!':'Игра окончена'}</h1>
+ setTimeout(()=>confetti(better&&prev!=null?1.3:.8),150);
+ b.innerHTML=`${avatar('P','happy','xl jump')}<h1>${better&&prev!=null?'Новый рекорд!':'Игра окончена'}</h1>
   <div class="big-num">${score} <small>${meta.unit}</small></div>
   <p>${esc(text||'')}</p><div class="cask">Лучший результат: ${S.games[id].best} ${meta.unit}</div>
   <button class="go" id="gAgain"><span>Сыграть ещё</span><i class="gl"></i>${ARROW}</button>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F0F0E">
+<meta name="theme-color" content="#121130">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="English Speak">
 <!--PWA-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F0F0E'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F1EEE8' stroke-width='2'/%3E%3Ccircle cx='50' cy='32' r='4' fill='%23E0764A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF8A3D'/%3E%3Cstop offset='.55' stop-color='%23FF4E7A'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 10c2 8 9 12 13 18a14 14 0 1 1-26 6c0-5 2-9 5-12 0 5 3 8 6 9-2-8 0-15 2-21z' fill='%23fff'/%3E%3C/svg%3E">
 <title>English Speak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /*CSS*/
 </style>
@@ -18,8 +18,9 @@
 <body>
 <div class="wrap">
  <header class="top">
-  <div class="brand">English Speak</div>
-  <button class="cap streak" id="streakPill" data-go="progress"></button>
+  <div class="brand"><span class="logo" id="logo1"></span><span>English Speak</span></div>
+  <button class="pill streak" id="streakPill" data-go="progress"></button>
+  <button class="pill stars" id="starPill" data-go="progress"></button>
   <div class="mwrap"><button class="burger" id="openSet" aria-label="Настройки" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i></span></button>
   <div class="pop" id="menu" role="dialog" aria-label="Настройки" inert>
    <div class="cap mi" style="--i:0">Настройки</div>
@@ -35,45 +36,54 @@
  </header>
 
  <section class="screen" id="s-today">
-  <div class="cap eb" id="tdCap"></div>
-  <h1 id="tdTitle" style="margin-top:12px"></h1>
-  <p class="lead" id="tdSub"></p>
-  <div class="hello" id="tdHello"></div>
-  <div class="hero">
-   <svg class="orbit" id="orbit" viewBox="0 0 300 300" role="img" aria-label="Прогресс дня"></svg>
-   <div class="big-num" id="minTxt"></div>
+  <div class="today-grid">
+  <div class="today-main">
+   <div class="hello" id="tdHello"></div>
+   <div class="hero-card">
+    <i class="hc-deco a"></i><i class="hc-deco b"></i><i class="hc-deco c"></i>
+    <div class="hc-cap" id="tdCap"></div>
+    <h1 id="tdTitle"></h1>
+    <p class="lead" id="tdSub"></p>
+    <div class="hero">
+     <div class="ring"><svg class="orbit" id="orbit" viewBox="0 0 120 120" role="img" aria-label="Прогресс дня"></svg><div class="big-num" id="minTxt"></div></div>
+     <div class="hero-txt" id="heroTxt"></div>
+    </div>
+    <button class="go go-hero" id="nextBtn"><span id="nextTxt"></span><i class="gl"></i><svg viewBox="0 0 40 24"><path d="M3 12h33M29 5.5L36 12l-7 6.5"/></svg></button>
+   </div>
+   <button class="ln" id="tdBack" style="margin-top:16px" hidden></button>
   </div>
-  <button class="go" id="nextBtn"><span id="nextTxt"></span><i class="gl"></i><svg viewBox="0 0 40 24"><path d="M3 12h33M29 5.5L36 12l-7 6.5"/></svg></button>
-  <div class="sec"><h2>План дня</h2><span class="cap" id="planMin"></span></div>
-  <div class="rows" id="tdSteps"></div>
-  <button class="ln" id="tdBack" style="margin-top:16px" hidden></button>
+  <div class="today-plan">
+   <div class="sec"><h2>План дня</h2><span class="chip" id="planMin"></span></div>
+   <div class="rows path" id="tdSteps"></div>
+  </div>
+  </div>
  </section>
 
  <section class="screen" id="s-course">
   <div class="cap eb">28 дней с нуля</div>
   <h1 style="margin-top:12px">Курс</h1>
   <p class="lead">Каждый день - пять шагов, около 25 минут, и игра по желанию. Новый день открывается, когда пройден предыдущий. В конце каждого раздела - тест.</p>
-  <div class="sec"><h2>Как устроен урок</h2><span class="cap">5 методов</span></div>
-  <p class="lead" style="margin-top:0">Пять способов, которые лучше всего работают по исследованиям. Каждый шаг дня - один из них.</p>
-  <div class="rows" id="methodBox"></div>
   <div id="courseBox"></div>
+  <div class="sec"><h2>Как устроен урок</h2><span class="chip">5 методов</span></div>
+  <p class="lead" style="margin:-4px 0 14px">Пять способов, которые лучше всего работают по исследованиям. Каждый шаг дня - один из них.</p>
+  <div class="rows" id="methodBox"></div>
  </section>
 
  <section class="screen" id="s-practice">
   <div class="cap eb">Сколько хочешь</div>
   <h1 style="margin-top:12px">Практика</h1>
   <div class="sec"><h2>Игры</h2></div>
-  <div class="rows" id="gameList"></div>
+  <div class="games" id="gameList"></div>
   <div class="sec"><h2>Разговор с героями</h2></div>
   <p class="lead no-ai" style="margin-top:0">Живой разговор с героями работает в версии приложения внутри Claude. Здесь можно потренировать те же темы в диалогах уроков.</p>
   <p class="lead ai-only" style="margin-top:0">Герой отвечает тебе сам, как в настоящей переписке. Пиши, говори в микрофон или выбирай подсказку.</p>
   <div class="rows ai-only" id="sceneList"></div>
   <div class="sec"><h2>Ещё</h2></div>
   <div class="rows plist">
-   <button class="row" data-go="note"><span class="t"><span class="ttl">Проверка тетради</span><span class="sub ai-only">Сфотографируй или напечатай - разберём ошибки</span><span class="sub no-ai">Письменное задание дня и пример ответа</span></span><span class="ln">Открыть</span></button>
-   <button class="row" data-go="dict"><span class="t"><span class="ttl">Словарь</span><span class="sub">Все слова и фразы курса с озвучкой</span></span><span class="ln">Открыть</span></button>
-   <button class="row" data-go="sound"><span class="t"><span class="ttl">Проверка звука</span><span class="sub">Если не слышно фраз - зайди сюда</span></span><span class="ln">Открыть</span></button>
-   <button class="row" data-go="voices"><span class="t"><span class="ttl">Голоса</span><span class="sub">Послушай и выбери, кто будет с тобой говорить</span></span><span class="ln">Открыть</span></button>
+   <button class="row" data-go="note"><span class="ico emo-s" style="--c:var(--teal)">📓</span><span class="t"><span class="ttl">Проверка тетради</span><span class="sub ai-only">Сфотографируй или напечатай - разберём ошибки</span><span class="sub no-ai">Письменное задание дня и пример ответа</span></span><span class="chev"></span></button>
+   <button class="row" data-go="dict"><span class="ico emo-s" style="--c:var(--violet)">📖</span><span class="t"><span class="ttl">Словарь</span><span class="sub">Все слова и фразы курса с озвучкой</span></span><span class="chev"></span></button>
+   <button class="row" data-go="sound"><span class="ico emo-s" style="--c:var(--sky)">🔊</span><span class="t"><span class="ttl">Проверка звука</span><span class="sub">Если не слышно фраз - зайди сюда</span></span><span class="chev"></span></button>
+   <button class="row" data-go="voices"><span class="ico emo-s" style="--c:var(--pink)">🎙️</span><span class="t"><span class="ttl">Голоса</span><span class="sub">Послушай и выбери, кто будет с тобой говорить</span></span><span class="chev"></span></button>
   </div>
  </section>
 
@@ -87,8 +97,9 @@
  </section>
 
  <section class="screen" id="s-progress">
-  <div class="cap eb">Твоя орбита</div>
+  <div class="cap eb">Твой путь</div>
   <h1 style="margin-top:12px">Прогресс</h1>
+  <div class="streak-hero" id="streakHero"></div>
   <div class="stats" id="stats"></div>
   <div class="sec"><h2>Эта неделя</h2></div>
   <div class="week" id="week"></div>
@@ -118,20 +129,20 @@
  </section>
 
  <section class="screen" id="s-note">
-  <button class="ln" data-go="practice">Назад</button>
+  <button class="ln back" data-go="practice">Назад</button>
   <h1 style="margin-top:8px">Проверка тетради</h1>
   <div id="noteBody"></div>
  </section>
 
  <section class="screen" id="s-dict">
-  <button class="ln" data-go="practice">Назад</button>
+  <button class="ln back" data-go="practice">Назад</button>
   <h1 style="margin-top:8px">Словарь</h1>
   <div class="tabs" id="dictTabs"></div>
   <div id="dictList"></div>
  </section>
 
  <section class="screen" id="s-sound">
-  <button class="ln" data-go="practice">Назад</button>
+  <button class="ln back" data-go="practice">Назад</button>
   <h1 style="margin-top:8px">Проверка звука</h1>
   <p class="lead">Сначала прибавь громкость телефона кнопкой сбоку. Потом нажимай кнопки по очереди и отметь, где слышно фразу "Hello! I'm Nastya."</p>
   <div class="rows" id="sndRows"></div>
@@ -139,7 +150,7 @@
  </section>
 
  <section class="screen" id="s-voices">
-  <button class="ln" data-go="practice">Назад</button>
+  <button class="ln back" data-go="practice">Назад</button>
   <h1 style="margin-top:8px">Голоса</h1>
   <p class="lead">Послушай все голоса и выбери тот, который звучит приятнее и больше похож на живого человека.</p>
   <div class="sec"><h2>Живые голоса</h2></div>

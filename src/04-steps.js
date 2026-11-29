@@ -95,7 +95,8 @@ function testEnd(d,r,b){
  if(pass)markStep(d.n,'test',30+r.right);else{cal().steps++;cal().min+=STEPS.test.m;save()}
  sfx.win();
  const bad=r.log.filter(x=>!x.ok);
- b.innerHTML=`${avatar('R',pass?'happy':'think','xl')}<h1>${pct>=90?'Блестяще!':pass?'Тест сдан!':'Почти получилось'}</h1>
+ if(pass)setTimeout(()=>confetti(1.4),150);
+ b.innerHTML=`${avatar('R',pass?'happy':'think','xl'+(pass?' jump':''))}<h1>${pct>=90?'Блестяще!':pass?'Тест сдан!':'Почти получилось'}</h1>
   <div class="big-num">${pct}<small>%</small></div>
   <p>Верных ответов: <b>${r.right}</b> из <b>${r.total}</b></p>
   <div class="cask">${pass?'Раздел пройден. Следующий раздел открыт.':'Чтобы открыть следующий раздел, нужно 70%. Пройди повторение раздела и попробуй снова - вопросы будут другие.'}</div>
