@@ -157,7 +157,7 @@ function show(){
  if(v!=='chat'&&CHAT){micStop();CHAT=null}
  stopSpeak();
  const main=VIEWS.find(x=>x.id===v);if(main)lastMain=v;
- document.body.dataset.view=v;
+ document.body.dataset.screen=v;
  document.body.classList.toggle('full',['lesson','game','chat'].includes(v));
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+v));
  const navOn=main?v:(['note','dict','voices','sound'].includes(v)?'practice':lastMain);

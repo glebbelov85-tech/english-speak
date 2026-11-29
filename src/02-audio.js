@@ -56,9 +56,9 @@ let waSrc=null,blobUrl=null;const waCache=new Map();
 const b64buf=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
 function getCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 function playWA(b,done,tok,onFail,onOk){
- const fail=()=>{if(onFail)onFail();else{playFail();done()}};
+ const fail=()=>{diag('Способ 2 молчит');if(onFail)onFail();else{playFail();done()}};
  try{const c=getCtx(),k=b.length+':'+b.slice(200,260);
-  const go=buf=>{if(tok!==speakTok)return;const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=()=>{if(waSrc===s){waSrc=null;done()}};waSrc=s;s.start(0);
+  const go=buf=>{if(tok!==speakTok)return;const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=()=>{if(waSrc===s){waSrc=null;done()}};waSrc=s;s.start(0);diag('Способ 2 (Web Audio): '+c.state);
    setTimeout(()=>{if(waSrc!==s)return;if(c.state!=='running'){waSrc=null;try{s.onended=null;s.stop()}catch(e){}fail()}else if(onOk)onOk()},1200)};
   const hit=waCache.get(k);if(hit){go(hit);return}
   const ok=buf=>{waCache.set(k,buf);go(buf)};
@@ -75,11 +75,11 @@ function playEl(b,d,tok,force,fromWA){
  const sw=hard=>{if(switched||tok!==speakTok)return;switched=true;AEL.onended=AEL.onerror=AEL.onplaying=AEL.ontimeupdate=null;try{AEL.pause()}catch(e){}
   if(force||fromWA){playFail();d();return}
   playWA(b,d,tok,()=>{playFail();d()},hard?()=>setMode('wa'):null)};
- AEL.onplaying=()=>{started=true};AEL.ontimeupdate=()=>{if(AEL.currentTime>0)started=true};
+ AEL.onplaying=()=>{started=true;diag('3) Звук пошёл (способ 1), громкость '+Math.round(AEL.volume*100)+'%'+(AEL.muted?', ВЫКЛЮЧЕН':''))};AEL.ontimeupdate=()=>{if(AEL.currentTime>0)started=true};
  AEL.onended=()=>{started=true;d()};AEL.onerror=()=>sw(true);
- AEL.src=blobUrl;
+ AEL.src=blobUrl;diag('2) Запускаю способ 1');
  let pr;try{pr=AEL.play()}catch(e){sw(true);return}
- if(pr)pr.then(()=>{started=true},e=>{if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'&&!force){switched=true;playFail(e);d();return}sw(true)});
+ if(pr)pr.then(()=>{started=true},e=>{if(e&&e.name==='AbortError')return;diag('Ошибка способа 1: '+(e&&e.name));if(e&&e.name==='NotAllowedError'&&!force){switched=true;playFail(e);d();return}sw(true)});
  setTimeout(()=>{if(tok===speakTok&&!started&&!switched&&AEL.paused)sw(false)},3000);
 }
 function playClip(b,done,force){
@@ -92,12 +92,18 @@ function stopSpeak(){speakTok++;if(waSrc){try{waSrc.onended=null;waSrc.stop()}ca
  try{speechSynthesis.cancel()}catch(e){} try{if(CAP.tts&&liveOn)CAP.tts.stop()}catch(e){} liveOn=false;
  document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'))}
 let liveOn=false;
+/* временная проверка звука: пишет внизу, что происходит после нажатия на динамик */
+const DIAG=false;let diagT;
+let diagOn=false,lastTap=0;addEventListener('pointerdown',()=>{lastTap=Date.now()},true);addEventListener('click',()=>{lastTap=Date.now()},true);
+function diag(m){if(!DIAG||!diagOn)return;let d=document.getElementById('adiag');if(!d){d=document.createElement('div');d.id='adiag';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;padding:8px 12px;border-radius:12px;background:#000c;color:#fff;font:600 13px/1.4 system-ui;pointer-events:none;white-space:pre-line';document.body.appendChild(d)}
+ d.textContent=(d.textContent&&Date.now()-(diag.t||0)<6000?d.textContent+'\n':'')+m;diag.t=Date.now();d.hidden=false;clearTimeout(diagT);diagT=setTimeout(()=>{d.hidden=true;d.textContent=''},9000)}
 /* speak(голос, текст, {slow, btn, done, force:'built'|'live'}) */
 function speak(v,text,o){
  o=o||{};stopSpeak();const tok=speakTok,btn=o.btn;
+ diagOn=Date.now()-lastTap<600;if(diagOn)diag('1) Нажатие получено: "'+text.slice(0,30)+'"');
  const fin=()=>{if(tok!==speakTok)return;btn&&btn.classList.remove('playing');if(o.done){const f=o.done;o.done=null;f()}};
  if(btn)btn.classList.add('playing');
- const rec=AUD[v+'|'+text]||AUD['R|'+text];
+ const rec=AUD[v+'|'+text]||AUD['R|'+text];if(!rec)diag('Нет записи для этой фразы, загружено фраз: '+Object.keys(AUD).length);
  if(!rec&&audPending>0&&!o._wait){toast('Звук ещё загружается...');audWait().then(()=>{if(tok===speakTok)speak(v,text,Object.assign({},o,{_wait:1}))});return}
  const wantLive=(o.force||S.voice)==='live'&&CAP.tts;
  const built=()=>{if(!rec)return false;playClip(o.slow?rec.s:rec.n,fin);return true};
