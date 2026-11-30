@@ -54,7 +54,7 @@ function answer(ok,o){
   if(!o.free&&(L.combo===3||L.combo===5||L.combo%10===0&&L.combo))comboPop('🔥 '+L.combo+' подряд!')}
  const f=$('lxFoot');f.className='lx-foot fb '+(ok?'ok':'bad');
  const title=o.title||(ok?(L.combo>0&&L.combo%5===0?L.combo+' верных подряд!':PRAISE[rnd(PRAISE.length)]):SOFT[rnd(SOFT.length)]);
- let h=`<div class="fb-h"><span class="fb-i">${ico(ok?'check':'cross')}</span><div class="fb-t">${esc(title)}</div></div><div class="fb-x">`;
+ let h=`<div class="fb-h"><span class="fb-i">${ico(ok?'check':'cross')}</span><div class="fb-t">${esc(title)}</div><span class="fb-ava">${avatar('R',ok?'happy':'think')}</span></div><div class="fb-x">`;
  if(!ok&&o.correct)h+=`<div class="fb-c"><span class="cap">Правильно</span><div class="en">${esc(o.correct)}</div></div>`;
  if(o.note)h+=`<div class="fb-n">${esc(o.note)}</div>`;
  if(o.ru)h+=`<div class="fb-r">${esc(o.ru)}</div>`;
@@ -89,13 +89,17 @@ function finishLesson(){
 }
 
 /* ---------- помощники для упражнений ---------- */
-function head(b,cap,title){const h=el('div','lx-head',`<div class="cap">${esc(cap)}</div>${title?`<div class="lx-q">${title}</div>`:''}`);b.appendChild(h);return h}
+/* заголовок задания; в вопросах без звука вопрос задаёт герой в облачке */
+const MASCOT={pick_pic:1,pick_en:1,build:1,gap:1,sq:1,type:1};
+function head(b,cap,title){const ex=L&&L.queue[L.i],who=ex&&(ex.t==='sq'?'R':ex.it&&ex.it.v||ex.g&&ex.g.v)||'R';
+ const m=title&&ex&&MASCOT[ex.t]&&!ex.hear&&CHAR_ART[who];
+ const h=el('div','lx-head'+(m?' has-m':''),`<div class="cap">${esc(cap)}</div>${title?(m?`<div class="q-row"><span class="lx-av q-av">${avatar(who,'talk')}</span><div class="lx-q q-bub">${title}</div></div>`:`<div class="lx-q">${title}</div>`):''}`);b.appendChild(h);return h}
 function sayBtn(it,cls,o){const bt=el('button','say '+(cls||''),SAY);bt.setAttribute('aria-label','Послушать');bt.onclick=()=>sayItem(it,Object.assign({btn:bt},o||{}));return bt}
 function listenRow(b,it,big){
  const w=el('div','lx-listen'+(big?' big':''));
  if(!big)w.appendChild(el('div','lx-av',avatar(it.v,'talk')));
  const main=sayBtn(it,big?'xl':'');w.appendChild(main);
- const sl=el('button','ln','Медленно');sl.onclick=()=>sayItem(it,{slow:true,btn:main});w.appendChild(sl);
+ const sl=el('button','ln','<span class="emo-s">🐢</span> Медленно');sl.onclick=()=>sayItem(it,{slow:true,btn:main});w.appendChild(sl);
  b.appendChild(w);return main;
 }
 function distract(it,n,pred){
@@ -108,7 +112,7 @@ function distract(it,n,pred){
 /* список вариантов: строки с линией, ответ сразу по нажатию */
 function options(b,list,isOk,done,o){
  o=o||{};const w=el('div','opts'+(o.cls?' '+o.cls:''));let locked=false;
- list.forEach((x,i)=>{const bt=el('button','opt',`<span class="ot">${o.html?o.html(x):esc(o.text(x))}</span><i class="ol"></i>`);bt.style.setProperty('--i',i);
+ list.forEach((x,i)=>{const bt=el('button','opt',`<span class="okey">${i+1}</span><span class="ot">${o.html?o.html(x):esc(o.text(x))}</span><i class="ol"></i>`);bt.style.setProperty('--i',i);
   bt.onclick=()=>{if(locked)return;locked=true;const ok=isOk(x);bt.classList.add(ok?'right':'wrong');
    if(!ok)[...w.children].forEach((c,j)=>{if(isOk(list[j]))c.classList.add('right')});
    w.classList.add('locked');done(ok,x,bt)};w.appendChild(bt)});
@@ -231,7 +235,7 @@ EX.say=(ex,b)=>{const it=ex.it;
  head(b,'Скажи вслух','Послушай и повтори');
  const r=el('div','lx-say');r.appendChild(el('div','lx-av',avatar(it.v,'talk')));const bb=el('div','bub');bb.appendChild(el('div','en',esc(it.en)));if(S.hint)bb.appendChild(el('div','pr',esc(it.pr)));bb.appendChild(el('div','ru',esc(it.ru)));r.appendChild(bb);
  const main=sayBtn(it);r.appendChild(main);b.appendChild(r);
- const sl=el('button','ln','Медленно');sl.onclick=()=>sayItem(it,{slow:true,btn:main});
+ const sl=el('button','ln','<span class="emo-s">🐢</span> Медленно');sl.onclick=()=>sayItem(it,{slow:true,btn:main});
  const box=el('div','say-box');b.appendChild(box);
  let tries=0,acc='';
  const selfCheck=()=>{box.innerHTML='';box.appendChild(sl);

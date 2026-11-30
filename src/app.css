@@ -643,3 +643,32 @@ body.full #s-chat{padding-bottom:170px}
  .games{gap:10px}.game{min-height:156px;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== живость v2: фон, герой задаёт вопрос, номера вариантов ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 380px at 92% -6%,rgba(255,79,139,.16),transparent 65%),radial-gradient(560px 420px at -12% 104%,rgba(139,92,246,.18),transparent 65%),radial-gradient(380px 300px at 50% 120%,rgba(255,138,61,.10),transparent 70%)}
+body.full::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(2px 2px at 12% 18%,var(--line2) 50%,transparent 52%),radial-gradient(2px 2px at 84% 30%,var(--line2) 50%,transparent 52%),radial-gradient(3px 3px at 70% 72%,var(--line2) 50%,transparent 52%),radial-gradient(2px 2px at 22% 64%,var(--line2) 50%,transparent 52%),radial-gradient(2px 2px at 50% 10%,var(--line2) 50%,transparent 52%),radial-gradient(3px 3px at 92% 88%,var(--line2) 50%,transparent 52%),radial-gradient(2px 2px at 6% 90%,var(--line2) 50%,transparent 52%)}
+.q-row{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.q-av .ava{width:74px;height:74px;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.q-bub{position:relative;flex:1;margin:0 0 14px!important;padding:14px 18px;border-radius:22px 22px 22px 6px;background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);animation:bubIn .5s var(--spring) both}
+.q-bub::before{content:"";position:absolute;left:-10px;bottom:10px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg) skew(10deg,10deg);border-radius:0 0 0 4px}
+.lx-head .cap{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--violet) 14%,transparent)}
+.okey{flex:none;width:30px;height:30px;margin-right:14px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;font:800 14px var(--sans);color:var(--muted);transition:all .25s}
+.opt.right .okey{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong .okey{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid .okey{position:absolute;left:10px;top:10px;margin:0;width:26px;height:26px;font-size:12px}
+.row-opts .okey,.yn .okey,#chHints .okey{display:none}
+.ln-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ln-ico svg path:first-child{fill:currentColor}
+.ln .emo-s{font-size:17px;line-height:1}
+.fb-h{position:relative}
+.fb-ava{margin-left:auto;align-self:flex-end;margin-bottom:-6px}
+.fb-ava .ava{width:58px;height:58px;animation:jump .9s var(--spring) 1}
+@media (min-width:720px){
+ .lx-head .lx-q{font-size:28px}
+ .opt{min-height:64px;font-size:19px}
+ .q-av .ava{width:96px;height:96px}
+ .fb-ava .ava{width:72px;height:72px}
+}
+@media (max-height:760px){.q-av .ava{width:58px;height:58px}.q-bub{padding:10px 14px}.fb-ava .ava{width:46px;height:46px}}

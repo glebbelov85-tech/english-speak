@@ -37,7 +37,11 @@ const isOpen=()=>root.classList.contains('mopen');
 function open(){$('nameIn').value=S.name;$('backup').value=JSON.stringify(S);resetUI();menu.inert=false;menu.scrollTop=0;root.classList.add('mopen');ob.setAttribute('aria-expanded','true')}
 function close(){if(!isOpen())return;root.classList.remove('mopen');menu.inert=true;ob.setAttribute('aria-expanded','false');setTimeout(()=>{if(!document.body.classList.contains('full'))show()},450)}
 ob.onclick=()=>isOpen()?close():open();$('veil').onclick=close;
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();
+ /* клавиатура на ПК: 1-4 - вариант ответа, Enter - дальше */
+ if(!L||e.target.closest('input,textarea'))return;
+ if(/^[1-6]$/.test(e.key)){const o=document.querySelectorAll('#lxBody .opts:not(.locked) .opt')[+e.key-1];if(o){e.preventDefault();o.click()}}
+ else if(e.key==='Enter'){const n=document.querySelector('#lxFoot .lx-next:not([disabled])');if(n){e.preventDefault();n.click()}}});
 $('nameIn').oninput=e=>{S.name=e.target.value.trim();save()};
 $('copyB').onclick=()=>{const t=$('backup');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Код скопирован'),()=>{try{document.execCommand('copy');toast('Код скопирован')}catch(e){toast('Скопируй вручную')}})};
 $('loadB').onclick=()=>{try{const o=JSON.parse($('backup').value);if(!o||o.v!==2||typeof o.days!=='object')throw 0;S=Object.assign(fresh(),o);save();applyTheme();$('nameIn').value=S.name;VD=curDay();toast('Прогресс загружен')}catch(e){toast('Код не подошёл')}};
