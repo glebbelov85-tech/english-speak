@@ -1,0 +1,61 @@
+{
+  "name": "english-speak",
+  "productName": "English Speak",
+  "version": "1.0.0",
+  "description": "English Speak - английский с нуля за 28 дней",
+  "author": "Наумов Александр Александрович (Наумов.soft)",
+  "homepage": "https://glebbelov85.gitverse.site/soft/",
+  "main": "app/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir --x64 && node set-icon.js && makensis -INPUTCHARSET UTF8 installer.nsi"
+  },
+  "dependencies": {
+    "tweetnacl": "1.0.3"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "png2icons": "^2.0.1",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "ru.naumov.englishspeak",
+    "productName": "English Speak",
+    "copyright": "© 2026 Наумов А.А., Наумов.soft",
+    "directories": {
+      "output": "../build/windows",
+      "buildResources": "res"
+    },
+    "files": [
+      "app/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../build/web-windows",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "res/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "English Speak",
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "language": "1049",
+      "license": "res/license.txt",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
