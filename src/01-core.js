@@ -19,7 +19,7 @@ const today=()=>dkey(new Date());
 const addDays=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return dkey(d)};
 const diffDays=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)}
-const fresh=()=>({v:2,name:'Настя',theme:'auto',hint:true,voice:'built',openAll:false,sfx:true,days:{},prog:{},items:{},xp:0,games:{},toons:{},notes:[],created:today()});
+const fresh=()=>({v:2,name:'Настя',theme:'auto',hint:true,voice:'built',openAll:false,sfx:true,days:{},prog:{},items:{},xp:0,games:{},toons:{},notes:[],echo:0,tells:[],stories:{},created:today()});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));
  else{const old=JSON.parse(localStorage.getItem('englishSpeak.v1')||'null');if(old){if(old.name)S.name=old.name;if(old.theme)S.theme=old.theme}}}catch(e){}
@@ -29,22 +29,27 @@ const prog=n=>S.prog[n]||(S.prog[n]={done:[]});
 let toastT;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)};
 
-/* шаги дня */
+/* шаги дня. Каждый обычный день построен на пяти методах с доказанной пользой */
 const STEPS={
- words:{t:'Новые слова',s:'Знакомимся и узнаём на слух',m:5},
- phrases:{t:'Фразы',s:'Готовые фразы и сборка из слов',m:5},
- talk:{t:'Разговор',s:'Диалог и повторение вслух',m:5},
- game:{t:'Игра',s:'Отдых с пользой',m:4},
- write:{t:'Пишем',s:'Буквы, слова и чуть-чуть правил',m:5},
- review:{t:'Повторение',s:'То, что пора вспомнить',m:5},
- recap:{t:'Повторение раздела',s:'Все слова и фразы раздела',m:7},
+ warm:{t:'Разминка памяти',s:'Вспоминаем то, что пора повторить',m:4,how:'Интервальное повторение'},
+ listen:{t:'История дня',s:'Сначала слушаем, потом читаем',m:4,how:'Понятный ввод на слух'},
+ chunks:{t:'Новые фразы',s:'Слова внутри готовых фраз',m:7,how:'Фразы-блоки'},
+ echo:{t:'Эхо',s:'Слушай, повтори, сравни свой голос',m:4,how:'Shadowing'},
+ talk:{t:'Мой рассказ',s:'Диалог и рассказ три раза подряд',m:6,how:'Говорение по заданию'},
+ game:{t:'Игра',s:'Отдых с пользой',m:4,bonus:true},
+ recap:{t:'Повторение раздела',s:'Все слова и фразы раздела вперемешку',m:7,how:'Интервальное повторение'},
  test:{t:'Тест',s:'20 вопросов без подсказок',m:8},
- toon:{t:'Мультик',s:'Отрывок на английском',m:5},
- essay:{t:'Рассказ в тетради',s:'Письменное задание с проверкой',m:6}
+ toon:{t:'Мультик',s:'Отрывок на английском',m:5,how:'Понятный ввод на слух'},
+ essay:{t:'Рассказ в тетради',s:'Письменное задание с проверкой',m:6},
+ /* шаги прежней версии - чтобы старый прогресс не потерялся */
+ words:{t:'Новые слова',m:5},phrases:{t:'Фразы',m:5},write:{t:'Пишем',m:5},review:{t:'Повторение',m:5}
 };
-const daySteps=d=>d.test?['recap','game','test','toon','essay']:['words','phrases','talk','game','write','review'];
-const dayMin=d=>daySteps(d).reduce((a,s)=>a+STEPS[s].m,0);
-const dayDone=n=>{const d=DAYS[n],p=S.prog[n];if(!p)return false;return d.test?p.done.includes('test'):daySteps(d).filter(s=>p.done.includes(s)).length>=5};
+const OLD_STEPS=['words','phrases','talk','game','write','review'];
+const daySteps=d=>d.test?['recap','test','toon','essay','game']:['warm','listen','chunks','echo','talk','game'];
+const needSteps=d=>daySteps(d).filter(s=>!STEPS[s].bonus);
+const dayMin=d=>needSteps(d).reduce((a,s)=>a+STEPS[s].m,0);
+const dayDone=n=>{const d=DAYS[n],p=S.prog[n];if(!p)return false;if(d.test)return p.done.includes('test');
+ return needSteps(d).every(s=>p.done.includes(s))||OLD_STEPS.filter(s=>p.done.includes(s)).length>=5};
 const dayOpen=n=>n===1||S.openAll||dayDone(n-1);
 const curDay=()=>{for(let n=1;n<=LAST;n++)if(!dayDone(n))return n;return LAST};
 function markStep(n,step,xp){
@@ -97,5 +102,5 @@ function stats(){
  const tests=Object.keys(S.prog).filter(n=>S.prog[n].test).map(n=>S.prog[n].test);
  return{streak,best,total:active.length,minutes,xp:S.xp,daysDone,learning:learned().length,strong:strong().length,due:dueItems().length,
   words:learned().filter(x=>x.k==='w').length,tests:tests.length,testBest:tests.reduce((a,t)=>Math.max(a,Math.round(100*t.score/t.total)),0),
-  games:Object.keys(S.games).length,notes:(S.notes||[]).length};
+  games:Object.keys(S.games).length,notes:(S.notes||[]).length,echo:S.echo||0,tells:(S.tells||[]).length,stories:Object.keys(S.stories||{}).length};
 }

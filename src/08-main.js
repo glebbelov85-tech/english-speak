@@ -1,5 +1,6 @@
 /* ===== 08 запуск и нажатия ===== */
-$('nav').innerHTML=VIEWS.map(v=>`<button data-view="${v.id}"><span>${esc(v.name)}</span></button>`).join('');
+$('nav').innerHTML=`<div class="nav-brand"><span class="logo">${LOGO}</span>English Speak</div>`+VIEWS.map(v=>`<button data-view="${v.id}" aria-label="${esc(v.name)}"><span class="ni">${ico(v.id)}</span><span>${esc(v.name)}</span></button>`).join('');
+$('logo1').innerHTML=LOGO;
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-view],[data-go],[data-step],[data-day],[data-game],[data-scene],[data-toon],[data-tsay],[data-dsay],[data-du],[data-vplay],[data-vpick],[data-m],[data-hint],[data-sfx],[data-openall],[data-snd],[data-sndok]');if(!t)return;
  const d=t.dataset;
@@ -23,7 +24,7 @@ document.addEventListener('click',e=>{
 });
 $('lxQuit').onclick=()=>{if(!L)return;const f=$('lxFoot');
  if(L.i===0||L.i>=L.queue.length){quitLesson();return}
- f.className='lx-foot fb';f.innerHTML=`<div class="fb-t">Выйти из урока?</div><div class="fb-n">Этот шаг придётся начать заново.</div><div class="fb-b"><button class="ln" id="qY">Выйти</button><button class="go go-s lx-next" id="qN"><span>Остаться</span><i class="gl"></i>${ARROW}</button></div>`;
+ f.className='lx-foot fb';f.innerHTML=`<div class="fb-h"><span class="lx-av sm">${avatar('R','think')}</span><div class="fb-t">Выйти из урока?</div></div><div class="fb-x"><div class="fb-n">Этот шаг придётся начать заново.</div></div><div class="fb-b"><button class="ln" id="qY">Выйти</button><button class="go go-s lx-next" id="qN"><span>Остаться</span><i class="gl"></i>${ARROW}</button></div>`;
  $('qY').onclick=quitLesson;$('qN').onclick=renderEx};
 $('gQuit').onclick=quitGame;
 $('chQuit').onclick=()=>{CHAT=null;goto('practice')};
@@ -36,7 +37,11 @@ const isOpen=()=>root.classList.contains('mopen');
 function open(){$('nameIn').value=S.name;$('backup').value=JSON.stringify(S);resetUI();menu.inert=false;menu.scrollTop=0;root.classList.add('mopen');ob.setAttribute('aria-expanded','true')}
 function close(){if(!isOpen())return;root.classList.remove('mopen');menu.inert=true;ob.setAttribute('aria-expanded','false');setTimeout(()=>{if(!document.body.classList.contains('full'))show()},450)}
 ob.onclick=()=>isOpen()?close():open();$('veil').onclick=close;
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();
+ /* клавиатура на ПК: 1-4 - вариант ответа, Enter - дальше */
+ if(!L||e.target.closest('input,textarea'))return;
+ if(/^[1-6]$/.test(e.key)){const o=document.querySelectorAll('#lxBody .opts:not(.locked) .opt')[+e.key-1];if(o){e.preventDefault();o.click()}}
+ else if(e.key==='Enter'){const n=document.querySelector('#lxFoot .lx-next:not([disabled])');if(n){e.preventDefault();n.click()}}});
 $('nameIn').oninput=e=>{S.name=e.target.value.trim();save()};
 $('copyB').onclick=()=>{const t=$('backup');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Код скопирован'),()=>{try{document.execCommand('copy');toast('Код скопирован')}catch(e){toast('Скопируй вручную')}})};
 $('loadB').onclick=()=>{try{const o=JSON.parse($('backup').value);if(!o||o.v!==2||typeof o.days!=='object')throw 0;S=Object.assign(fresh(),o);save();applyTheme();$('nameIn').value=S.name;VD=curDay();toast('Прогресс загружен')}catch(e){toast('Код не подошёл')}};
@@ -48,4 +53,4 @@ if(S.liveMain)LIVE.R=S.liveMain;
 capWait.then(()=>{if(S.voice==='live'&&!CAP.tts){/* живой голос недоступен - играет вшитый */}if((location.hash||'')==='#voices')renderVoices()});
 loadDay(curDay());
 applyTheme();show();
-window.__es={get L(){return L},get G(){return G},get S(){return S},ITEMS,DAYS,startStep,startGame,goto,save};
+window.__es={get L(){return L},get G(){return G},get S(){return S},ITEMS,DAYS,startStep,startGame,goto,save,advance,answer:(ok,o)=>answer(ok,o)};

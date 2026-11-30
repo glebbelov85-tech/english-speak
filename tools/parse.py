@@ -44,7 +44,34 @@ def parse():
                 else:raise ValueError('kind')
             except Exception as e:
                 sys.exit(f'{fn}:{ln}: {e!r}: {line}')
+    stories(units)
     return units
+SPLIT=re.compile(r'(?<=[.!?])\s+')
+def stories(units):
+    """content/stories.txt: история дня (r), вопросы (q), задание "Мой рассказ" (m)"""
+    fn=ROOT+'/content/stories.txt'
+    if not os.path.exists(fn):return
+    days={d['n']:d for u in units for d in u['days']};day=None
+    for ln,line in enumerate(open(fn,encoding='utf-8'),1):
+        line=line.rstrip('\n')
+        if not line.strip() or line.startswith('# '):continue
+        try:
+            if line.startswith('## '):
+                day=days[int(line[3:].strip()[1:])];day['story']=[];day['qs']=[];continue
+            k,rest=line[0],line[2:];a=[x.strip() for x in rest.split('|')]
+            if k=='r':
+                assert len(a)==3 and a[0] in 'RPMT',line
+                day['story'].append({'who':a[0],'v':a[0],'en':a[1],'ru':a[2]})
+            elif k=='q':
+                assert len(a)==3,line
+                x=[y.strip() for y in a[2].split(';')];assert len(x)==2,line
+                day['qs'].append({'q':a[0],'a':a[1],'x':x})
+            elif k=='m':
+                assert len(a)==2,line
+                day['tell']={'task':a[0],'en':a[1],'lines':[x.strip() for x in SPLIT.split(a[1]) if x.strip()]}
+            else:raise ValueError('kind')
+        except Exception as e:
+            sys.exit(f'{fn}:{ln}: {e!r}: {line}')
 def audio_list(units):
     """(voice,text) pairs needed"""
     out=[];seen=set();byText={}
@@ -58,6 +85,9 @@ def audio_list(units):
             for g in d['gaps']:
                 full=re.sub(r'\s*\(.*?\)','',g['q'].replace('___',g['a']))
                 g['full']=full;g['v']=byText.get(full) or 'R';add(g['v'],full)
+            for l in d.get('story',[]):add(l['v'],l['en'])
+            if d.get('tell'):
+                for x in d['tell']['lines']:add('N',x)
             if d['tip']:
                 for e in d['tip']['ex']:
                     if re.match(r"^[A-Za-z]",e[0]):
@@ -71,6 +101,7 @@ if __name__=='__main__':
     for u in U:
         for d in u['days']:
             if not d['test']:
+                assert d.get('story') and len(d['qs'])==3 and d.get('tell'),('story',d['n'])
                 assert len(d['facts'])==3 and d['tip'] and d['write'] and len(d['dialog'])>=6 and len(d['gaps'])>=3,d['n']
     json.dump(U,open(ROOT+'/cache/course.json','w'),ensure_ascii=False)
     json.dump(A,open(ROOT+'/cache/audio_list.json','w'),ensure_ascii=False)

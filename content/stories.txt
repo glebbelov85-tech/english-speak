@@ -1,0 +1,307 @@
+# Истории дня (понятный ввод на слух) и задание "Мой рассказ" (говорение 3 раза).
+# r ГОЛОС | English | русский      - строка истории (R Эмбер, P Пип, M Макс, T Тилли)
+# q Вопрос | верный ответ | неверный ; неверный   - вопрос на понимание (по-русски)
+# m Что рассказать | Пример рассказа   - задание "Мой рассказ"
+
+## D1
+r R | Hello! I'm Ember. | Привет! Я Эмбер.
+r P | Hi, Ember! I'm Pip. | Привет, Эмбер! Я Пип.
+r R | Pip, pizza? | Пип, пиццу?
+r P | Yes, please! | Да, пожалуйста!
+r R | Ice cream? | А мороженое?
+r P | No, thank you. | Нет, спасибо.
+r R | Good! Bye, Pip! | Хорошо! Пока, Пип!
+r P | Bye, Ember! Thank you! | Пока, Эмбер! Спасибо!
+q Как зовут пингвина? | Пип | Эмбер ; Макс
+q Чего хочет Пип? | пиццу | мороженое ; ничего
+q Чем всё закончилось? | они попрощались | они поссорились ; Пип ушёл молча
+m Поздоровайся, назови себя и попрощайся | Hello! I'm Nastya. Goodbye!
+
+## D2
+r R | Hi! My name is Ember. | Привет! Меня зовут Эмбер.
+r M | Hello! My name is Max. | Привет! Меня зовут Макс.
+r R | Nice to meet you, Max! | Приятно познакомиться, Макс!
+r M | Nice to meet you! How are you? | Приятно познакомиться! Как дела?
+r R | I'm great! And you? | Отлично! А у тебя?
+r M | I'm fine, thanks. | Хорошо, спасибо.
+r R | Max is my new friend. | Макс - мой новый друг.
+q Как зовут нового знакомого Эмбер? | Макс | Пип ; Тилли
+q Как дела у Эмбер? | отлично | плохо ; не сказала
+q Кем стал Макс для Эмбер? | новым другом | учителем ; братом
+m Представься и спроси, как дела | Hi! My name is Nastya. Nice to meet you! How are you?
+
+## D3
+r R | How old are you, Pip? | Сколько тебе лет, Пип?
+r P | I'm seven. And you? | Мне семь. А тебе?
+r R | I'm nine. Max is ten. | Мне девять. Максу десять.
+r P | And Tilly? | А Тилли?
+r R | Tilly is eight. | Тилли восемь.
+r P | And Nastya? | А Насте?
+r R | Nastya is fourteen! | Насте четырнадцать!
+q Сколько лет Пипу? | семь | девять ; десять
+q Кому из друзей десять лет? | Максу | Тилли ; Эмбер
+q Сколько лет Насте? | четырнадцать | восемь ; десять
+m Скажи, как тебя зовут и сколько тебе лет | Hello! My name is Nastya. I'm fourteen years old.
+
+## D4
+r T | Hello! I'm Tilly. I'm from England. | Привет! Я Тилли. Я из Англии.
+r R | Hi, Tilly! I'm from here! | Привет, Тилли! А я отсюда!
+r T | Really? Where is your home? | Правда? А где твой дом?
+r R | My home is in a small city. | Мой дом в маленьком городе.
+r M | I'm from America. My city is big. | Я из Америки. Мой город большой.
+r R | And Nastya is from Russia. | А Настя из России.
+r T | That's cool! | Это круто!
+q Откуда Тилли? | из Англии | из Америки ; из России
+q Какой город у Макса? | большой | маленький ; он не сказал
+q Откуда Настя? | из России | из Англии ; из Америки
+m Скажи, кто ты и откуда | Hi! I'm Nastya. I'm from Russia. I live in Russia. My city is big.
+
+## D5
+r R | This is my family. | Это моя семья.
+r R | This is my mom, and this is my dad. | Это моя мама, а это мой папа.
+r R | I have a brother. He is small. | У меня есть брат. Он маленький.
+r R | And I have a cat! | А ещё у меня есть кошка!
+r P | Do you have a dog? | А собака у тебя есть?
+r R | No. But Pip is my best friend! | Нет. Зато Пип - мой лучший друг!
+q Какой у Эмбер брат? | маленький | большой ; у неё нет брата
+q Какой питомец есть у Эмбер? | кошка | собака ; никого
+q Кто лучший друг Эмбер? | Пип | Макс ; брат
+m Расскажи о своей семье | This is my family. I have a mom and a dad. I have a cat. My cat is small.
+
+## D6
+r P | Ember, look! I have a big pizza! | Эмбер, смотри! У меня большая пицца!
+r R | No way! Wow, that's cool! | Да ладно! Ого, круто!
+r P | Sorry, it's for Max. | Извини, она для Макса.
+r R | Oh... It's OK. | А... Ничего страшного.
+r M | Ember, pizza for you too! | Эмбер, пицца и для тебя тоже!
+r R | Really? Thank you, Max! | Правда? Спасибо, Макс!
+r M | Of course! We are friends! | Конечно! Мы же друзья!
+q Что было у Пипа? | большая пицца | торт ; мороженое
+q Для кого была пицца Пипа? | для Макса | для Эмбер ; для Тилли
+q Чем всё закончилось? | Эмбер тоже получила пиццу | Эмбер обиделась ; пиццу съел Пип
+m Друг рассказал новость. Удивись, скажи, что не поняла, и попроси повторить | No way! That's cool! Sorry, I don't understand. Can you say that again?
+
+## D8
+r R | I love music! | Я обожаю музыку!
+r R | I like games and cartoons. | Ещё я люблю игры и мультики.
+r M | I like pizza very much! | А я очень люблю пиццу!
+r R | I don't like pizza. | А я не люблю пиццу.
+r M | What? No way! | Что? Да ладно!
+r R | What do you like, Nastya? | А что любишь ты, Настя?
+q Что Эмбер обожает? | музыку | книги ; пиццу
+q Кто очень любит пиццу? | Макс | Эмбер ; никто
+q Что Эмбер не любит? | пиццу | мультики ; игры
+m Скажи, что ты любишь и что не любишь | I like music. I love cartoons. I don't like pizza.
+
+## D9
+r M | I'm hungry! | Я голодный!
+r R | Do you like apples? | Ты любишь яблоки?
+r M | No, I don't. I want ice cream! | Нет. Я хочу мороженое!
+r R | Ice cream and chocolate? | Мороженое и шоколад?
+r M | Yes, please! It's yummy! | Да, пожалуйста! Это вкусно!
+r R | And I want tea with milk. | А я хочу чай с молоком.
+q Кто голодный? | Макс | Эмбер ; Пип
+q Чего хочет Макс? | мороженое и шоколад | яблоки ; молоко
+q Чего хочет Эмбер? | чай с молоком | сок ; воду
+m Скажи, что ты голодна, чего хочешь и что не любишь | I'm hungry. I want ice cream. I love chocolate! I don't like milk.
+
+## D10
+r R | What's your favourite colour, Tilly? | Какой твой любимый цвет, Тилли?
+r T | My favourite colour is green. | Мой любимый цвет - зелёный.
+r P | I like black and white! | А мне нравятся чёрный и белый!
+r R | Of course! You are a penguin! | Конечно! Ты же пингвин!
+r R | My favourite colour is orange. Like me! | А мой любимый цвет - оранжевый. Как я!
+r T | It's so beautiful! | Это так красиво!
+q Любимый цвет Тилли? | зелёный | красный ; синий
+q Почему Пипу нравятся чёрный и белый? | он пингвин | он любит зебр ; это цвета школы
+q Любимый цвет Эмбер? | оранжевый | розовый ; жёлтый
+m Расскажи про свой любимый цвет | My favourite colour is blue. I like pink too. My cat is black and white.
+
+## D11
+r R | Look at this! It's a big lion. | Смотри! Это большой лев.
+r P | And this is a zebra. It's black and white. | А это зебра. Она чёрно-белая.
+r R | The giraffe is very big! | Жираф очень большой!
+r P | Look! A penguin! Penguins are funny. | Смотри! Пингвин! Пингвины смешные.
+r R | Yes, Pip. Like you! | Да, Пип. Как ты!
+r P | My favourite animal is a sloth. It's so cute! | А моё любимое животное - ленивец. Он такой милый!
+q Какой лев? | большой | маленький ; смешной
+q Кто, по словам Эмбер, смешной, как Пип? | пингвины | жирафы ; львы
+q Любимое животное Пипа? | ленивец | зебра ; тигр
+m Расскажи про своё любимое животное | My favourite animal is a penguin. Penguins are funny. It's so cute!
+
+## D12
+r R | Pip, can you fly? | Пип, ты умеешь летать?
+r P | No, I can't. But I can swim! | Нет. Зато я умею плавать!
+r R | I can't swim. But I can fly! | А я не умею плавать. Зато я умею летать!
+r T | I can sing and dance. | А я умею петь и танцевать.
+r M | I can cook very well! | А я очень хорошо готовлю!
+r R | Max, cook a pizza, please! | Макс, приготовь пиццу, пожалуйста!
+q Что умеет Пип? | плавать | летать ; петь
+q Чего не умеет Эмбер? | плавать | летать ; петь
+q Кто хорошо готовит? | Макс | Тилли ; Эмбер
+m Скажи, что ты умеешь и что не умеешь | I can swim. I can draw very well. I can't cook. I can't dance.
+
+## D13
+r P | Ember, what's wrong? | Эмбер, что случилось?
+r R | I'm sad. And I'm tired today. | Мне грустно. И я устала сегодня.
+r P | Are you sick? | Ты заболела?
+r R | No. I'm bored. | Нет. Мне скучно.
+r P | Don't worry! Look, I have a game! | Не волнуйся! Смотри, у меня есть игра!
+r R | Thank you, Pip! I'm so happy! | Спасибо, Пип! Я так рада!
+q Что сначала чувствовала Эмбер? | грусть и усталость | радость ; злость
+q Эмбер заболела? | нет, ей просто скучно | да, заболела ; она не сказала
+q Как Пип помог? | принёс игру | позвал врача ; спел песню
+m Расскажи, как ты себя чувствуешь сегодня | I'm happy today. I'm not tired. I'm not sad.
+
+## D15
+r T | I'm a teacher. This is my school. | Я учительница. Это моя школа.
+r T | I like my school. | Я люблю свою школу.
+r P | I go to school too. My bag is black. | Я тоже хожу в школу. Мой рюкзак чёрный.
+r P | I don't like homework! | Я не люблю домашку!
+r T | But Pip, homework is easy! | Но, Пип, домашка - это легко!
+r P | The lesson is difficult. Can you help me? | Урок трудный. Поможешь мне?
+r T | Of course! | Конечно!
+q Кем работает Тилли? | учительницей | поваром ; продавцом
+q Какой рюкзак у Пипа? | чёрный | синий ; красный
+q О чём Пип просит Тилли? | помочь | дать ручку ; отпустить домой
+m Расскажи о школе | I go to school. I'm in the eighth grade. My favourite subject is art. English is easy!
+
+## D16
+r R | What day is it today? | Какой сегодня день?
+r P | Today is Friday! | Сегодня пятница!
+r R | Tomorrow is Saturday. I love weekends! | Завтра суббота. Обожаю выходные!
+r P | I don't like Mondays. | А я не люблю понедельники.
+r R | Me too! | Я тоже!
+r P | See you tomorrow, Ember! Have a nice day! | До завтра, Эмбер! Хорошего дня!
+q Какой сегодня день? | пятница | понедельник ; воскресенье
+q Что Эмбер обожает? | выходные | понедельники ; школу
+q Что Пип не любит? | понедельники | выходные ; пятницу
+m Скажи, какой сегодня день, какой завтра и какой твой любимый | Today is Friday. Tomorrow is Saturday. Saturday is my favourite day. I love weekends!
+
+## D17
+r R | Good morning, Max! | Доброе утро, Макс!
+r M | Good morning... What time is it? | Доброе утро... Который час?
+r R | It's seven o'clock. | Семь часов.
+r M | It's early! I'm sleepy. | Рано! Я хочу спать.
+r R | Good evening, Max! It's eleven o'clock. | Добрый вечер, Макс! Уже одиннадцать часов.
+r M | It's late! Good night, Ember! | Поздно! Спокойной ночи, Эмбер!
+q Сколько было времени утром? | семь часов | восемь часов ; одиннадцать часов
+q Что Макс сказал утром? | что хочет спать | что голоден ; что опаздывает
+q Что Макс сказал в одиннадцать вечера? | спокойной ночи | доброе утро ; пойдём гулять
+m Пожелай доброго утра и скажи, который час | Good morning! It's seven o'clock. It's early. I'm sleepy.
+
+## D18
+r R | This is my day. | Вот мой день.
+r R | I get up at seven. | Я встаю в семь.
+r R | I eat breakfast. I eat an apple every day. | Я завтракаю. Каждый день я ем яблоко.
+r R | I go to school at eight. | В восемь я иду в школу.
+r R | After school I watch cartoons. | После школы смотрю мультики.
+r R | I go to bed at ten. Good night! | В десять ложусь спать. Спокойной ночи!
+q Во сколько Эмбер встаёт? | в семь | в восемь ; в десять
+q Что Эмбер ест каждый день? | яблоко | пиццу ; мороженое
+q Что Эмбер делает после школы? | смотрит мультики | делает домашку ; спит
+m Расскажи о своём дне | I get up at seven. I go to school at eight. After school I go home. I go to bed at ten.
+
+## D19
+r P | Hi, Ember! What's up? | Привет, Эмбер! Как жизнь?
+r R | Not much. What are you doing? | Ничего особенного. А ты что делаешь?
+r P | I'm watching a cartoon. It's so funny! | Смотрю мультик. Такой смешной!
+r R | Send me a photo! | Пришли фотку!
+r P | Wait a minute... Here! | Подожди минутку... Вот!
+r R | I like your photo! | Классная фотка!
+r P | Talk to you later! | Поболтаем позже!
+q Что делает Пип? | смотрит мультик | делает домашку ; спит
+q О чём попросила Эмбер? | прислать фото | позвонить ; прийти в гости
+q Понравилось ли Эмбер фото? | да | нет ; она его не увидела
+m Запиши голосовое другу: спроси, как жизнь, что он делает, и расскажи о себе | Hi! What's up? What are you doing? I'm doing my homework. Talk to you later!
+
+## D20
+r R | Pip, let's go to the park! | Пип, пойдём в парк!
+r P | Sorry, I can't. I'm busy. | Прости, не могу. Я занят.
+r R | Maybe tomorrow? | Может, завтра?
+r P | Good idea! Let's go together with Max. | Хорошая мысль! Пойдём вместе с Максом.
+r M | And after the park let's go to the cinema! | А после парка пойдём в кино!
+r R | Sounds good! It's so much fun! | Звучит отлично! Будет так весело!
+q Почему Пип не может сегодня? | он занят | он болеет ; он не любит парк
+q Когда они пойдут в парк? | завтра | сегодня ; в воскресенье
+q Куда пойдут после парка? | в кино | в кафе ; домой
+m Позови друга гулять и придумай, что делать вместе | Let's go to the park! Let's go for a walk together. Let's watch a cartoon! It's so much fun!
+
+## D22
+r M | Hello! Welcome to Max's Cafe! | Здравствуйте! Добро пожаловать в кафе Макса!
+r R | Hi, Max! Can I see the menu? | Привет, Макс! Можно меню?
+r M | Here you are. | Вот, пожалуйста.
+r R | Can I have a burger and fries, please? | Можно бургер и картошку фри?
+r M | Anything else? | Что-нибудь ещё?
+r R | I'd like a cake too. | И ещё торт, пожалуйста.
+r P | And a juice for me, please! | А мне сок, пожалуйста!
+r R | That's all, thanks! | Это всё, спасибо!
+q Кто работает в кафе? | Макс | Тилли ; Пип
+q Что заказала Эмбер? | бургер, картошку фри и торт | салат и кофе ; пиццу
+q Что хочет Пип? | сок | чай ; воду
+m Сделай заказ в кафе | Hello! Can I see the menu? Can I have a burger, please? I'd like a tea, please. That's all, thanks.
+
+## D23
+r R | How much is the cake? | Сколько стоит торт?
+r M | It's five dollars. | Пять долларов.
+r R | And the burger? | А бургер?
+r M | The burger is ten dollars. | Бургер - десять долларов.
+r R | Ten? It's too expensive! | Десять? Слишком дорого!
+r M | OK, OK. For you, it's five. | Ладно, ладно. Для тебя - пять.
+r R | Thank you, Max! Can I pay by card? | Спасибо, Макс! Можно картой?
+q Сколько стоит торт? | пять долларов | десять долларов ; двадцать долларов
+q Что Эмбер сказала про цену бургера? | слишком дорого | очень дёшево ; нормально
+q За сколько Макс отдал бургер Эмбер? | за пять долларов | за десять долларов ; бесплатно
+m Спроси цену и заплати | Excuse me, how much is the cake? It's five dollars? OK. Can I pay by card?
+
+## D24
+r T | Hello! Can I help you? | Здравствуйте! Вам помочь?
+r R | Yes, please. I'm looking for a hoodie. | Да, пожалуйста. Я ищу худи.
+r T | What size? | Какой размер?
+r R | Small. Do you have this in orange? | Маленький. А такое оранжевое есть?
+r T | Yes. Here you are. | Да. Вот, пожалуйста.
+r R | Can I try it on? Oh, it's too small! | Можно примерить? Ой, слишком маленькое!
+r T | Here is a big one. | Вот побольше.
+r R | It's great! I'll take it. | Отлично! Беру.
+q Что ищет Эмбер? | худи | джинсы ; туфли
+q Какого цвета худи хочет Эмбер? | оранжевое | чёрное ; синее
+q Что было с первым худи? | оно было мало | оно было дорогое ; оно было грязное
+m Скажи продавцу, что ты ищешь | Hello! I'm looking for a hoodie. Do you have this in blue? Can I try it on? I'll take it.
+
+## D25
+r P | Excuse me, where is the cinema? | Извините, где кинотеатр?
+r R | Go straight. Then turn left. | Иди прямо. Потом поверни налево.
+r P | Is it far? | Это далеко?
+r R | No, it's near here. Near the park. | Нет, это рядом. Около парка.
+r P | And where is the bus stop? | А где автобусная остановка?
+r R | The bus stop is on the right. | Остановка справа.
+r P | Thank you, Ember! | Спасибо, Эмбер!
+q Куда хочет попасть Пип? | в кино | в кафе ; в школу
+q Куда надо повернуть? | налево | направо ; никуда, только прямо
+q Где кинотеатр? | рядом, около парка | далеко ; около школы
+m Объясни другу, как пройти к парку | Go straight. Turn left. The park is on the right. It's not far.
+
+## D26
+r R | My favourite cartoon is about a dragon! | Мой любимый мультик - про дракона!
+r P | My favourite cartoon is Frozen. I love Olaf. | А мой - "Холодное сердце". Обожаю Олафа.
+r P | He is a funny snowman. | Он смешной снеговик.
+r T | I like Elsa. She is brave and kind. | А мне нравится Эльза. Она смелая и добрая.
+r M | Have you seen Madagascar? The songs are great! | Вы смотрели "Мадагаскар"? Там классные песни!
+r R | Yes! I've seen it five times! | Да! Я смотрела его пять раз!
+q Про кого любимый мультик Эмбер? | про дракона | про принцессу ; про льва
+q Какой Олаф, по словам Пипа? | смешной снеговик | страшный снеговик ; грустный снеговик
+q Сколько раз Эмбер смотрела "Мадагаскар"? | пять раз | один раз ; ни разу
+m Расскажи о любимом мультике | My favourite cartoon is Frozen. My favourite character is Olaf. He is a funny snowman. I've seen it five times.
+
+## D27
+r R | Let me tell you about myself. | Расскажу о себе.
+r R | My name is Ember. I'm a dragon. | Меня зовут Эмбер. Я дракон.
+r R | I'm from a small city. | Я из маленького города.
+r R | My hobby is music. | Моё хобби - музыка.
+r R | I'm learning English with you. | Я учу английский вместе с тобой.
+r R | My dream is to travel the world. | Моя мечта - путешествовать по миру.
+r R | That's all about me. And you? | Вот и всё обо мне. А ты?
+q Откуда Эмбер? | из маленького города | из Англии ; из большого города
+q Какое у Эмбер хобби? | музыка | рисование ; плавание
+q О чём мечтает Эмбер? | путешествовать по миру | стать учителем ; завести собаку
+m Большой рассказ о себе | Hello! My name is Nastya. I'm fourteen years old. I'm from Russia. I like music and cartoons. I can draw and swim. I'm learning English. I want to travel the world.
