@@ -5,7 +5,12 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
+import android.media.MediaRecorder;
 import android.net.Uri;
+import android.util.Base64;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.ByteArrayOutputStream;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -29,12 +34,13 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String START = "https://" + HOST + "/index.html";
-    static final int REQ_MIC_WEB = 1, REQ_MIC_SR = 2;
+    static final int REQ_MIC_WEB = 1, REQ_MIC_SR = 2, REQ_MIC_REC = 3;
 
     WebView web;
     PermissionRequest pendingWeb;
     SpeechRecognizer sr;
     String pendLang; boolean pendPartial;
+    MediaRecorder rec; File recFile; long recStart;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -110,6 +116,8 @@ public class MainActivity extends Activity {
         if (code == REQ_MIC_WEB && pendingWeb != null) {
             if (ok) pendingWeb.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else pendingWeb.deny();
             pendingWeb = null;
+        } else if (code == REQ_MIC_REC) {
+            js(ok ? "window.__rec&&__rec.emit('ready',{})" : "window.__rec&&__rec.emit('denied',{})");
         } else if (code == REQ_MIC_SR) {
             if (ok) startSr(pendLang, pendPartial);
             else { emit("error", "error", "not-allowed"); emit("end", null, null); }
@@ -121,6 +129,54 @@ public class MainActivity extends Activity {
         try { JSONObject o = new JSONObject(); if (key != null) o.put(key, val); data = o.toString(); } catch (Exception e) { }
         final String js = "window.__sr&&__sr.emit('" + type + "'," + data + ")";
         runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(js, null); } });
+    }
+
+    void js(final String code) {
+        runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } });
+    }
+
+    void recStartNow() {
+        recRelease();
+        try {
+            recFile = new File(getCacheDir(), "echo.m4a");
+            rec = new MediaRecorder();
+            rec.setAudioSource(MediaRecorder.AudioSource.MIC);
+            rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+            rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+            rec.setAudioChannels(1);
+            rec.setAudioSamplingRate(44100);
+            rec.setAudioEncodingBitRate(96000);
+            rec.setOutputFile(recFile.getAbsolutePath());
+            rec.prepare();
+            rec.start();
+            recStart = System.currentTimeMillis();
+            js("window.__rec&&__rec.emit('started',true)");
+        } catch (Exception e) {
+            recRelease();
+            js("window.__rec&&__rec.emit('started',false)");
+        }
+    }
+
+    void recStopNow() {
+        String b64 = null;
+        if (rec != null) {
+            try {
+                if (System.currentTimeMillis() - recStart < 400) Thread.sleep(400);
+                rec.stop();
+                FileInputStream in = new FileInputStream(recFile);
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384]; int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                in.close();
+                b64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+            } catch (Exception e) { b64 = null; }
+        }
+        recRelease();
+        js("window.__rec&&__rec.emit('data'," + (b64 == null ? "{}" : "{b64:'" + b64 + "'}") + ")");
+    }
+
+    void recRelease() {
+        if (rec != null) { try { rec.release(); } catch (Exception e) { } rec = null; }
     }
 
     void startSr(String lang, boolean partial) {
@@ -170,6 +226,17 @@ public class MainActivity extends Activity {
             }});
         }
         @JavascriptInterface
+        public void recPrepare() {
+            runOnUiThread(new Runnable() { public void run() {
+                if (hasMic()) js("window.__rec&&__rec.emit('ready',{})");
+                else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC_REC);
+            }});
+        }
+        @JavascriptInterface
+        public void recStart() { runOnUiThread(new Runnable() { public void run() { recStartNow(); } }); }
+        @JavascriptInterface
+        public void recStop() { runOnUiThread(new Runnable() { public void run() { recStopNow(); } }); }
+        @JavascriptInterface
         public void srStop() {
             runOnUiThread(new Runnable() { public void run() { if (sr != null) sr.stopListening(); } });
         }
@@ -184,8 +251,8 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
 
     @Override
-    protected void onPause() { super.onPause(); if (sr != null) sr.cancel(); web.evaluateJavascript("try{stopSpeak()}catch(e){}", null); }
+    protected void onPause() { super.onPause(); if (sr != null) sr.cancel(); if (rec != null) recStopNow(); web.evaluateJavascript("try{stopSpeak()}catch(e){}", null); }
 
     @Override
-    protected void onDestroy() { if (sr != null) sr.destroy(); web.destroy(); super.onDestroy(); }
+    protected void onDestroy() { if (sr != null) sr.destroy(); recRelease(); web.destroy(); super.onDestroy(); }
 }
