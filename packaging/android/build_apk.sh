@@ -11,7 +11,7 @@ cp -r ../build/web-android $B/assets/web; cp -r res/* $B/res/
 python3 - "$B/res" <<'PY'
 import sys,os
 from PIL import Image
-src=Image.open('../../src/icon-512.png').convert('RGB')
+src=Image.open('icon-legacy.png').convert('RGBA')
 for d,s in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
     p=f'{sys.argv[1]}/mipmap-{d}';os.makedirs(p,exist_ok=True);src.resize((s,s),Image.LANCZOS).save(p+'/ic_launcher.png')
 PY
