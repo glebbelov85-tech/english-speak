@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>English Speak</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data:">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#3b1f6b,#121130 60%);color:#fff;font:16px "Segoe UI",system-ui,sans-serif}
+.card{width:min(560px,92vw);background:rgba(28,27,69,.95);border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.logo{width:64px;height:64px}h1{font-size:24px;margin:14px 0 6px}p{opacity:.85;line-height:1.5;margin:6px 0}
+textarea{width:100%;box-sizing:border-box;height:96px;margin:16px 0 8px;border-radius:14px;border:1px solid #4a4880;background:#121130;color:#fff;padding:12px;font:14px Consolas,monospace;resize:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}button{border:0;border-radius:14px;padding:12px 20px;font:700 15px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.ok{background:linear-gradient(135deg,#FF8A3D,#FF4E7A);color:#fff}.buy{background:#2d2b66;color:#fff}.msg{min-height:22px;color:#ffb4c4;margin-top:8px}
+</style></head><body>
+<div class="card">
+<svg class="logo" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset=".55" stop-color="#FF4E7A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M32 10c2 8 9 12 13 18a14 14 0 1 1-26 6c0-5 2-9 5-12 0 5 3 8 6 9-2-8 0-15 2-21z" fill="#fff"/></svg>
+<h1>Пробный период закончился</h1>
+<p>14 дней English Speak прошли. Чтобы продолжить курс, введите ключ English Speak Pro. Весь ваш прогресс сохранён.</p>
+<p>Ключ приходит на почту сразу после оплаты на сайте Наумов.soft.</p>
+<textarea id="k" spellcheck="false" placeholder="Вставьте ключ: ESPK-..."></textarea>
+<div class="row"><button class="ok" id="a">Активировать</button><button class="buy" id="b">Купить ключ</button></div>
+<div class="msg" id="m"></div>
+<p style="font-size:13px;opacity:.6;margin-top:18px">Поддержка: g_belov85@mail.ru</p>
+</div>
+<script>
+const m=document.getElementById('m');
+document.getElementById('b').onclick=()=>esLicense.buy();
+document.getElementById('a').onclick=async()=>{const r=await esLicense.activate(document.getElementById('k').value);
+ m.style.color=r.ok?'#9ff0c0':'#ffb4c4';m.textContent=r.ok?'Готово! Pro активирован, открываем курс...':'Ключ не подошёл. Проверьте, что он скопирован целиком.'};
+</script>
+</body></html>

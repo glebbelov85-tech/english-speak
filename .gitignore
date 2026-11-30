@@ -1,3 +1,8 @@
 cache/
 dist/
 __pycache__/
+packaging/build/
+packaging/windows/node_modules/
+*.p12
+es-signing.json
+keygen*.html
