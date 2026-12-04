@@ -150,7 +150,7 @@ d R | What do you do after school, Nastya? | Что ты делаешь посл
 d ? | After school I go home. | После школы я иду домой. || I'm from Russia. || Today is Monday.
 d R | And then? | А потом?
 d ? | I do my homework. | Я делаю домашку. || It's seven o'clock. || I have a cat.
-d R | Good girl! Do you watch cartoons? | Молодец! Ты смотришь мультики?
+d R | Well done! Do you watch cartoons? | Молодец! Ты смотришь мультики?
 d ? | Yes! I watch cartoons every day. | Да! Я смотрю мультики каждый день. || No, I can't. || Good morning!
 d R | Me too! And I go to bed at twelve. | Я тоже! И ложусь спать в двенадцать.
 d ? | No way! It's late! | Да ладно! Это поздно! || It's yummy! || Have a nice day!

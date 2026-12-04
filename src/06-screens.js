@@ -136,11 +136,11 @@ function playVoice(key,btn){
 function pickVoice(key){
  const [kind,id]=key.split(':');
  if(kind==='live'){S.voice='live';S.liveMain=id;LIVE.R=id;toast('Живой голос включён')}
- else{S.voice='built';S.voicePick=id;toast(id===(VSAMPLES[0]||{}).id?'Выбран текущий голос':'Запомнила! Курс переозвучим этим голосом')}
+ else{S.voice='built';S.voicePick=id;toast(id===(VSAMPLES[0]||{}).id?'Выбран текущий голос':'Запомнили! Курс переозвучим этим голосом')}
  save();renderVoices();
 }
 function renderTop(){const s=stats();const sp=$('streakPill');sp.innerHTML=`<span class="emo-s">🔥</span>${s.streak}`;sp.classList.toggle('hot',s.streak>0);sp.title='Серия: '+s.streak+' '+plural(s.streak,'день','дня','дней');sp.setAttribute('aria-label',sp.title);
- const st=$('starPill');st.innerHTML=`<span class="emo-s">⭐</span>${s.xp}`;st.setAttribute('aria-label','Звёзды: '+s.xp)}
+ const st=$('starPill'),old=st.dataset.xp;st.dataset.xp=s.xp;if(old!==undefined&&+old<s.xp){st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump')}st.innerHTML=`<span class="emo-s">⭐</span>${s.xp}`;st.setAttribute('aria-label','Звёзды: '+s.xp)}
 function applyTheme(){
  document.documentElement.dataset.mode=S.theme;
  const seg=(id,attr,val)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===String(val)));
@@ -156,7 +156,10 @@ function show(){
  if(v!=='game'&&G){gClear();G=null}
  if(v!=='chat'&&CHAT){micStop();CHAT=null}
  stopSpeak();
- const main=VIEWS.find(x=>x.id===v);if(main)lastMain=v;
+ const main=VIEWS.find(x=>x.id===v);
+ {const vi=x=>VIEWS.findIndex(y=>y.id===x),was=document.body.dataset.screen,a=vi(was),c=vi(v);
+  document.body.dataset.dir=!was||was===v?'':(a>=0&&c>=0?(c>a?'fwd':'back'):(c>=0?'back':'fwd'))}
+ if(main)lastMain=v;
  document.body.dataset.screen=v;
  document.body.classList.toggle('full',['lesson','game','chat'].includes(v));
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+v));
@@ -166,7 +169,8 @@ function show(){
  if(v==='today')renderToday();if(v==='course')renderCourse();if(v==='practice')renderPractice();if(v==='toons')renderToons();if(v==='progress')renderProgress();
  if(v==='dict')renderDict();if(v==='sound')renderSound();if(v==='voices')renderVoices();
  if(v==='note'){const d=DAYS[curDay()];$('noteBody').innerHTML='';noteUI($('noteBody'),d.write,d.n,()=>goto('practice'),false)}
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:'instant'});
+ reveal(document.getElementById('s-'+v));requestAnimationFrame(navInd);
 }
 
 const SND_T="Hello! I'm Nastya.";

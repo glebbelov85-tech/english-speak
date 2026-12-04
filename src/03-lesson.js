@@ -32,9 +32,9 @@ function renderEx(){
  $('lxBar').style.transform=`scaleX(${Math.min(1,L.i/Math.max(1,L.queue.length))})`;
  {const c=$('lxCombo'),t=L.test?(Math.min(L.i+1,L.queue.length)+' / '+L.queue.length):(L.combo>=3?'🔥 '+L.combo:'');if(c.textContent!==t){c.textContent=t;c.classList.remove('pop2');void c.offsetWidth;if(t&&!L.test)c.classList.add('pop2')}}
  if(!ex){finishLesson();return}
- const b=$('lxBody');b.innerHTML='';b.className='lx-body ex-'+ex.t;setFoot('');
+ const b=$('lxBody');exGhost(b);b.innerHTML='';b.className='lx-body ex-'+ex.t;setFoot('');
  b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
- EX[ex.t](ex,b);window.scrollTo(0,0);keepVisible();
+ EX[ex.t](ex,b);window.scrollTo({top:0,behavior:'instant'});keepVisible();
 }
 /* кнопка звука или микрофона не должна прятаться под нижней панелью (низкое окно) */
 function keepVisible(){requestAnimationFrame(()=>{const f=$('lxFoot'),n=$('lxBody').querySelector('.say,.mic');if(!n||!f.offsetHeight)return;
@@ -102,11 +102,16 @@ function listenRow(b,it,big){
  const sl=el('button','ln','<span class="emo-s">🐢</span> Медленно');sl.onclick=()=>sayItem(it,{slow:true,btn:main});w.appendChild(sl);
  b.appendChild(w);return main;
 }
+/* значения слова по отдельности: "привет, здравствуйте" -> [привет, здравствуйте] */
+const ruParts=s=>String(s).toLowerCase().replace(/\(.*?\)/g,'').split(/[,;]/).map(x=>x.replace(/[.!?"]/g,'').trim()).filter(Boolean);
+const ruClash=(a,b)=>{const A=ruParts(a.ru),B=ruParts(b.ru);return A.some(x=>B.includes(x))};
+/* неверные варианты: не должны совпадать по смыслу ни с ответом, ни друг с другом (hi и hello - оба "привет") */
+function noClash(list,n){const r=[];for(const x of list){if(r.length>=n)break;if(!r.some(y=>ruClash(x,y)||norm(x.en)===norm(y.en)))r.push(x)}return r}
 function distract(it,n,pred){
- const pool=knownPool(Math.max(it.day,1)).filter(x=>x.id!==it.id&&x.ru!==it.ru&&norm(x.en)!==norm(it.en)&&(!pred||pred(x)));
+ const pool=knownPool(Math.max(it.day,1)).filter(x=>x.id!==it.id&&!ruClash(x,it)&&norm(x.en)!==norm(it.en)&&(!pred||pred(x)));
  const same=pool.filter(x=>x.k===it.k||(it.k!=='w'&&x.k!=='w')),near=same.filter(x=>Math.abs(x.day-it.day)<=3);
- let r=uniqBy(sample(near,n).concat(sample(same,n),sample(pool,n)),x=>x.id).slice(0,n);
- if(r.length<n)r=uniqBy(r.concat(sample(ALL.filter(x=>x.id!==it.id&&x.k===it.k&&x.ru!==it.ru&&(!pred||pred(x))),n*2)),x=>x.id).slice(0,n);
+ let r=noClash(uniqBy(sample(near,n+2).concat(sample(same,n+2),sample(pool,n+2)),x=>x.id),n);
+ if(r.length<n)r=noClash(uniqBy(r.concat(sample(ALL.filter(x=>x.id!==it.id&&x.k===it.k&&!ruClash(x,it)&&norm(x.en)!==norm(it.en)&&(!pred||pred(x))),n*3)),x=>x.id),n);
  return r;
 }
 /* список вариантов: строки с линией, ответ сразу по нажатию */
@@ -239,7 +244,7 @@ EX.say=(ex,b)=>{const it=ex.it;
  const box=el('div','say-box');b.appendChild(box);
  let tries=0,acc='';
  const selfCheck=()=>{box.innerHTML='';box.appendChild(sl);
-  const f=setFoot(`<div class="say-acts"><button class="ln" id="sAgain">Ещё раз послушать</button><button class="go go-s lx-next"><span>Сказала вслух</span><i class="gl"></i>${ARROW}</button></div>`);
+  const f=setFoot(`<div class="say-acts"><button class="ln" id="sAgain">Ещё раз послушать</button><button class="go go-s lx-next"><span>Готово, вслух</span><i class="gl"></i>${ARROW}</button></div>`);
   f.querySelector('#sAgain').onclick=()=>sayItem(it,{btn:main});
   f.querySelector('.lx-next').onclick=()=>answer(true,{title:'Отлично сказано!',ru:it.ru})};
  const done=(ok,heard)=>{micCb=null;answer(ok,{title:ok?'Тебя поняли!':'Попробуй ещё на повторении',note:heard?'Я услышала: '+heard:'',ru:it.ru,correct:it.en,noRetry:tries>1})};

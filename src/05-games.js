@@ -50,7 +50,7 @@ GRUN.catch=()=>{
  const src=uniqBy(G.pool.filter(x=>x.em),x=>x.em),rounds=sample(src,Math.min(12,src.length));let i=0;
  const b=$('gBody');b.className='g-body';
  const next=()=>{if(!G||G.over)return;gClear();if(i>=rounds.length){gameEnd(G.score,G.score>=10?'Отличный слух!':'Слух тренируется с каждой игрой.');return}
-  const it=rounds[i++],opts=shuffle([it].concat(sample(src.filter(x=>x.id!==it.id),3)));
+  const it=rounds[i++],opts=shuffle([it].concat(noClash(shuffle(src.filter(x=>x.id!==it.id&&!ruClash(x,it))),3)));
   b.innerHTML=`<div class="cask">Раунд ${i} из ${rounds.length}</div><div class="tbar"><i id="gT"></i></div>`;
   const sb=el('button','say xl',SAY);sb.onclick=()=>sayItem(it,{btn:sb});b.appendChild(sb);
   let locked=false;const fin=ok=>{if(locked)return;locked=true;gClear();if(ok){G.score++;sfx.ok()}else sfx.bad();$('gScore').textContent=G.score+' из '+i;G.timers.push(setTimeout(next,ok?500:1100))};

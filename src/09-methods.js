@@ -67,7 +67,7 @@ EX.guess=(ex,b)=>{const it=ex.it,pic=canPic(it)&&picPoolOk(it);
  const main=listenRow(b,it,true);
  setTimeout(()=>{if(alive(ex))sayItem(it,{btn:main})},300);
  const list=shuffle([it].concat(pic?distract(it,3,x=>x.em&&x.em!==it.em&&shortRu(x.ru)!==shortRu(it.ru)):distract(it,2)));
- const fin=ok=>answer(ok,{free:true,noRetry:true,title:ok?'Угадала!':'Сегодня это слово выучим',correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:true});
+ const fin=ok=>answer(ok,{free:true,noRetry:true,title:ok?'Верно, угадано!':'Сегодня это слово выучим',correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:true});
  if(pic)options(b,list,x=>x.id===it.id,fin,{cls:'grid',html:x=>`<span class="emo">${x.em}</span><span class="lru">${esc(x.ru.split(/[,;(]/)[0].trim())}</span>`});
  else options(b,list,x=>x.id===it.id,fin,{text:x=>x.ru});
 };
@@ -142,7 +142,7 @@ function qChunks(d){
  shuffle(P).slice(0,4).forEach(it=>q.push({t:'build',it}));
  d.gaps.forEach(g=>q.push({t:'gap',g,day:d.n}));
  if(d.n>=2)sample(W.filter(canLetters),2).forEach(it=>q.push({t:'letters',it}));
- q.push({t:'pairs',list:sample(W,Math.min(5,W.length)),day:d.n});
+ q.push({t:'pairs',list:noClash(shuffle(W),5),day:d.n});
  sample(P,2).forEach(it=>q.push({t:'pick_en',it}));
  const f=factEx(d,1);if(f)q.splice(Math.floor(q.length/2),0,f);
  return q;
@@ -161,7 +161,7 @@ EX.echo=(ex,b)=>{const it=ex.it;
  const finish=g=>{S.echo=(S.echo||0)+1;save();answer(true,{grade:g,noRetry:true,title:g>=3?'Звучит похоже!':'Хорошо! Завтра повторим ещё',ru:it.en+' - '+it.ru})};
  if(!canRec()){ /* без микрофона: повторить вслух два раза */
   box.appendChild(sl);box.appendChild(el('p','cask','Скажи фразу вслух два раза: сначала медленно, потом как герой.'));
-  const f=setFoot(`<div class="say-acts"><button class="ln" id="eA">Ещё раз послушать</button><button class="go go-s lx-next"><span>Повторила</span><i class="gl"></i>${ARROW}</button></div>`);
+  const f=setFoot(`<div class="say-acts"><button class="ln" id="eA">Ещё раз послушать</button><button class="go go-s lx-next"><span>Готово</span><i class="gl"></i>${ARROW}</button></div>`);
   f.querySelector('#eA').onclick=()=>sayItem(it,{btn:main});f.querySelector('.lx-next').onclick=()=>finish(3);return}
  const words=it.en.split(/\s+/).length,lim=Math.min(12,2.2+words*.75);
  const mic=el('button','mic',MIC+'<span>Записать себя</span><i class="ol"></i>');
@@ -220,11 +220,11 @@ EX.turn=(ex,b)=>{const lines=ex.lines;
   const bb=el('button','bub',`${me?'':`<span class="cap">${esc(CH[l.who].name)}</span>`}<span class="en">${esc(l.en)}</span><span class="ru">${esc(l.ru)}</span>`);
   bb.onclick=()=>speak(l.v,l.en,{btn:bb});m.appendChild(bb);chat.appendChild(m);m.scrollIntoView({behavior:'smooth',block:'nearest'})};
  const step=()=>{if(!alive(ex))return;const l=lines[k];pick.innerHTML='';
-  if(!l){answer(same===mine,{noRetry:true,free:true,title:same===mine?'Ты сказала всё сама!':'Диалог пройден',note:same<mine?'Реплики, которые получились иначе, ещё встретятся в повторении.':''});return}
+  if(!l){answer(same===mine,{noRetry:true,free:true,title:same===mine?'Весь диалог - без подсказок!':'Диалог пройден',note:same<mine?'Реплики, которые получились иначе, ещё встретятся в повторении.':''});return}
   if(l.who!=='N'){add(l);k++;let moved=false;const nx=()=>{if(moved)return;moved=true;setTimeout(step,300)};speak(l.v,l.en,{done:nx});setTimeout(nx,Math.max(2600,l.en.length*95));return}
   mine++;
   pick.innerHTML=`<div class="cap">Скажи по-английски</div><div class="turn-ru">${esc(l.ru)}</div><div class="turn-hint" hidden></div>`;
-  const f=setFoot(`<div class="say-acts"><button class="ln" id="tH">Подсказка</button><button class="go go-s lx-next" id="tS"><span>Сказала</span><i class="gl"></i>${ARROW}</button></div>`);
+  const f=setFoot(`<div class="say-acts"><button class="ln" id="tH">Подсказка</button><button class="go go-s lx-next" id="tS"><span>Готово</span><i class="gl"></i>${ARROW}</button></div>`);
   f.querySelector('#tH').onclick=()=>{const hn=pick.querySelector('.turn-hint');hn.hidden=false;hn.textContent=l.en.split(' ').slice(0,2).join(' ')+' ...'};
   f.querySelector('#tS').onclick=()=>{pick.innerHTML='';add(l,true);speak('N',l.en);
    const f2=setFoot(`<div class="cap rate-q">У тебя получилось так же?</div><div class="say-acts"><button class="ln" id="tN">Иначе</button><button class="go go-s lx-next" id="tY"><span>Так же</span><i class="gl"></i>${ARROW}</button></div>`);

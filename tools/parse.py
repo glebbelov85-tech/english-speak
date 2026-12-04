@@ -26,9 +26,11 @@ def parse():
                 if k=='w':
                     assert len(a)==4,line
                     day['items'].append({'id':'w:'+a[0].lower(),'k':'w','en':a[0],'ru':a[1],'pr':a[2],'em':a[3],'v':'R'})
-                elif k in 'ps':
+                elif k in 'psPS':
+                    # P и S - как p и s, но не сдвигают очередь голосов: так новые фразы не меняют озвучку старых
                     assert len(a)==3,line
-                    n+=1
+                    if k in 'ps':n+=1
+                    k=k.lower()
                     o={'id':k+':'+a[0].lower(),'k':k,'en':a[0],'ru':a[1],'pr':a[2],'v':ROT[n%len(ROT)]}
                     (day['items'] if k=='p' else day['sents']).append(o)
                 elif k=='g':
