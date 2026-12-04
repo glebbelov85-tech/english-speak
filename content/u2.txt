@@ -70,7 +70,7 @@ d M | OK! And do you want juice or tea? | Хорошо! А ты хочешь с�
 d ? | I want juice, please. | Я хочу сок, пожалуйста. || I don't know. || Yes, I do.
 d M | Here you are! | Вот, держи!
 d ? | Thank you! It's yummy! | Спасибо! Вкусно! || Sorry. || Goodbye!
-x Напиши в тетради два вопроса с Do you like...? и ответь на них сама. | Do you like tea? Yes, I do. Do you like milk? No, I don't.
+x Напиши в тетради два вопроса с Do you like...? и ответь на них. | Do you like tea? Yes, I do. Do you like milk? No, I don't.
 
 ## D10 | My favourite colour | Цвета и "мой любимый"
 w red | красный | рэд | 🔴
@@ -179,7 +179,7 @@ d R | Can you swim, Nastya? | Ты умеешь плавать, Настя?
 d ? | Yes, I can. And you? | Да, умею. А ты? || I'm fine, thanks. || It's yummy!
 d R | No, I can't. But I can fly! | Нет, не умею. Зато я умею летать!
 d ? | Cool! Can you dance? | Круто! А танцевать умеешь? || I don't like it. || My name is Nastya.
-d R | Yes, I can! I like to move it, move it! | Да, умею! Я люблю двигаться, двигаться!
+d R | Yes, I can! I love to dance! | Да, умею! Обожаю танцевать!
 d ? | That's funny! I can't dance. | Смешно! А я не умею танцевать. || Yes, I do. || I have a dog.
 d R | It's OK! I can help you. | Ничего! Я могу тебе помочь.
 x Напиши в тетради: три вещи, которые ты умеешь, и две, которые не умеешь. | I can swim. I can draw. I can sing. I can't cook. I can't dance.

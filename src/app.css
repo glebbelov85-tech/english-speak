@@ -642,6 +642,58 @@ body.full #s-chat{padding-bottom:170px}
  .pill.stars{display:none}
  .games{gap:10px}.game{min-height:156px;padding:14px}
 }
+
+/* =====================================================================
+   Плавность: направление переходов между экранами, появление по мере
+   прокрутки, уход старого задания, бегущая подсветка меню, смена темы
+   ===================================================================== */
+body[data-dir="fwd"] .screen.on{animation:scrFwd .46s var(--ease)}
+body[data-dir="back"] .screen.on{animation:scrBack .46s var(--ease)}
+@keyframes scrFwd{from{opacity:0;transform:translate3d(26px,0,0)}}
+@keyframes scrBack{from{opacity:0;transform:translate3d(-26px,0,0)}}
+/* появление карточек, когда они попадают на экран */
+.rv{opacity:0;transform:translate3d(0,18px,0) scale(.985)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--rv,0) * 55ms)}
+/* старое задание уезжает влево, новое приезжает справа */
+.lx-ghost{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1;animation:exOut .3s var(--ease) forwards}
+@keyframes exOut{to{opacity:0;transform:translate3d(-34px,0,0) scale(.98)}}
+#s-lesson{position:relative}
+/* подсветка активного пункта меню плавно переезжает */
+.nav{isolation:isolate}
+.nav-ind{position:absolute;left:0;top:0;z-index:-1;border-radius:14px;background:color-mix(in srgb,var(--fire) 16%,transparent);pointer-events:none;
+ transition:transform .5s var(--spring),width .4s var(--ease),height .4s var(--ease),opacity .3s;opacity:0}
+.nav.has-ind .nav-ind{opacity:1}
+.nav.has-ind button.on .ni{background:transparent}
+/* смена темы без резкой вспышки */
+html.theming,html.theming *{transition:background-color .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease)!important}
+/* лёгкая жизнь в главной карточке и на ПК при наведении */
+.hc-deco.a{animation:drift 14s ease-in-out infinite}
+.hc-deco.b{animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate3d(-14px,12px,0) scale(1.06)}}
+.pill.bump{animation:bump .55s var(--spring)}
+@keyframes bump{40%{transform:scale(1.16)}}
+@media(hover:hover){
+ button.row,.game,.know,.tword{transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .25s,background .25s}
+ button.row:hover{transform:translateY(-2px)}
+ .game:hover{transform:translateY(-3px) rotate(-.4deg)}
+ button.row:active{transform:translateY(4px)}.game:active{transform:translateY(5px)}
+}
+/* плавная прокрутка и мягкое появление нижней панели ответа */
+html{scroll-behavior:smooth}
+/* ---------- первое знакомство ---------- */
+.welcome{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(var(--st) + 18px) 18px calc(var(--sb) + 18px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;animation:fo .4s var(--ease) reverse}
+.welcome.bye{opacity:0;transition:opacity .35s var(--ease)}
+.wl-card{width:min(440px,100%);padding:22px 22px 24px;border-radius:28px;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 0 var(--line),0 30px 60px -30px rgba(0,0,0,.45);text-align:center;animation:popIn .6s var(--spring) both}
+.wl-card .ava{width:120px;height:120px;margin:-6px auto 0;animation:bob 3s ease-in-out infinite}
+.wl-card h1{font:700 24px/1.2 var(--head);margin:6px 0 4px}
+.wl-card .lead{margin:0 0 14px;color:var(--muted);font-size:15px}
+.wl-list{display:grid;gap:8px;margin:0 0 16px;text-align:left}
+.wl-list div{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card2);font:700 14.5px/1.3 var(--sans);animation:in .5s var(--ease) both;animation-delay:calc(.25s + var(--i) * 90ms)}
+.wl-list .emo-s{font-size:22px;flex:none}
+.wl-card label{display:block;text-align:left;margin:0 0 6px}
+.wl-card input{width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line2);background:var(--bg2);color:var(--ink);font:700 17px var(--sans);margin-bottom:14px}
+.wl-card input:focus{outline:none;border-color:var(--fire)}
+.wl-card .go{width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== живость v2: фон, герой задаёт вопрос, номера вариантов ===== */

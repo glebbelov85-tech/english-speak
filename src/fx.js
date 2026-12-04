@@ -64,3 +64,36 @@ function countUp(node,to,ms){
  const t0=performance.now();ms=ms||900;
  const f=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);node.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
 }
+
+/* ===== плавность: появление по прокрутке, подсветка меню, смена темы ===== */
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV_SEL='.rows:not(.path)>*,.games>*,.stats>*,.badges>*,.week>*,.unit,.toon,.sec';
+let rvIO=null;
+function reveal(root){
+ if(calm()||!('IntersectionObserver' in window)||!root)return;
+ if(!rvIO)rvIO=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.style.setProperty('--rv',Math.min(k++,8));t.classList.add('rv-in');rvIO.unobserve(t);
+  setTimeout(()=>{t.classList.remove('rv','rv-in');t.style.removeProperty('--rv')},1300)})},{rootMargin:'0px 0px -6% 0px'});
+ const vh=innerHeight;let n=0;
+ root.querySelectorAll(RV_SEL).forEach(x=>{if(x.classList.contains('rv')||x.closest('.pop,[hidden]')||n>80)return;n++;
+  x.classList.add('rv');rvIO.observe(x)});
+}
+function navInd(){
+ const nav=document.getElementById('nav');if(!nav)return;let ind=nav.querySelector('.nav-ind');
+ if(!ind){ind=document.createElement('i');ind.className='nav-ind';nav.appendChild(ind)}
+ const on=nav.querySelector('button.on .ni');if(!on||!on.offsetWidth){nav.classList.remove('has-ind');return}
+ const a=nav.getBoundingClientRect(),r=on.getBoundingClientRect(),first=!nav.classList.contains('has-ind');
+ if(first)ind.style.transition='none';
+ ind.style.width=r.width+'px';ind.style.height=r.height+'px';ind.style.transform=`translate3d(${r.left-a.left}px,${r.top-a.top}px,0)`;
+ if(first){void ind.offsetWidth;ind.style.transition=''}
+ nav.classList.add('has-ind');
+}
+addEventListener('resize',()=>{const nav=document.getElementById('nav');if(nav){nav.classList.remove('has-ind');requestAnimationFrame(navInd)}});
+let themeT=0;
+function themeFade(){if(calm())return;const h=document.documentElement;h.classList.add('theming');clearTimeout(themeT);themeT=setTimeout(()=>h.classList.remove('theming'),520)}
+/* старое задание плавно уезжает, пока появляется новое */
+function exGhost(b){
+ if(calm()||!b||!b.firstChild||b.querySelector('.lx-load'))return;
+ const host=b.parentNode,g=b.cloneNode(true);g.removeAttribute('id');g.className=b.className.replace(/\bin\b/,'')+' lx-ghost';
+ g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));g.style.top=b.offsetTop+'px';g.style.left=b.offsetLeft+'px';g.style.width=b.offsetWidth+'px';g.style.right='auto';
+ host.querySelectorAll('.lx-ghost').forEach(x=>x.remove());host.appendChild(g);setTimeout(()=>g.remove(),320);
+}

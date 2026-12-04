@@ -14,9 +14,9 @@ function qWords(d){
   shuffle(g).forEach(it=>q.push(wordEx(it,true)));
   if(gi===0){const f=factEx(d,0);if(f)q.push(f)}
  });
- q.push({t:'pairs',list:sample(W,Math.min(5,W.length)),day:d.n});
+ q.push({t:'pairs',list:noClash(shuffle(W),5),day:d.n});
  sample(W,Math.min(4,W.length)).forEach(it=>q.push({t:'pick_en',it}));
- if(W.length>5)q.push({t:'pairs',list:sample(W,5),day:d.n});
+ if(W.length>5)q.push({t:'pairs',list:noClash(shuffle(W),5),day:d.n});
  return q;
 }
 function qPhrases(d){
@@ -25,7 +25,7 @@ function qPhrases(d){
  shuffle(P).forEach(it=>q.push({t:'build',it}));
  d.gaps.forEach(g=>q.push({t:'gap',g,day:d.n}));
  sample(d.sents,3).forEach(it=>q.push({t:'build',it,hear:true}));
- q.push({t:'pairs',list:sample(P,Math.min(4,P.length)),day:d.n});
+ q.push({t:'pairs',list:noClash(shuffle(P),4),day:d.n});
  return q;
 }
 function qTalk(d){
@@ -71,7 +71,7 @@ const unitDays=d=>COURSE[d.unit].days.filter(x=>!x.test);
 function qRecap(d){
  const ds=unitDays(d),q=[];
  ds.forEach(x=>{sample(x.words,2).forEach(it=>q.push(reviewEx(it)));sample(x.phr,2).forEach(it=>q.push(reviewEx(it)));q.push({t:'gap',g:x.gaps[rnd(x.gaps.length)],day:x.n})});
- const r=shuffle(q);r.splice(8,0,{t:'pairs',list:sample(ds.flatMap(x=>x.words),5),day:d.n});
+ const r=shuffle(q);r.splice(8,0,{t:'pairs',list:noClash(shuffle(ds.flatMap(x=>x.words)),5),day:d.n});
  if(d.facts[0])r.splice(14,0,{t:'fact',text:d.facts[0],day:d.n});
  r.push({t:'dialog',lines:ds[rnd(ds.length)].dialog,day:ds[0].n});
  return r;

@@ -93,7 +93,7 @@ p I'll take it. | Я беру это. | Айл тэйк ит.
 p It's too small. | Оно слишком маленькое. | Итс ту смол.
 s I'm looking for jeans. | Я ищу джинсы. | Айм лукинг фор джинз.
 s I like this dress. | Мне нравится это платье. | Ай лайк зис дрэс.
-s I have new shoes. | У меня новые кроссовки. | Ай хэв нью шуз.
+s I have new shoes. | У меня новая обувь. | Ай хэв нью шуз.
 s It's too big. | Оно слишком большое. | Итс ту биг.
 s Do you have a black T-shirt? | У вас есть чёрная футболка? | Ду ю хэв э блэк ти-шёрт?
 s How much is this hoodie? | Сколько стоит это худи? | Хау мач из зис худи?
@@ -235,11 +235,11 @@ d T | And what's your dream? | А какая у тебя мечта?
 d ? | I want to travel the world. | Я хочу путешествовать по миру. || I want a burger. || Go straight.
 d T | Wonderful! Your English is very good! | Замечательно! У тебя очень хороший английский!
 d ? | Thank you! I'm learning English every day. | Спасибо! Я учу английский каждый день. || Sorry, I'm late. || Anything else?
-x Напиши в тетради большой рассказ о себе из восьми-десяти предложений. Используй всё, что выучила за курс. | Hello! My name is Nastya. I'm fourteen years old. I'm from Russia. I'm in the eighth grade. I have a cat. I like music and cartoons. My favourite cartoon is Frozen. I can draw and swim. I'm learning English. I want to travel the world.
+x Напиши в тетради большой рассказ о себе из восьми-десяти предложений. Используй всё, что уже знаешь из курса. | Hello! My name is Nastya. I'm fourteen years old. I'm from Russia. I'm in the eighth grade. I have a cat. I like music and cartoons. My favourite cartoon is Frozen. I can draw and swim. I'm learning English. I want to travel the world.
 
 ## D28 | Final test | Большой итоговый тест
 test
 f В слове "queue" ("очередь") пять букв, а читается оно как одна - "кью". Четыре буквы просто стоят в очереди и молчат.
 f Слово "alphabet" составлено из названий двух первых греческих букв: альфа и бета.
-f Ты прошла 28 дней и знаешь уже больше трёхсот английских слов и фраз. С таким запасом люди спокойно объясняются в поездках!
+f Позади 28 дней, и ты знаешь уже больше трёхсот английских слов и фраз. С таким запасом люди спокойно объясняются в поездках!
 x Напиши в тетради письмо новому другу из другой страны: расскажи о себе и задай ему три вопроса. | Hi! My name is Nastya. I'm fourteen. I'm from Russia. I like cartoons and music. What's your name? Where are you from? What do you like?

@@ -79,7 +79,7 @@ r M | Of course! We are friends! | Конечно! Мы же друзья!
 q Что было у Пипа? | большая пицца | торт ; мороженое
 q Для кого была пицца Пипа? | для Макса | для Эмбер ; для Тилли
 q Чем всё закончилось? | Эмбер тоже получила пиццу | Эмбер обиделась ; пиццу съел Пип
-m Друг рассказал новость. Удивись, скажи, что не поняла, и попроси повторить | No way! That's cool! Sorry, I don't understand. Can you say that again?
+m Друг рассказал новость. Удивись, скажи, что не понимаешь, и попроси повторить | No way! That's cool! Sorry, I don't understand. Can you say that again?
 
 ## D8
 r R | I love music! | Я обожаю музыку!
@@ -103,7 +103,7 @@ r R | And I want tea with milk. | А я хочу чай с молоком.
 q Кто голодный? | Макс | Эмбер ; Пип
 q Чего хочет Макс? | мороженое и шоколад | яблоки ; молоко
 q Чего хочет Эмбер? | чай с молоком | сок ; воду
-m Скажи, что ты голодна, чего хочешь и что не любишь | I'm hungry. I want ice cream. I love chocolate! I don't like milk.
+m Скажи, что хочешь есть, чего хочешь и что не любишь | I'm hungry. I want ice cream. I love chocolate! I don't like milk.
 
 ## D10
 r R | What's your favourite colour, Tilly? | Какой твой любимый цвет, Тилли?
@@ -171,7 +171,7 @@ r R | What day is it today? | Какой сегодня день?
 r P | Today is Friday! | Сегодня пятница!
 r R | Tomorrow is Saturday. I love weekends! | Завтра суббота. Обожаю выходные!
 r P | I don't like Mondays. | А я не люблю понедельники.
-r R | Me too! | Я тоже!
+r R | Same here! | И я тоже!
 r P | See you tomorrow, Ember! Have a nice day! | До завтра, Эмбер! Хорошего дня!
 q Какой сегодня день? | пятница | понедельник ; воскресенье
 q Что Эмбер обожает? | выходные | понедельники ; школу

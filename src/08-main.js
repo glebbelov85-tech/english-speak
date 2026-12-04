@@ -17,7 +17,7 @@ document.addEventListener('click',e=>{
  if(d.du){dictU=+d.du;renderDict();return}
  if(d.vplay){playVoice(d.vplay,t);return}
  if(d.vpick){pickVoice(d.vpick);return}
- if(d.m){S.theme=d.m;save();applyTheme();return}
+ if(d.m){themeFade();S.theme=d.m;save();applyTheme();return}
  if(d.hint){S.hint=d.hint==='1';save();applyTheme();return}
  if(d.sfx){S.sfx=d.sfx==='1';save();applyTheme();return}
  if(d.openall){S.openAll=d.openall==='1';save();applyTheme();return}
@@ -53,4 +53,17 @@ if(S.liveMain)LIVE.R=S.liveMain;
 capWait.then(()=>{if(S.voice==='live'&&!CAP.tts){/* живой голос недоступен - играет вшитый */}if((location.hash||'')==='#voices')renderVoices()});
 loadDay(curDay());
 applyTheme();show();
+/* первое знакомство: коротко о том, как устроен курс, и имя */
+function welcome(){
+ if(S.intro||Object.values(S.prog).some(p=>p&&p.done&&p.done.length)||S.xp){if(!S.intro){S.intro=1;save()}return}
+ const w=el('div','welcome');w.setAttribute('role','dialog');w.setAttribute('aria-label','Знакомство');
+ w.innerHTML=`<div class="wl-card">${avatar('R','happy')}<h1>Привет! Я Эмбер</h1><p class="lead">За 28 дней научу тебя говорить по-английски простыми фразами.</p>
+  <div class="wl-list"><div style="--i:0"><span class="emo-s">⏱️</span>Один урок в день, 15-25 минут</div><div style="--i:1"><span class="emo-s">🎧</span>Сначала слушаем, потом повторяем вслух</div><div style="--i:2"><span class="emo-s">🔊</span>Включи звук - все фразы озвучены</div></div>
+  <label class="cap" for="wlName">Как тебя зовут?</label><input type="text" id="wlName" maxlength="20" autocomplete="off" placeholder="Имя (можно пропустить)">
+  <button class="go" id="wlGo"><span>Поехали!</span><i class="gl"></i>${ARROW}</button></div>`;
+ document.body.appendChild(w);const inp=w.querySelector('#wlName');inp.value=S.name||'';
+ const done=()=>{S.name=inp.value.trim();S.intro=1;save();$('nameIn').value=S.name;sfx.tap();w.classList.add('bye');setTimeout(()=>w.remove(),380);if((location.hash||'#today')==='#today')renderToday()};
+ w.querySelector('#wlGo').onclick=done;inp.onkeydown=e=>{if(e.key==='Enter')done()};
+}
+welcome();
 window.__es={get L(){return L},get G(){return G},get S(){return S},ITEMS,DAYS,startStep,startGame,goto,save,advance,answer:(ok,o)=>answer(ok,o)};
