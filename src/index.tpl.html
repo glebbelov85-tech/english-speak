@@ -74,13 +74,12 @@
   <h1 style="margin-top:12px">Практика</h1>
   <div class="sec"><h2>Игры</h2></div>
   <div class="games" id="gameList"></div>
-  <div class="sec"><h2>Разговор с героями</h2></div>
-  <p class="lead no-ai" style="margin-top:0">Живой разговор с героями работает в версии приложения внутри Claude. Здесь можно потренировать те же темы в диалогах уроков.</p>
-  <p class="lead ai-only" style="margin-top:0">Герой отвечает тебе сам, как в настоящей переписке. Пиши, говори в микрофон или выбирай подсказку.</p>
-  <div class="rows ai-only" id="sceneList"></div>
+  <div class="sec"><h2>Сценки с героями</h2></div>
+   <p class="lead" style="margin-top:0">Настоящие разговоры: герой спрашивает, ты отвечаешь - выбираешь вариант, говоришь в микрофон или пишешь. Три уровня: с переводом, без перевода и сама.</p>
+   <div class="rows" id="sceneList"></div>
   <div class="sec"><h2>Ещё</h2></div>
   <div class="rows plist">
-   <button class="row" data-go="note"><span class="ico emo-s" style="--c:var(--teal)">📓</span><span class="t"><span class="ttl">Проверка тетради</span><span class="sub ai-only">Сфотографируй или напечатай - разберём ошибки</span><span class="sub no-ai">Письменное задание дня и пример ответа</span></span><span class="chev"></span></button>
+   <button class="row" data-go="note"><span class="ico emo-s" style="--c:var(--teal)">📓</span><span class="t"><span class="ttl">Проверка тетради</span><span class="sub">Напиши в тетради или напечатай - проверим по примеру</span></span><span class="chev"></span></button>
    <button class="row" data-go="dict"><span class="ico emo-s" style="--c:var(--violet)">📖</span><span class="t"><span class="ttl">Словарь</span><span class="sub">Все слова и фразы курса с озвучкой</span></span><span class="chev"></span></button>
    <button class="row" data-go="sound"><span class="ico emo-s" style="--c:var(--sky)">🔊</span><span class="t"><span class="ttl">Проверка звука</span><span class="sub">Если не слышно фраз - зайди сюда</span></span><span class="chev"></span></button>
    <button class="row" data-go="voices"><span class="ico emo-s" style="--c:var(--pink)">🎙️</span><span class="t"><span class="ttl">Голоса</span><span class="sub">Послушай и выбери, кто будет с тобой говорить</span></span><span class="chev"></span></button>
@@ -167,6 +166,7 @@
 <script type="application/json" id="course">/*COURSE*/</script>
 <script type="application/json" id="toons">/*TOONS*/</script>
 <script type="application/json" id="vsamples">/*VSAMPLES*/</script>
+<script type="application/json" id="scenes">/*SCENES*/</script>
 /*AUDINLINE*/
 <script>
 {

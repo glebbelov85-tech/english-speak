@@ -301,6 +301,21 @@ startStep=function(n,step){
  if(step==='chunks')return startLesson(Object.assign(base,{title:STEPS.chunks.t,queue:qChunks(d),audioFirst:true,relearn:true}));
  if(step==='echo')return startLesson(Object.assign(base,{title:STEPS.echo.t,queue:qEcho(d)}));
  if(step==='talk')return startLesson(Object.assign(base,{title:STEPS.talk.t,queue:qTalk(d)}));
+ if(step==='scene'){const sc=sceneFor(n);if(sc)openChat(sc.id,{day:n});return}
+ if(step==='daily')return startDaily();
  if(step==='recap')return startLesson(Object.assign(base,{title:STEPS.recap.t,queue:qRecap(d),relearn:true,days:unitDays(d).map(x=>x.n)}));
  return startStepV2(n,step);
 };
+
+/* ---------- после курса: тренировка дня (интервальное повторение не прерывается) ---------- */
+function startDaily(){
+ const learnedAll=learned(),due=dueItems().slice(0,14);
+ const weak=learnedAll.filter(x=>!due.includes(x)&&S.items[x.id].lapses).sort((a,b)=>S.items[b.id].lapses-S.items[a.id].lapses);
+ let list=uniqBy(due.concat(weak.slice(0,6),sample(learnedAll.length?learnedAll:ALL,14)),x=>x.id).slice(0,14);
+ const q=interleave(list.map(reviewEx));
+ const P=sample(ALL.filter(x=>x.k!=='w'),3);P.forEach(it=>q.push({t:canRec()?'echo':'say',it}));
+ const ds=DAYS.filter(x=>x&&!x.test),dd=ds[rnd(ds.length)];
+ q.push({t:'dialog',lines:dd.dialog,day:dd.n});
+ const days=uniqBy(q.map(e=>e.it?e.it.day:e.day||0).filter(Boolean),x=>x);
+ startLesson({title:STEPS.daily.t,queue:q,relearn:true,days,back:'today',onDone:(r,xp)=>{const k=cal();if(S.dailyDate!==today()){k.steps++;k.min+=STEPS.daily.m;k.xp+=xp;S.xp+=xp}S.dailyDate=today();save()}});
+}

@@ -35,13 +35,9 @@ html = re.sub(r'<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet"
 html = re.sub(r"<script>if\('serviceWorker' in navigator[^<]*</script>", '', html)
 assert "name:'Настя'" in html
 html = html.replace("name:'Настя'", "name:''")
-# ИИ-разговоры есть только внутри Claude: в APK и .exe убираем упоминания о них
+# живые голоса Claude вне Claude не работают
 FIX = {
-    '<div class="sec"><h2>Разговор с героями</h2></div>': '<div class="sec ai-only"><h2>Разговор с героями</h2></div>',
-    '<p class="lead no-ai" style="margin-top:0">Живой разговор с героями работает в версии приложения внутри Claude. Здесь можно потренировать те же темы в диалогах уроков.</p>': '',
     'Живые голоса доступны, когда приложение открыто в Chrome на сайте Claude. Сейчас они недоступны.': 'В приложении звучат встроенные голоса - они работают без интернета.',
-    "toast('Разговор с ИИ доступен в Claude')": "toast('Этот разговор недоступен в приложении')",
-    'Разговор с ИИ работает, когда приложение открыто в Claude и есть интернет.': 'Этот разговор недоступен в приложении.',
 }
 for a, b in FIX.items():
     assert a in html, a

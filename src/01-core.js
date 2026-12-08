@@ -19,7 +19,7 @@ const today=()=>dkey(new Date());
 const addDays=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return dkey(d)};
 const diffDays=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)}
-const fresh=()=>({v:2,name:'Настя',theme:'auto',hint:true,voice:'built',openAll:false,sfx:true,days:{},prog:{},items:{},xp:0,games:{},toons:{},notes:[],echo:0,tells:[],stories:{},created:today()});
+const fresh=()=>({v:2,name:'Настя',theme:'auto',hint:true,voice:'built',openAll:false,sfx:true,days:{},prog:{},items:{},xp:0,games:{},toons:{},notes:[],echo:0,tells:[],stories:{},scenes:{},created:today()});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));
  else{const old=JSON.parse(localStorage.getItem('englishSpeak.v1')||'null');if(old){if(old.name)S.name=old.name;if(old.theme)S.theme=old.theme}}}catch(e){}
@@ -36,7 +36,9 @@ const STEPS={
  chunks:{t:'Новые фразы',s:'Слова внутри готовых фраз',m:7,how:'Фразы-блоки'},
  echo:{t:'Эхо',s:'Слушай, повтори, сравни свой голос',m:4,how:'Shadowing'},
  talk:{t:'Мой рассказ',s:'Диалог и рассказ три раза подряд',m:6,how:'Говорение по заданию'},
+ scene:{t:'Сценка',s:'Разговор с героем',m:4,bonus:true,how:'Ролевая игра'},
  game:{t:'Игра',s:'Отдых с пользой',m:4,bonus:true},
+ daily:{t:'Тренировка дня',s:'Повторение всего курса',m:10,how:'Интервальное повторение'},
  recap:{t:'Повторение раздела',s:'Все слова и фразы раздела вперемешку',m:7,how:'Интервальное повторение'},
  test:{t:'Тест',s:'20 вопросов без подсказок',m:8},
  toon:{t:'Мультик',s:'Отрывок на английском',m:5,how:'Понятный ввод на слух'},
@@ -45,7 +47,8 @@ const STEPS={
  words:{t:'Новые слова',m:5},phrases:{t:'Фразы',m:5},write:{t:'Пишем',m:5},review:{t:'Повторение',m:5}
 };
 const OLD_STEPS=['words','phrases','talk','game','write','review'];
-const daySteps=d=>d.test?['recap','test','toon','essay','game']:['warm','listen','chunks','echo','talk','game'];
+const daySteps=d=>d.test?['recap','test','toon','essay','game']:['warm','listen','chunks','echo','talk'].concat(sceneDays.has(d.n)?['scene']:[],['game']);
+const sceneDays=new Set(JSON.parse(document.getElementById('scenes').textContent).map(s=>s.day));
 const needSteps=d=>daySteps(d).filter(s=>!STEPS[s].bonus);
 const dayMin=d=>needSteps(d).reduce((a,s)=>a+STEPS[s].m,0);
 const dayDone=n=>{const d=DAYS[n],p=S.prog[n];if(!p)return false;if(d.test)return p.done.includes('test');

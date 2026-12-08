@@ -22,13 +22,15 @@ function stepSub(d,s){
  if(s==='words')return d.words.length+' '+plural(d.words.length,'новое слово','новых слова','новых слов');
  if(s==='phrases')return d.phr.length+' '+plural(d.phr.length,'фраза','фразы','фраз')+' и сборка из слов';
  if(s==='review'){const n=dueItems().filter(x=>x.day<=d.n).length;return n?n+' '+plural(n,'слово ждёт','слова ждут','слов ждут')+' повторения':STEPS[s].s}
+ if(s==='daily'){const n=dueItems().length;return (n?n+' '+plural(n,'фраза ждёт','фразы ждут','фраз ждут')+' повторения':'Повторяем самое трудное')+', эхо и диалог'}
+ if(s==='scene'){const sc=sceneFor(d.n),st=S.scenes&&S.scenes[sc.id];return sc.t+': '+sc.s+(st?' · уровень '+st.lvl+' из 3':'')}
  if(s==='game'){return GAMES[GAME_ORDER[(d.n-1)%GAME_ORDER.length]].t+' - '+STEPS[s].s.toLowerCase()}
  if(s==='test'){const t=S.prog[d.n]&&S.prog[d.n].test;return (d.n===LAST?'30 вопросов':'20 вопросов')+' без подсказок'+(t?' · лучший результат '+Math.round(100*t.score/t.total)+'%':'')}
  return STEPS[s].s;
 }
 function renderToday(){
  if(!dayOpen(VD))VD=curDay();
- const d=DAYS[VD],u=COURSE[d.unit],steps=daySteps(d),need=needSteps(d),p=prog(VD),done=need.filter(s=>p.done.includes(s)).length,complete=dayDone(VD);
+ const d=DAYS[VD],u=COURSE[d.unit],post=dayDone(LAST)&&VD===LAST,dailyDone=S.dailyDate===today(),steps=(post?['daily']:[]).concat(daySteps(d)),need=needSteps(d),p=prog(VD),done=need.filter(s=>p.done.includes(s)).length,complete=dayDone(VD);
  $('tdCap').textContent='День '+VD+' из '+LAST+' · '+u.title;
  $('tdTitle').textContent=d.en;$('tdSub').textContent=d.ru;
  const h=HELLO[(new Date().getDate()+VD)%HELLO.length];
@@ -37,14 +39,14 @@ function renderToday(){
  $('orbit').innerHTML=drawOrbit(0,need.length);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('orbit').innerHTML=drawOrbit(shown,need.length)}));
  $('minTxt').innerHTML=`${shown}<small>/${need.length}</small>`;
- $('heroTxt').innerHTML=complete?`<b>День пройден!</b>Можно повторить любой шаг или открыть следующий день.`:done?`<b>Так держать!</b>Осталось ${need.length-done} ${plural(need.length-done,'шаг','шага','шагов')}, около ${need.filter(s=>!p.done.includes(s)).reduce((a,s)=>a+STEPS[s].m,0)} мин.`:`<b>Пять шагов</b>около ${dayMin(d)} минут, и игра в награду.`;
- const next=complete?null:need.find(s=>!p.done.includes(s));
- $('nextTxt').textContent=next?(done?'Продолжить: ':'Начать: ')+STEPS[next].t:(VD<LAST?'Открыть день '+(VD+1):'Курс пройден!');
+ $('heroTxt').innerHTML=post?(dailyDone?`<b>На сегодня всё!</b>Тренировка сделана. Можно сыграть сценку или игру.`:`<b>Курс пройден!</b>Теперь каждый день - тренировка на 10 минут, чтобы ничего не забылось.`):complete?`<b>День пройден!</b>Можно повторить любой шаг или открыть следующий день.`:done?`<b>Так держать!</b>Осталось ${need.length-done} ${plural(need.length-done,'шаг','шага','шагов')}, около ${need.filter(s=>!p.done.includes(s)).reduce((a,s)=>a+STEPS[s].m,0)} мин.`:`<b>Пять шагов</b>около ${dayMin(d)} минут, и игра в награду.`;
+ const next=post?(dailyDone?null:'daily'):complete?null:need.find(s=>!p.done.includes(s));
+ $('nextTxt').textContent=next?(done&&next!=='daily'?'Продолжить: ':'Начать: ')+STEPS[next].t:(VD<LAST?'Открыть день '+(VD+1):post?'Тренировка на сегодня сделана':'Курс пройден!');
  $('nextBtn').classList.toggle('pulse',!!next);
  let ni=0;
  $('nextBtn').dataset.step=next||'';
  $('planMin').textContent='⏱ '+dayMin(d)+' мин';
- $('tdSteps').innerHTML=steps.map((s,i)=>{const st=STEPS[s],bonus=!!st.bonus,dn=p.done.includes(s);ni+=bonus?0:1;return `<button class="row step${dn?' done':''}${s===next?' cur':''}${bonus?' bonus':''}" data-step="${s}" style="${cvar(STEP_C[s]||'violet')};--i:${i}">
+ $('tdSteps').innerHTML=steps.map((s,i)=>{const st=STEPS[s],bonus=!!st.bonus,dn=s==='daily'?dailyDone:p.done.includes(s);ni+=bonus?0:1;return `<button class="row step${dn?' done':''}${s===next?' cur':''}${bonus?' bonus':''}" data-step="${s}" style="${cvar(STEP_C[s]||'violet')};--i:${i}">
   <span class="num">${dn?ico('check'):ico(s)}</span><span class="t"><span class="ttl">${esc(st.t)}</span><span class="sub"><i>${bonus?'по желанию':st.m+' мин'}</i> · ${esc(stepSub(d,s))}</span>${st.how?`<span class="meth">${esc(st.how)}</span>`:''}</span><span class="chk">${CHK}</span></button>`}).join('');
  const back=$('tdBack');back.hidden=VD===curDay();back.textContent='Вернуться к дню '+curDay();
 }
@@ -69,7 +71,7 @@ const GAME_LOOK={pairs:['🃏','violet'],catch:['👂','sky'],spell:['🔤','tea
 function renderPractice(){
  $('gameList').innerHTML=GAME_ORDER.map((id,i)=>{const g=GAMES[id],b=S.games[id],lk=GAME_LOOK[id]||['🎮','violet'];return `<button class="game" data-game="${id}" style="${cvar(lk[1])};--i:${i}"><span class="emo-s">${lk[0]}</span><span class="ttl">${esc(g.t)}</span><span class="sub">${esc(g.s)}</span>${b?`<span class="rec">🏅 ${b.best} ${g.unit}</span>`:''}</button>`}).join('');
  const cd=curDay();
- $('sceneList').innerHTML=SCENES.map(s=>`<button class="row" data-scene="${s.id}"><span class="lx-av sm">${avatar(s.v,'talk')}</span><span class="t"><span class="ttl">${esc(s.t)}</span><span class="sub">${esc(s.s)}${cd<s.day?' · лучше после дня '+s.day:''}</span></span><span class="chev"></span></button>`).join('');
+ $('sceneList').innerHTML=SCENES.map(s=>{const st=S.scenes&&S.scenes[s.id];return `<button class="row" data-scene="${s.id}"><span class="lx-av sm">${avatar(s.v,'talk')}</span><span class="t"><span class="ttl">${esc(s.t)}${st?` <span class="lvl">${'★'.repeat(st.lvl)}${'☆'.repeat(3-st.lvl)}</span>`:''}</span><span class="sub">${esc(s.s)}${cd<s.day&&!S.openAll?' · лучше после дня '+s.day:''}</span></span><span class="chev"></span></button>`}).join('');
 }
 const TOONS=JSON.parse(document.getElementById('toons').textContent);
 function renderToons(){

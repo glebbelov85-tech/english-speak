@@ -47,7 +47,41 @@ def parse():
             except Exception as e:
                 sys.exit(f'{fn}:{ln}: {e!r}: {line}')
     stories(units)
+    global SCENES
+    SCENES=scenes()
     return units
+SCENES=[]
+def scenes():
+    """content/scenes.txt: сценки-диалоги с готовыми ответами (вместо разговора с ИИ)"""
+    fn=ROOT+'/content/scenes.txt'
+    out=[];sc=None;turn=None
+    if not os.path.exists(fn):return out
+    for ln,line in enumerate(open(fn,encoding='utf-8'),1):
+        line=line.rstrip('\n')
+        if not line.strip() or line.startswith('# '):continue
+        try:
+            if line.startswith('## '):
+                a=[x.strip() for x in line[3:].split('|')];assert len(a)==5 and a[1] in 'RPMT',line
+                sc={'id':a[0],'v':a[1],'t':a[2],'s':a[3],'day':int(a[4]),'turns':[]};out.append(sc);continue
+            k,rest=line[0],line[2:]
+            if k=='n':
+                a=[x.strip() for x in rest.split('|')];assert len(a)==2,line
+                turn={'en':a[0],'ru':a[1],'opts':[]};sc['turns'].append(turn)
+            elif k=='+':
+                main,_,re_=rest.partition('>>');a=[x.strip() for x in main.split('|')];assert len(a)==2,line
+                o={'ok':1,'en':a[0],'ru':a[1]}
+                if re_:
+                    r=[x.strip() for x in re_.split('|')];assert len(r)==2,line;o['re']={'en':r[0],'ru':r[1]}
+                turn['opts'].append(o)
+            elif k=='-':
+                a=[x.strip() for x in rest.split('|')];assert len(a)==3,line
+                turn['opts'].append({'ok':0,'en':a[0],'ru':a[1],'why':a[2]})
+            else:raise ValueError('kind')
+        except Exception as e:
+            sys.exit(f'{fn}:{ln}: {e!r}: {line}')
+    for sc in out:
+        for t in sc['turns']:assert len(t['opts'])==3 and any(o['ok'] for o in t['opts']),(sc['id'],t['en'])
+    return out
 SPLIT=re.compile(r'(?<=[.!?])\s+')
 def stories(units):
     """content/stories.txt: история дня (r), вопросы (q), задание "Мой рассказ" (m)"""
@@ -94,12 +128,18 @@ def audio_list(units):
                 for e in d['tip']['ex']:
                     if re.match(r"^[A-Za-z]",e[0]):
                         v=byText.get(e[0]) or 'T';add(v,e[0]);e.append(v)
+    for sc in SCENES:
+        for t in sc['turns']:
+            add(sc['v'],t['en'])
+            for o in t['opts']:
+                if o['ok']:add('N',o['en'])
+                if o.get('re'):add(sc['v'],o['re']['en'])
     return out
 if __name__=='__main__':
     U=parse();A=audio_list(U)
     ids=[it['id'] for u in U for d in u['days'] for it in d['items']+d['sents']]
     dup={i for i in ids if ids.count(i)>1}
-    print('units',len(U),'days',sum(len(u['days']) for u in U),'items',len(ids),'audio',len(A),'dup',dup)
+    print('scenes',len(SCENES),'units',len(U),'days',sum(len(u['days']) for u in U),'items',len(ids),'audio',len(A),'dup',dup)
     for u in U:
         for d in u['days']:
             if not d['test']:

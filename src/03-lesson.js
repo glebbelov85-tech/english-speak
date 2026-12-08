@@ -58,7 +58,7 @@ function answer(ok,o){
  if(!ok&&o.correct)h+=`<div class="fb-c"><span class="cap">Правильно</span><div class="en">${esc(o.correct)}</div></div>`;
  if(o.note)h+=`<div class="fb-n">${esc(o.note)}</div>`;
  if(o.ru)h+=`<div class="fb-r">${esc(o.ru)}</div>`;
- h+=`</div><div class="fb-b">${!ok&&o.why?'<button class="ln ai-only" id="whyB">Почему?</button>':'<span></span>'}<button class="go go-s lx-next ${ok?'ok-go':'bad-go'}"><span>Дальше</span><i class="gl"></i>${ARROW}</button></div><div class="fb-why" id="whyBox" hidden></div>`;
+ h+=`</div><div class="fb-b">${!ok&&o.why?'<button class="ln" id="whyB">Почему?</button>':'<span></span>'}<button class="go go-s lx-next ${ok?'ok-go':'bad-go'}"><span>Дальше</span><i class="gl"></i>${ARROW}</button></div><div class="fb-why" id="whyBox" hidden></div>`;
  f.innerHTML=h;f.querySelector('.lx-next').onclick=advance;
  const wb=f.querySelector('#whyB');if(wb)wb.onclick=()=>askWhy(o.why,$('whyBox'),wb);
  if(o.say&&ex.it)setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(ex.it)},ok?250:500);
@@ -156,7 +156,7 @@ EX.pick_pic=(ex,b)=>{const it=ex.it,hear=ex.hear;
  const ds=distract(it,3,x=>x.em&&x.em!==it.em&&shortRu(x.ru)!==shortRu(it.ru)),list=shuffle([it].concat(ds));
  head(b,hear?'Что ты слышишь?':'Выбери картинку',hear?'':`"${esc(it.ru)}"`);
  let main;if(hear){main=listenRow(b,it,true);setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},300)}
- options(b,list,x=>x.id===it.id,(ok,x,bt)=>{if(!hear&&ok)sayItem(it);answer(ok,{correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:hear||!ok})},
+ options(b,list,x=>x.id===it.id,(ok,x,bt)=>{if(!hear&&ok)sayItem(it);answer(ok,{correct:it.en+' - '+it.ru,ru:ok?it.en+' - '+it.ru:'',say:hear||!ok,why:{k:'mean',it,x}})},
   {cls:'grid',html:x=>`<span class="emo">${x.em}</span>${hear?`<span class="lru">${esc(x.ru.split(/[,;(]/)[0].trim())}</span>`:`<span class="lbl">${esc(x.en)}</span>`}`});
 };
 EX.pick_ru=(ex,b)=>{const it=ex.it,hear=ex.hear;
@@ -166,12 +166,12 @@ EX.pick_ru=(ex,b)=>{const it=ex.it,hear=ex.hear;
  if(hear){main=listenRow(b,it,true)}
  else{const r=el('div','lx-say');r.appendChild(el('div','lx-av',avatar(it.v,'talk')));const bb=el('div','bub');bb.appendChild(el('div','en',esc(it.en)));if(S.hint&&!L.test)bb.appendChild(el('div','pr',esc(it.pr)));r.appendChild(bb);main=sayBtn(it);r.appendChild(main);b.appendChild(r)}
  setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},300);
- options(b,list,x=>x.id===it.id,ok=>answer(ok,{correct:it.ru,ru:hear?it.en+' - '+it.ru:'',note:hear&&!ok?'':'' ,why:{q:(hear?'(на слух) ':'')+it.en,a:it.ru}}),{text:x=>x.ru});
+ options(b,list,x=>x.id===it.id,(ok,x)=>answer(ok,{correct:it.ru,ru:hear?it.en+' - '+it.ru:'',why:{k:'mean',it,x}}),{text:x=>x.ru});
 };
 EX.pick_en=(ex,b)=>{const it=ex.it;
  const list=shuffle([it].concat(distract(it,2)));
  head(b,'Как это по-английски?',`"${esc(it.ru)}"`);
- options(b,list,x=>x.id===it.id,ok=>answer(ok,{correct:it.en,ru:S.hint?it.pr:'',say:true,why:{q:it.ru,a:it.en}}),{cls:'en-opts',text:x=>x.en});
+ options(b,list,x=>x.id===it.id,(ok,x)=>answer(ok,{correct:it.en,ru:S.hint?it.pr:'',say:true,why:{k:'mean',it,x}}),{cls:'en-opts',text:x=>x.en});
 };
 function buildParts(it){
  const right=toks(it.en),have=new Set(right.map(x=>x.toLowerCase()));
@@ -183,14 +183,14 @@ EX.build=(ex,b)=>{const it=ex.it,hear=ex.hear;
  let main;if(hear){main=listenRow(b,it,true);setTimeout(()=>{if(L&&L.queue[L.i]===ex)sayItem(it,{btn:main})},300)}
  let cur=[];const T=tiles(b,buildParts(it),v=>{cur=v;btn.disabled=!v.length});
  const btn=checkBtn(()=>{const ok=norm(cur.join(' '))===norm(it.en);T.lock();T.mark(ok);
-  answer(ok,{correct:it.en,ru:it.ru,say:true,why:{q:it.ru,a:it.en,user:cur.join(' ')}})});
+  answer(ok,{correct:it.en,ru:it.ru,say:true,why:{k:'build',it,user:cur.slice()}})});
 };
 EX.gap=(ex,b)=>{const g=ex.g,it={v:g.v,en:g.full,id:null};
  head(b,'Вставь слово',`"${esc(g.ru)}"`);
  const s=el('div','gap-s en big');const [l,r]=g.q.split('___');
  s.innerHTML=`${esc(l)}<span class="gap-b" id="gapB">&nbsp;</span>${esc(r||'')}`;b.appendChild(s);
  options(b,shuffle([g.a].concat(g.x)),x=>x===g.a,(ok,x)=>{$('gapB').textContent=g.a;$('gapB').classList.add('fill');
-  speak(g.v,g.full);answer(ok,{correct:g.full,ru:g.ru,why:{q:g.q+' ('+g.ru+')',a:g.a,user:x}})},{cls:'row-opts',text:x=>x});
+  speak(g.v,g.full);answer(ok,{correct:g.full,ru:g.ru,why:{k:'gap',g,user:x,day:ex.day}})},{cls:'row-opts',text:x=>x});
 };
 EX.pairs=(ex,b)=>{const list=ex.list;
  head(b,'Найди пары');
@@ -223,7 +223,7 @@ EX.type=(ex,b)=>{const it=ex.it,hear=ex.hear;
  const btn=checkBtn(()=>{const u=norm(inp.value),t=norm(it.en);inp.disabled=true;
   const d=lev(u,t),ok=u===t,near=!ok&&(d<=1&&t.length>=5||d<=2&&t.length>=14);
   inp.classList.add(ok||near?'right':'wrong');
-  answer(ok||near,{title:near?'Почти! Проверь буквы':'',correct:it.en,note:near?'Правильно пишется: '+it.en:'',ru:it.ru,say:true,why:{q:it.ru,a:it.en,user:inp.value}})});
+  answer(ok||near,{title:near?'Почти! Проверь буквы':'',correct:it.en,note:near?'Правильно пишется: '+it.en:'',ru:it.ru,say:true,why:{k:'type',it,user:inp.value}})});
  inp.oninput=()=>{btn.disabled=!inp.value.trim()};
  inp.onkeydown=e=>{if(e.key==='Enter'&&!btn.disabled&&!inp.disabled)btn.onclick()};
  if(!hear&&!('ontouchstart' in window))setTimeout(()=>inp.focus(),300);

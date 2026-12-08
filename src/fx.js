@@ -21,7 +21,8 @@ const ICO={
  cross:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
 };
 const ico=(k,cls)=>`<svg viewBox="0 0 24 24"${cls?` class="${cls}"`:''}>${ICO[k]||ICO.star}</svg>`;
-const STEP_C={warm:'violet',listen:'sky',chunks:'fire',echo:'pink',talk:'teal',game:'gold',recap:'violet',test:'gold',toon:'sky',essay:'teal',words:'fire',phrases:'pink',write:'teal',review:'violet'};
+ICO.scene=ICO.talk;ICO.daily=ICO.warm||ICO.star;
+const STEP_C={scene:'pink',daily:'violet',warm:'violet',listen:'sky',chunks:'fire',echo:'pink',talk:'teal',game:'gold',recap:'violet',test:'gold',toon:'sky',essay:'teal',words:'fire',phrases:'pink',write:'teal',review:'violet'};
 const cvar=k=>`--c:var(--${k});--cd:var(--${k}-d)`;
 const UNIT_C=['fire','violet','sky','teal'];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

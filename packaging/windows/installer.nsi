@@ -2,7 +2,7 @@
 Unicode true
 !include "MUI2.nsh"
 !define APPNAME "English Speak"
-!define VERSION "1.0.2"
+!define VERSION "1.0.3"
 !define PUBLISHER "Naumov.soft"
 !define EXE "English Speak.exe"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\ru.naumov.englishspeak"
