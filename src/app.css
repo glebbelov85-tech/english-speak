@@ -724,3 +724,21 @@ body.full::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:non
  .fb-ava .ava{width:72px;height:72px}
 }
 @media (max-height:760px){.q-av .ava{width:58px;height:58px}.q-bub{padding:10px 14px}.fb-ava .ava{width:46px;height:46px}}
+/* офлайн: объяснения, самопроверка, сценки */
+.fb-why{white-space:normal}
+.why .cap{display:flex;align-items:center;gap:6px;color:var(--violet);margin-bottom:4px}.why .cap .ava{width:28px;height:28px}
+.why p{margin:6px 0 0}.why .why-r{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--violet) 10%,transparent)}
+.why s{color:var(--bad)}.why .en{font-weight:800}.dx{color:var(--bad);text-decoration:underline;text-underline-offset:3px}
+.n-check{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.n-check label{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.n-check input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.n-check label:has(input:checked){border-color:var(--ok)}
+.n-res .rows .ru{color:var(--ink)}.n-res .rows b{color:var(--ok)}
+.tap-ru{font-style:normal;color:var(--faint)}
+.heardnote{align-self:flex-end;background:color-mix(in srgb,var(--sky) 12%,transparent)}.heardnote .cap{color:var(--sky)}
+.fixnote s{color:var(--bad)}
+.scene-end{text-align:center;padding:18px 4px 8px;animation:msgIn .45s var(--spring)}
+.scene-end h2{margin:6px 0 0}.scene-end p{margin:8px 0 0}.scene-end .say-acts{margin-top:16px}
+.lvl{color:var(--gold-d);letter-spacing:1px;font-size:.9em}
+#chHints .opt.wrong{opacity:.45}
+.why{color:var(--ink)}

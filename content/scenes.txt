@@ -1,0 +1,361 @@
+# Сценки-диалоги с героями (работают без интернета и без ИИ).
+# ## id | ГОЛОС | Название | Описание | после какого дня
+# n English | русский                                   - реплика героя
+# + English | русский                                   - подходящий ответ Насти
+# + English | русский >> English | русский             - подходящий ответ, на который герой отвечает по-особому
+# - English | русский | почему не подходит             - ошибка: Тилли объясняет, Настя выбирает снова
+# На каждую реплику героя - 3 варианта, хотя бы один подходящий.
+
+## meet | R | Знакомство | Эмбер хочет с тобой познакомиться | 2
+n Hi! I'm Ember. What's your name? | Привет! Я Эмбер. Как тебя зовут?
++ My name is Nastya. | Меня зовут Настя.
++ Hi! I'm Nastya. | Привет! Я Настя.
+- I'm fine, thanks. | Хорошо, спасибо. | Эмбер спросила имя, а это ответ на вопрос "Как дела?". Имя - это "My name is..." или "I'm...".
+n Nice to meet you, Nastya! | Приятно познакомиться, Настя!
++ Nice to meet you too! | Мне тоже приятно познакомиться!
++ Nice to meet you, Ember! | Приятно познакомиться, Эмбер!
+- Goodbye, Ember! | До свидания, Эмбер! | Разговор только начался - рано прощаться. Ответь тем же: "Nice to meet you!"
+n How are you? | Как дела?
++ I'm fine, thanks. And you? | Хорошо, спасибо. А ты?
++ I'm great! And you? | Отлично! А ты? >> I'm great too! | У меня тоже всё отлично!
+- I'm Nastya. | Я Настя. | Имя ты уже сказала. "How are you?" - это "Как дела?". Ответ: "I'm fine" или "I'm great".
+n I'm fine too. How old are you? | Тоже хорошо. Сколько тебе лет?
++ I'm fourteen. | Мне четырнадцать.
++ I'm fourteen years old. | Мне четырнадцать лет.
+- I have fourteen. | (Я имею четырнадцать.) | По-английски возраст не "имеют", а "есть": "I'm fourteen" - дословно "я есть четырнадцать".
+n Cool! Where are you from? | Здорово! Откуда ты?
++ I'm from Russia. | Я из России.
++ I live in Russia. | Я живу в России.
+- I'm fourteen. | Мне четырнадцать. | Эмбер спрашивает "откуда ты?" - "Where are you from?". Ответ: "I'm from Russia."
+n Russia? That's cool! I'm from Dragon Land. | Из России? Здорово! А я из Страны драконов.
++ Wow, that's cool! | Ух ты, здорово!
++ Really? | Правда?
+- Yes, please. | Да, пожалуйста. | "Yes, please" - это когда тебе что-то предлагают. Тут лучше удивиться: "Wow!" или "Really?"
+n Yes! Bye, Nastya! See you! | Да! Пока, Настя! Увидимся!
++ Bye, Ember! | Пока, Эмбер!
++ Goodbye! | До свидания!
+- Hello, Ember! | Привет, Эмбер! | "Hello" - это "привет" при встрече. Когда прощаются - "Bye" или "Goodbye".
+
+## family | P | Моя семья | Пип показывает фото и спрашивает про твою семью | 5
+n Look! This is my family. This is my mom. | Смотри! Это моя семья. Это моя мама.
++ Wow, that's cool! | Ух ты, здорово!
++ Nice to meet you! | Приятно познакомиться! >> Ha-ha! She says hi! | Ха-ха! Она передаёт привет!
+- I'm from Russia. | Я из России. | Пип показывает маму. Тут подойдёт реакция: "Wow!" или "Nice!"
+n Do you have a brother or a sister? | У тебя есть брат или сестра?
++ I have a brother. | У меня есть брат.
++ I have a sister. | У меня есть сестра.
+- I am a brother. | (Я брат.) | Так ты сказала "я брат". "У меня есть" по-английски - "I have": "I have a brother."
+n Cool! And do you have a pet? | Здорово! А у тебя есть питомец?
++ I have a cat. | У меня есть кошка. >> A cat? I love cats! | Кошка? Обожаю кошек!
++ No, I don't. | Нет. >> It's OK. I don't have a pet too. | Ничего. У меня тоже нет питомца.
+- Yes, please. | Да, пожалуйста. | "Yes, please" - "да, пожалуйста", когда что-то предлагают. Пип спрашивает, есть ли питомец: "I have a cat" или "No, I don't".
+n This is my best friend, Ember. | Это мой лучший друг, Эмбер.
++ She is my friend too! | Она и мой друг тоже!
++ Ember is cool! | Эмбер классная!
+- This is my mom. | Это моя мама. | Пип показал Эмбер, а не маму. Ответь про Эмбер: "Ember is cool!"
+n Is your family big? | У тебя большая семья?
++ My family is big. | У меня большая семья.
++ My family is small. | У меня маленькая семья.
+- My family is fourteen. | (Моей семье четырнадцать.) | Это звучит как возраст. Про размер: big - большая, small - маленькая.
+n I love my family. Do you love your family? | Я люблю свою семью. А ты свою?
++ Yes! I love my family. | Да! Я люблю свою семью.
++ Of course! | Конечно!
+- I don't know. | Я не знаю. | Можно и так, но звучит грустно. Лучше: "Yes! I love my family."
+
+## likes | P | Что ты любишь? | Пип расспрашивает про вкусы и хобби | 9
+n Hi, Nastya! What do you like? | Привет, Настя! Что ты любишь?
++ I like music. | Я люблю музыку.
++ I love cartoons! | Обожаю мультики! >> Me too! Cartoons are cool! | Я тоже! Мультики классные!
+- I'm fourteen. | Мне четырнадцать. | Пип спросил "что ты любишь?". Начни с "I like..." или "I love...".
+n Do you like pizza? | Ты любишь пиццу?
++ Yes, I do. | Да, люблю.
++ No, I don't. | Нет, не люблю. >> Really? I love pizza! | Правда? А я обожаю пиццу!
+- Yes, I like. | (Да, я люблю.) | По-английски нельзя оборвать на "I like" - надо сказать, что любишь: "I like it" или коротко "Yes, I do".
+n I'm hungry! Do you want ice cream? | Я голодный! Хочешь мороженое?
++ Yes, please! | Да, пожалуйста!
++ No, thank you. | Нет, спасибо.
+- I don't understand you. | Я тебя не понимаю. | Пип предлагает мороженое. Ответь "Yes, please" или "No, thank you".
+n What's your favourite colour? | Какой твой любимый цвет?
++ My favourite colour is blue. | Мой любимый цвет - синий.
++ My favourite colour is red. | Мой любимый цвет - красный.
+- My favourite colour is Frozen. | (Мой любимый цвет - "Холодное сердце".) | Frozen - это мультик, а не цвет. Цвета: blue, red, pink, green...
+n Cool! I like pink. Do you like pink? | Классно! Я люблю розовый. А ты любишь розовый?
++ Yes, I like pink too. | Да, я тоже люблю розовый.
++ No, I don't. | Нет.
+- Yes, I do pink. | (Да, я делаю розовый.) | "I do" - короткий ответ, к нему не добавляют цвет. Скажи "Yes, I do" или "I like pink too".
+n Ha-ha! Talk to you later! | Ха-ха! Поговорим позже!
++ Bye, Pip! | Пока, Пип!
++ See you! | Увидимся!
+- Nice to meet you! | Приятно познакомиться! | Это говорят при первой встрече. Вы уже знакомы - просто попрощайся: "Bye, Pip!"
+
+## zoo | R | В зоопарке | Эмбер показывает животных из мультиков | 11
+n Look at this! It's a lion! | Смотри! Это лев!
++ The lion is big! | Лев большой!
++ Wow! It's so cool! | Ух ты! Так классно!
+- I'm tired today. | Я сегодня устала. | Эмбер радуется льву. Поддержи её: "Wow!" или "The lion is big!"
+n And look! Penguins! | А смотри! Пингвины!
++ Penguins are funny! | Пингвины смешные!
++ It's so cute! | Какая прелесть!
+- The penguin are funny. | (Пингвин смешные.) | Если пингвинов много, скажи "penguins are". Один - "the penguin is".
+n What's your favourite animal? | Какое твоё любимое животное?
++ My favourite animal is a penguin. | Моё любимое животное - пингвин.
++ I like tigers. | Я люблю тигров.
+- My favourite animal is blue. | (Моё любимое животное - синее.) | Blue - это цвет. Назови животное: a penguin, a lion, a cat...
+n Can penguins swim? | Пингвины умеют плавать?
++ Yes, penguins can swim. | Да, пингвины умеют плавать.
++ Yes, they can. | Да, умеют.
+- Yes, penguins can swimming. | (Да, пингвины умеют плаванье.) | После "can" слово не меняется: "can swim", без -ing.
+n Look at the zebra! What colour is it? | Посмотри на зебру! Какого она цвета?
++ It's black and white. | Она чёрно-белая.
++ The zebra is black and white. | Зебра чёрно-белая.
+- It's big and funny. | Она большая и смешная. | Эмбер спросила про цвет. Цвета зебры: black and white.
+n I'm hungry. Let's go home! | Я проголодалась. Пошли домой!
++ Good idea! | Хорошая идея!
++ OK! Let's go! | Давай! Пошли!
+- No way! I'm hungry. | Не может быть! Я голодная. | "No way!" - "не может быть!" Тут лучше согласиться: "Good idea!"
+
+## school | T | В школе | Тилли - новая ученица, спрашивает про школу | 15
+n Hello! I'm Tilly. I'm new here. | Привет! Я Тилли. Я тут новенькая.
++ Hi, Tilly! I'm Nastya. | Привет, Тилли! Я Настя.
++ Nice to meet you! | Приятно познакомиться!
+- I'm new here. | Я тут новенькая. | Новенькая - это Тилли, а не ты. Познакомься: "Hi! I'm Nastya."
+n What grade are you in? | В каком ты классе?
++ I'm in the eighth grade. | Я в восьмом классе.
++ I'm in the eighth grade too! | Я тоже в восьмом классе!
+- I'm fourteen grade. | (Я четырнадцать класс.) | Класс по-английски - grade, и номер звучит так: "the eighth grade" - восьмой класс.
+n What's your favourite subject? | Какой твой любимый предмет?
++ My favourite subject is art. | Мой любимый предмет - рисование.
++ My favourite subject is English. | Мой любимый предмет - английский. >> English? Me too! | Английский? У меня тоже!
+- My favourite subject is Monday. | (Мой любимый предмет - понедельник.) | Monday - день недели. Предметы: art, English, music...
+n Do you have a lot of homework? | У тебя много домашки?
++ Yes, I have a lot of homework. | Да, у меня много домашки.
++ I don't like homework! | Я не люблю домашку! >> Ha-ha! Same here! | Ха-ха! Я тоже!
+- Yes, I have a lot of homeworks. | (Да, у меня много домашек.) | Homework не бывает во множественном числе: всегда "homework", без -s.
+n The lesson is difficult. Can you help me? | Урок трудный. Поможешь мне?
++ Of course! | Конечно!
++ Sure! No problem. | Конечно! Без проблем.
+- No, thank you. | Нет, спасибо. | "No, thank you" - отказ от угощения. Тилли просит помочь - скажи "Of course!"
+n Thank you! See you tomorrow! | Спасибо! До завтра!
++ See you tomorrow! | До завтра!
++ Bye, Tilly! | Пока, Тилли!
+- Good morning! | Доброе утро! | "Good morning" - приветствие утром. Прощаясь: "See you tomorrow!"
+
+## chat | P | Переписка с другом | Пип пишет тебе в мессенджере | 19
+n Hi, Nastya! What's up? | Привет, Настя! Как оно?
++ Not much. | Да ничего особенного.
++ Hi, Pip! Not much. | Привет, Пип! Ничего особенного.
+- I'm from Russia. | Я из России. | "What's up?" - это "как оно? что нового?". Обычный ответ: "Not much."
+n What are you doing? | Что делаешь?
++ I'm watching a cartoon. | Смотрю мультик.
++ I'm doing my homework. | Делаю домашку. >> Oh, no! Homework! | О нет! Домашка!
+- I watching a cartoon. | (Я смотрящая мультик.) | Тут нужно "I'm": "I'm watching" - "я сейчас смотрю".
+n Cool! Send me a photo! | Классно! Пришли фото!
++ OK! Wait a minute. | Хорошо! Подожди минутку.
++ Sure! No problem. | Конечно! Без проблем.
+- I don't like photo. | (Я не люблю фото.) | Можно отказать, но вежливее: "Sorry, I'm busy now." А чтобы согласиться: "OK! Wait a minute."
+n Ha-ha! This photo is so funny! | Ха-ха! Это фото такое смешное!
++ That's funny! | Смешно!
++ I like your photo too! | Мне тоже нравится твоё фото!
+- Good night! | Спокойной ночи! | Так прощаются перед сном. Посмейся вместе с Пипом: "That's funny!"
+n Are you free today? | Ты сегодня свободна?
++ Yes, I'm free. | Да, свободна.
++ Sorry, I'm busy now. | Извини, я сейчас занята. >> It's OK. Maybe tomorrow! | Ничего. Может, завтра!
+- Yes, I free. | (Да, я свободная.) | Не забудь "am": "I'm free" - "я свободна".
+n Talk to you later! | Поговорим позже!
++ Talk to you later! | До связи!
++ Bye, Pip! | Пока, Пип!
+- What's up? | Как оно? | Это приветствие. Пип прощается - ответь "Talk to you later!" или "Bye!"
+
+## plans | R | Планы на выходные | Эмбер зовёт тебя гулять | 20
+n Hi, Nastya! Are you free on Saturday? | Привет, Настя! Ты свободна в субботу?
++ Yes, I'm free. | Да, свободна.
++ Yes! I love weekends! | Да! Обожаю выходные!
+- Today is Monday. | Сегодня понедельник. | Эмбер спрашивает про субботу. Ответь, свободна ли ты: "Yes, I'm free."
+n Let's go to the park! | Пойдём в парк!
++ Good idea! | Хорошая идея!
++ Sounds good! | Звучит классно!
+- Let's go to the park? | Пойдём в парк? | Ты повторила вопрос. Просто согласись: "Good idea!" или "Sounds good!"
+n Do you want to watch a cartoon after the park? | Хочешь посмотреть мультик после парка?
++ Yes! Let's watch it together! | Да! Давай посмотрим вместе!
++ Sorry, I can't. Maybe tomorrow. | Извини, не могу. Может, завтра. >> OK! Tomorrow is good too. | Хорошо! Завтра тоже подходит.
+- Yes, I want watch a cartoon. | (Да, я хочу смотреть мультик.) | После "want" нужно "to": "I want to watch". А проще всего: "Yes! Let's watch it together!"
+n What time? Is ten o'clock OK? | Во сколько? Десять часов подойдёт?
++ Yes, ten o'clock is OK. | Да, десять часов подходит.
++ It's early! Let's go at twelve. | Рано! Давай в двенадцать. >> OK! Twelve o'clock. | Хорошо! В двенадцать.
+- I'm fourteen o'clock. | (Мне четырнадцать часов.) | "o'clock" - про время, а не про возраст. Скажи: "Ten o'clock is OK."
+n It's going to be so much fun! | Будет так весело!
++ It's so much fun! | Это так весело!
++ I want to go with you! | Я хочу пойти с тобой!
+- I'm bored. | Мне скучно. | Эмбер радуется. Ответь в том же настроении: "It's so much fun!"
+n See you on Saturday! | Увидимся в субботу!
++ See you on Saturday! | Увидимся в субботу!
++ Bye! Have a nice day! | Пока! Хорошего дня!
+- See you on Monday! | Увидимся в понедельник! | Вы договорились на субботу - Saturday, а не Monday.
+
+## cafe | M | В кафе | Макс - официант, ты делаешь заказ | 22
+n Hello! Welcome to Max's Cafe! | Здравствуйте! Добро пожаловать в кафе Макса!
++ Hello! Can I see the menu? | Здравствуйте! Можно посмотреть меню?
++ Hi! A table for two, please. | Привет! Столик на двоих, пожалуйста.
+- Goodbye! | До свидания! | Ты только пришла - поздоровайся и попроси меню: "Can I see the menu?"
+n Here you are. What would you like? | Пожалуйста. Что будете заказывать?
++ Can I have a burger, please? | Можно мне бургер, пожалуйста?
++ I'd like a salad, please. | Я бы хотела салат, пожалуйста.
+- I want burger. | (Я хочу бургер.) | Грубовато и без "a". В кафе вежливо: "Can I have a burger, please?"
+n Anything to drink? | Что-нибудь попить?
++ I'd like a tea, please. | Я бы хотела чай, пожалуйста.
++ I want water, please. | Я хочу воды, пожалуйста.
+- Yes, I'm hungry. | Да, я голодна. | Макс спросил про напиток. Назови его: "A tea, please" или "Water, please".
+n OK. Anything else? | Хорошо. Что-нибудь ещё?
++ That's all, thanks. | Это всё, спасибо.
++ A cake, please. | Торт, пожалуйста. >> Good choice! The cake is yummy! | Отличный выбор! Торт вкусный!
+- Here you are. | Пожалуйста (вот, держите). | "Here you are" говорят, когда что-то даёшь. Тут ответ: "That's all, thanks."
+n Here's your burger! | Вот ваш бургер!
++ Thank you! It's yummy! | Спасибо! Вкусно!
++ Thank you very much! | Большое спасибо!
+- Yes, please. | Да, пожалуйста. | Тебе уже принесли еду - скажи "Thank you!"
+n Do you want anything else? | Хотите что-нибудь ещё?
++ No, thank you. The bill, please. | Нет, спасибо. Счёт, пожалуйста.
++ No, thanks. That's all. | Нет, спасибо. Это всё.
+- Yes, I do the bill. | (Да, я делаю счёт.) | Счёт просят так: "The bill, please."
+n Thank you! Have a nice day! | Спасибо! Хорошего дня!
++ Thank you! Goodbye! | Спасибо! До свидания!
++ You too! Bye! | И вам! Пока!
+- Nice to meet you! | Приятно познакомиться! | Так говорят при знакомстве. Уходя из кафе: "Thank you! Goodbye!"
+
+## money | M | Сколько стоит? | Ты покупаешь вкусное в лавке Макса | 23
+n Hi! Can I help you? | Привет! Чем помочь?
++ Hi! How much is the cake? | Привет! Сколько стоит торт?
++ How much is the ice cream? | Сколько стоит мороженое?
+- I'm lost. | Я потерялась. | Ты в лавке и хочешь что-то купить. Спроси цену: "How much is...?"
+n It's five dollars. | Пять долларов.
++ OK, I'll take it. | Хорошо, беру.
++ Five dollars? That's OK. | Пять долларов? Нормально.
+- How old are you? | Сколько тебе лет? | Ты спросила цену, Макс ответил. Теперь реши: "I'll take it."
+n Anything else? | Что-нибудь ещё?
++ An apple juice, please. | Яблочный сок, пожалуйста.
++ No, that's all, thanks. | Нет, это всё, спасибо.
+- Yes, anything else. | (Да, что-нибудь ещё.) | Ты повторила за Максом. Назови, что хочешь, или скажи "That's all, thanks."
+n That's ten dollars, please. | С вас десять долларов.
++ Can I pay by card? | Можно оплатить картой?
++ Here you are. | Вот, держите.
+- It's too big. | Слишком большой. | Так говорят про одежду. Про цену - "It's too expensive", а чтобы заплатить: "Here you are."
+n Here's your change. | Вот ваша сдача.
++ Thank you! | Спасибо!
++ Thanks! Have a nice day! | Спасибо! Хорошего дня!
+- The bill, please. | Счёт, пожалуйста. | Ты уже заплатила. Просто поблагодари: "Thank you!"
+n Bye! Come again! | Пока! Приходите ещё!
++ Goodbye! | До свидания!
++ See you! | Увидимся!
+- Good morning! | Доброе утро! | Это приветствие. Прощаясь: "Goodbye!" или "See you!"
+
+## shop | T | В магазине | Тилли помогает выбрать одежду | 24
+n Hello! Can I help you? | Здравствуйте! Чем вам помочь?
++ I'm looking for a hoodie. | Я ищу худи.
++ I'm looking for jeans. | Я ищу джинсы.
+- I'm looking at a hoodie. | (Я смотрю на худи.) | "Look at" - смотреть на. "Look for" - искать: "I'm looking for a hoodie."
+n What size? | Какой размер?
++ Small, please. | Маленький, пожалуйста.
++ I don't know. | Я не знаю. >> It's OK. Let's try this one. | Ничего страшного. Давайте попробуем этот.
+- Fourteen years old. | Четырнадцать лет. | Тилли спросила размер, а не возраст. Можно: "Small, please" или "I don't know".
+n What colour do you like? | Какой цвет вам нравится?
++ Do you have this in blue? | У вас есть такой синий?
++ Do you have a black one? | У вас есть чёрный?
+- I like pizza. | Я люблю пиццу. | Речь про цвет одежды. Спроси: "Do you have this in blue?"
+n Here you are. | Вот, пожалуйста.
++ Can I try it on? | Можно примерить?
++ It's so beautiful! | Он такой красивый!
+- Here you are. | Вот, пожалуйста. | Это говорит тот, кто даёт вещь. Ты можешь попросить примерить: "Can I try it on?"
+n How is it? | Как вам?
++ It's too small. | Слишком маленький. >> Here is a big one. | Вот побольше.
++ I like it! I'll take it. | Мне нравится! Беру.
+- It's too expensive. | Слишком дорого. | Тилли спросила, как сидит. Про размер: "It's too small" или "It's too big".
+n It's twenty dollars. | Двадцать долларов.
++ OK, I'll take it. | Хорошо, беру.
++ Can I pay by card? | Можно картой?
+- Twenty years old? | Двадцать лет? | Dollars - это деньги, а не годы. Ответь: "OK, I'll take it."
+n Thank you! Goodbye! | Спасибо! До свидания!
++ Thank you! Bye! | Спасибо! Пока!
++ Goodbye! | До свидания!
+- Hello! | Здравствуйте! | Ты уходишь из магазина - попрощайся: "Goodbye!"
+
+## way | R | Спроси дорогу | Ты в незнакомом городе, Эмбер поможет | 25
+n Hi! You look lost. Can I help you? | Привет! Кажется, ты потерялась. Помочь?
++ Yes, please! I'm lost. | Да, пожалуйста! Я потерялась.
++ Excuse me, where is the park? | Извините, где парк?
+- No, thank you. I'm lost. | Нет, спасибо. Я потерялась. | Странно отказаться от помощи и тут же сказать, что потерялась. Скажи: "Yes, please!"
+n Where do you want to go? | Куда тебе надо?
++ Where is the park? | Где парк?
++ Where is the bus stop? | Где автобусная остановка?
+- I want to go home at ten. | Я хочу домой в десять. | Эмбер хочет знать место. Спроси: "Where is the park?"
+n Go straight and turn left. | Иди прямо и поверни налево.
++ Go straight and turn left. OK! | Прямо и налево. Хорошо!
++ Is it far? | Это далеко? >> No, it's near here. | Нет, это рядом.
+- Turn right? | Направо? | Эмбер сказала "turn left" - налево. Right - направо. Переспроси правильно или поблагодари.
+n It's not far. It's near the cafe. | Это недалеко. Рядом с кафе.
++ Thank you very much! | Большое спасибо!
++ Great! Thank you! | Отлично! Спасибо!
+- Sorry, I'm late. | Извини, я опоздала. | Эмбер помогла - поблагодари: "Thank you very much!"
+n Do you have a map? | У тебя есть карта?
++ Yes, I do. | Да, есть.
++ No, I don't. | Нет. >> It's OK. It's easy! | Ничего. Тут просто!
+- Yes, I have map. | (Да, у меня карта.) | Не забудь "a": "I have a map". Или коротко: "Yes, I do."
+n Good luck! Bye! | Удачи! Пока!
++ Thank you! Bye! | Спасибо! Пока!
++ Thanks! Have a nice day! | Спасибо! Хорошего дня!
+- Good luck! Hello! | Удачи! Привет! | "Hello" - при встрече. Прощаясь: "Bye!"
+
+## toons | P | Про мультики | Обсуди с Пипом любимые мультфильмы | 26
+n Hi! Do you like cartoons? | Привет! Ты любишь мультики?
++ Yes! I love cartoons! | Да! Обожаю мультики!
++ Yes, I do. | Да, люблю.
+- Yes, I love cartoon. | (Да, я люблю мультик.) | Когда любишь мультики вообще, говори во множественном: "cartoons", с -s.
+n What's your favourite cartoon? | Какой твой любимый мультик?
++ My favourite cartoon is Frozen. | Мой любимый мультик - "Холодное сердце". >> Frozen? Me too! | "Холодное сердце"? У меня тоже!
++ My favourite cartoon is Madagascar. | Мой любимый мультик - "Мадагаскар". >> Cool! I love penguins in Madagascar! | Круто! Обожаю пингвинов в "Мадагаскаре"!
+- My favourite cartoon is pink. | (Мой любимый мультик - розовый.) | Pink - цвет. Назови мультик: Frozen, Madagascar, Ice Age.
+n Who's your favourite character? | Кто твой любимый персонаж?
++ I love Olaf. He is so funny! | Обожаю Олафа. Он такой смешной!
++ Elsa is brave and kind. | Эльза смелая и добрая.
+- My favourite character is Monday. | (Мой любимый персонаж - понедельник.) | Персонаж - это герой: Olaf, Elsa, Anna...
+n Have you seen Ice Age? | Ты видела "Ледниковый период"?
++ Yes! I've seen it five times. | Да! Смотрела пять раз.
++ Yes! The mammoth is very big! | Да! Мамонт очень большой!
+- Yes, I see it yesterday. | (Да, я вижу его вчера.) | О том, что уже видела, говорят "I've seen it": "Yes! I've seen it."
+n The songs in Frozen are great! | Песни в "Холодном сердце" классные!
++ My favourite song is Let It Go. | Моя любимая песня - "Let It Go".
++ Same here! | Согласна!
+- I don't like pizza. | Я не люблю пиццу. | Пип говорит про песни. Ответь про них: "Same here!"
+n Let's watch it together! | Давай посмотрим вместе!
++ Good idea! | Хорошая идея!
++ Sounds good! | Звучит классно!
+- Sorry, I don't understand. | Извини, я не понимаю. | Пип зовёт смотреть мультик. Скажи "Good idea!" или "Sounds good!"
+
+## about | T | Расскажи о себе | Тилли пишет статью для школьного сайта | 27
+n Hello, Nastya! Can you tell me about yourself? | Привет, Настя! Расскажешь о себе?
++ Sure! Let me tell you about myself. | Конечно! Давай расскажу о себе.
++ Of course! | Конечно!
+- No, thank you. | Нет, спасибо. | Тилли просит рассказать о себе. Согласись: "Sure!" или "Of course!"
+n How old are you and where are you from? | Сколько тебе лет и откуда ты?
++ I'm fourteen. I'm from Russia. | Мне четырнадцать. Я из России.
++ I'm fourteen years old. I live in Russia. | Мне четырнадцать лет. Я живу в России.
+- I have fourteen. I'm Russia. | (Я имею четырнадцать. Я Россия.) | Возраст: "I'm fourteen". Откуда: "I'm from Russia" - не забудь "from".
+n What's your hobby? | Какое у тебя хобби?
++ My hobby is drawing. | Моё хобби - рисование.
++ I like music and cartoons. | Я люблю музыку и мультики.
+- My hobby is Monday. | (Моё хобби - понедельник.) | Хобби - это занятие: drawing, music, games...
+n What can you do? | Что ты умеешь?
++ I can draw very well. | Я очень хорошо рисую.
++ I can swim. | Я умею плавать.
+- I can to swim. | (Я умею к плавать.) | После "can" не нужно "to": "I can swim".
+n Why are you learning English? | Зачем ты учишь английский?
++ I want to travel the world. | Я хочу путешествовать по миру.
++ I want to speak English well. | Я хочу хорошо говорить по-английски.
+- I'm learning English every day. | Я учу английский каждый день. | Это хорошо, но Тилли спросила "зачем?". Ответь: "I want to travel the world."
+n Wow! Can you speak English? | Ух ты! Ты говоришь по-английски?
++ I can speak English a little. | Немного говорю по-английски.
++ Yes! I learn English every day. | Да! Учу английский каждый день.
+- No way! | Не может быть! | "No way!" - удивление. Ответь о себе: "I can speak English a little."
+n Thank you, Nastya! You're great! | Спасибо, Настя! Ты молодец!
++ Thank you! That's all about me. | Спасибо! Это всё обо мне.
++ Thank you, Tilly! | Спасибо, Тилли!
+- You're welcome! I'm great! | Пожалуйста! Я молодец! | Скромнее просто поблагодарить: "Thank you!"

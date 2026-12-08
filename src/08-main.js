@@ -8,7 +8,7 @@ document.addEventListener('click',e=>{
  if(d.step!==undefined&&t.id!=='nextBtn'){startStep(VD,d.step);return}
  if(d.day){const n=+d.day;if(!dayOpen(n)){toast('Сначала пройди день '+(n-1));return}VD=n;goto('today');return}
  if(d.game){startGame(d.game,{back:'practice'});return}
- if(d.scene){if(!CAP.sample){toast('Разговор с ИИ доступен в Claude');return}openChat(d.scene);return}
+ if(d.scene){openChat(d.scene);return}
  if(d.toon){const was=S.toons[d.toon];if(was)delete S.toons[d.toon];else{S.toons[d.toon]=today();if(S.toonFrom){markStep(S.toonFrom,'toon',15);toast('Задание дня выполнено: +15 звёзд');S.toonFrom=0}}save();renderToons();return}
  if(d.tsay){speak('R',d.tsay,{btn:t});return}
  if(d.dsay){const it=ITEMS[d.dsay];t.classList.add('playing');loadDay(it.day).then(()=>sayItem(it,{btn:t}));return}
@@ -27,7 +27,7 @@ $('lxQuit').onclick=()=>{if(!L)return;const f=$('lxFoot');
  f.className='lx-foot fb';f.innerHTML=`<div class="fb-h"><span class="lx-av sm">${avatar('R','think')}</span><div class="fb-t">Выйти из урока?</div></div><div class="fb-x"><div class="fb-n">Этот шаг придётся начать заново.</div></div><div class="fb-b"><button class="ln" id="qY">Выйти</button><button class="go go-s lx-next" id="qN"><span>Остаться</span><i class="gl"></i>${ARROW}</button></div>`;
  $('qY').onclick=quitLesson;$('qN').onclick=renderEx};
 $('gQuit').onclick=quitGame;
-$('chQuit').onclick=()=>{CHAT=null;goto('practice')};
+$('chQuit').onclick=()=>{const back=CHAT&&CHAT.day?'today':'practice';stopSpeak();micStop();CHAT=null;goto(back)};
 $('chForm').onsubmit=e=>{e.preventDefault();chatSend($('chIn').value)};
 $('chMic').innerHTML=MIC;$('chMic').onclick=chatMic;
 $('nextBtn').onclick=()=>{const s=$('nextBtn').dataset.step;if(s)startStep(VD,s);else if(VD<LAST&&dayOpen(VD+1)){VD++;renderToday();window.scrollTo(0,0)}};

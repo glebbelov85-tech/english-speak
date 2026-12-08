@@ -36,13 +36,19 @@ for u in U:
         if d['tip']:
             for e in d['tip']['ex']:
                 if len(e)>2:need(n,e[2],e[0])
+for sc in parse.SCENES:
+    for t in sc['turns']:
+        need(sc['day'],sc['v'],t['en'])
+        for o in t['opts']:
+            if o['ok']:need(sc['day'],'N',o['en'])
+            if o.get('re'):need(sc['day'],sc['v'],o['re']['en'])
 tw={}
 for t in toons:
     for w in t['words']:
         p=mp3('R',w[0],'n')
         if os.path.exists(p):tw['R|'+w[0]]={'n':b64(p),'s':b64(mp3('R',w[0],'s'))}
 per[1].update(tw)
-html=src('index.tpl.html').replace('/*CSS*/',css).replace('/*COURSE*/',J(U)).replace('/*TOONS*/',J(toons)).replace('/*VSAMPLES*/',J(vs))
+html=src('index.tpl.html').replace('/*CSS*/',css).replace('/*COURSE*/',J(U)).replace('/*TOONS*/',J(toons)).replace('/*VSAMPLES*/',J(vs)).replace('/*SCENES*/',J(parse.SCENES))
 out=ROOT+'/dist';os.makedirs(out+'/audio',exist_ok=True)
 single='--single' in sys.argv
 if single:
